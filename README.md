@@ -6,7 +6,9 @@ My laptop had a dedicated AI processor that spent most of its day sitting idle. 
 
 The surprise came when we put all 20 tiles to work. In a separate [head-to-head test](#164), **eight tiles delivered 16.87 tokens/s. All twenty delivered 16.79.** The bigger win came from [switching to 8-bit math and halving the memory needed for weights](#163). Those weights accounted for [97% of the data our program scheduled for transfer](#165).
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 167](#167), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
+
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 169](#169), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Inside the NPU](#inside-the-npu)** · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
@@ -58,8 +60,9 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 | Question | Best relevant evidence | Where to look |
 | --- | --- | --- |
-| How high did integer math go? | **17.81 TOPS** fastest launch, **17.65 TOPS** timed average, Performance mode | [167](#167) |
-| What about floating point? | **7.57 BF16 TFLOPS** fastest launch in Turbo. Performance held **7.17** on average | [167](#167) |
+| How fast was 8-bit × 4-bit math? | **35.86 TOPS** peak, **35.55** timed average | [169](#169) |
+| How fast was standard 8-bit × 8-bit math? | **17.92 TOPS** peak, **17.72** timed average | [169](#169) |
+| What about floating point? | **8.39 BF16 TFLOPS** peak, **8.16** timed average | [169](#169) |
 | What lasted 20 seconds continuously? | **17.51 TOPS** timed in Turbo, **17.33** including host checks | [144](#144) |
 | How fast did data reach the NPU? | **39.09 GB/s** median useful reads with four active columns in Turbo, 38.54 with five | [142](#142) |
 | How fast did LFM3 read prompts? | **56.64 prompt tokens/s** on a selected workload, 54.91 on the first 256 positions of conversation tests | [157](#157) · [158](#158) |
@@ -67,7 +70,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 | Did four chats benefit? | **124.31 tokens/s combined** on LFM2.5 230M over short synchronized chats | [098](#098) |
 | Did combining everything help? | Ordinary chats took **81.37 → 95.89 s**. A separate interrupted session took **32.11 → 24.26 s** before loading | [167](#167) |
 
-**Why the records differ.** One launch, a timed average and a wall-clock average answer different questions. The two math benchmarks use different instructions and cannot be added. A fast prompt reader can still be a slow writer. Four independent chats share work, so their combined speed is not the speed a single person sees.
+**Why the records differ.** One launch, a timed average and a wall-clock average answer different questions. The math benchmarks use different instructions and cannot be added. A fast prompt reader can still be a slow writer. Four independent chats share work, so their combined speed is not the speed a single person sees.
 
 ## Find your question
 
@@ -78,6 +81,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [What made follow-ups faster?](#history) · 105–135
 - [Can we reach all twenty tiles?](#silicon) · 136–149
 - [What improved real conversations?](#answers) · 150–167
+- [How do the arithmetic formats scale from one tile to twenty?](#arithmetic) · 168–169
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -86,7 +90,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 167 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 169 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -687,6 +691,51 @@ This is a curated results index, not a source distribution. It covers every numb
 **167.3 · Turbo rematch** — INT8 peak 17.69 TOPS, timed average 17.54. BF16 peak 7.57 TFLOPS, timed average 6.96. No launch reached 18 TOPS. The driver warned on both switches. Readback verified Turbo and restoration to Default.
 
 
+## Arithmetic
+
+*168–169 · How much math can the chip do when it can reuse its inputs?*
+
+<a id="168"></a>
+**168 · Five straight paths across four RAM ports**
+
+We replaced the two relay chains in [167.2](#167.2) with one vertical path per column. Column 0 shared port 1 with column 1 through a second channel. All 20 tiles worked independently after forwarding their inputs.
+
+| Performance mode, 20 tiles | Two paths, fresh control | Five paths | Change in average |
+| --- | ---: | ---: | ---: |
+| INT8 TOPS, timed average | 17.594 | 17.661 | +0.38% |
+| BF16 TFLOPS, timed average | 6.940 | 7.215 | +3.96% |
+
+The fastest five-path INT8 launch reached **17.915 TOPS**. None of the 1,024 timed INT8 launches on that layout reached 18. We ran the two layouts in both orders. All 14,832 launches including warm-ups passed the per-tile checks. Both the routing and the number of packets changed, so the gain cannot be attributed to the ports alone.
+
+<a id="169"></a>
+**169 · Ten matrix formats from one tile to twenty**
+
+With 8-bit inputs and 4-bit weights, one tile sustained **1.77 TOPS**, 16 sustained **28.29**, and 20 sustained **35.55**. The three 20-tile blocks averaged 35.45, 35.56 and 35.64 TOPS. The fastest launch reached **35.86 TOPS**.
+
+Why did this nearly double the 8-bit result? The mixed instruction multiplies a 4 × 16 block by a 16 × 8 block. The standard 8-bit instruction multiplies a 4 × 8 block by an 8 × 8 block. Each produces 32 outputs, but the mixed instruction handles twice as many products per output. The test reuses local data. A language model also has to fetch weights and preserve answer quality. [Experiment 166](#166) shows why that distinction matters.
+
+**Timed average / fastest launch** on the Ryzen 5 8645HS in Performance mode. Integer rows use TOPS. Floating-point rows use TFLOPS. Operand order matters.
+
+| Calculation | One tile | 16 tiles | 20 tiles |
+|---|---:|---:|---:|
+| 8 × 4-bit integer | 1.7745 / 1.7918 | 28.2942 / 28.5193 | 35.5523 / 35.8553 |
+| 8 × 8-bit integer | 0.8681 / 0.8972 | 14.1539 / 14.2455 | 17.7223 / 17.9179 |
+| 8 × 16-bit integer | 0.2143 / 0.2194 | 3.4066 / 3.4888 | 4.2833 / 4.3804 |
+| 16 × 8-bit integer | 0.4302 / 0.4417 | 6.8134 / 7.0234 | 8.5637 / 8.7601 |
+| 16 × 16-bit integer | 0.2143 / 0.2204 | 3.4094 / 3.5054 | 4.3005 / 4.3929 |
+| 16 × 32-bit integer | 0.0404 / 0.0412 | 0.6384 / 0.6495 | 0.8070 / 0.8191 |
+| 32 × 16-bit integer | 0.0387 / 0.0392 | 0.6087 / 0.6196 | 0.7690 / 0.7790 |
+| 32 × 32-bit integer | 0.0202 / 0.0206 | 0.3199 / 0.3271 | 0.4027 / 0.4091 |
+| BF16 | 0.4079 / 0.4274 | 6.4744 / 6.7028 | 8.1562 / 8.3929 |
+| FP32 emulation, approximate | 0.0461 / 0.0477 | 0.7274 / 0.7569 | 0.9088 / 0.9378 |
+
+[Download all 30 measurements as CSV](results/169-tile-arithmetic.csv) · Includes launch counts, median throughput, rates with host checks and reference errors.
+
+- **Layout.** We ran one tile in column 1, then 16 tiles in columns 1–4, then all 20 in columns 0–4. Each column used a straight vertical path. Each tile performed independent calculations. The NPU ran the math. The CPU prepared inputs, timed submissions and checked returned values.
+- **Timing.** Each configuration ran three blocks per format with five warm-ups and two short reference probes. We counted a multiply and an add separately. The timed average divides total work by summed submission-to-completion time. A peak is a single launch. Format rates are independent and cannot be added.
+- **Checks.** All 30 cases passed, covering 14,757 timed launches and 15,045 launches in total. Each tile returned 64 output values per launch, rotating through the full result. Timed inputs used small signed integers or exactly representable binary fractions.
+- **Limits.** The FP32 row approximates single precision with nine BF16 partial products and FP32 accumulation. It counts equivalent FP32 work. The largest normalized error across two short fractional probes was about 0.00005%. This does not guarantee exact FP32 behavior. Some wider integer formats needed extra instructions and temporary storage. These figures describe the compiled workloads.
+
 ## Methods
 
 ### How to compare two results
@@ -697,7 +746,7 @@ This is a curated results index, not a source distribution. It covers every numb
 4. **Check the answer.** Compare token IDs when equivalent arithmetic is expected. When changing precision, check facts, corrections, omissions, formatting and repetitions. A shorter answer can save time while failing the task.
 5. **Keep failed results.** Preserve the control and record what changed, including invalid runs. A small difference in a single pass does not establish a repeatable advantage.
 
-### Rechecking the arithmetic records
+### Rechecking the original two-path benchmarks
 
 Experiments 167.2 and 167.3 reused 144's model-free programs on all five columns. Each precision had five warm-ups and four alternating blocks of about 2.5 seconds each. Every launch was checked. The arithmetic inputs were small, synthetic matrices reused in registers. Counting a multiply and an add as two operations, compute the timed average by dividing total operations by summed launch times, then divide by one trillion. A single-launch peak is sensitive to timer noise.
 
