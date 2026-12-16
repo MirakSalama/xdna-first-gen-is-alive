@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silicon Lab | AMD XDNA 1 NPU experiments | Karim Salama</title>
+<meta name="description" content="Explore 20 AMD XDNA 1 compute tiles on a Ryzen 5 8645HS. Compare measured results for memory, matrix math and language models in an illustrated replay.">
+<link rel="canonical" href="https://miraksalama.github.io/silicon-lab/">
+<meta property="og:title" content="Silicon Lab | Inside the AMD XDNA 1 NPU">
+<meta property="og:description" content="Inspect 20 tiles, trace data paths and compare measured results on a Ryzen 5 8645HS. The animation illustrates how the experiments work.">
+<meta property="og:url" content="https://miraksalama.github.io/silicon-lab/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Silicon Lab",
+  "url": "https://miraksalama.github.io/silicon-lab/",
+  "about": {"@type": "Thing", "name": "AMD XDNA 1 NPU architecture and performance"},
+  "author": {"@type": "Person", "name": "Karim Salama", "url": "https://miraksalama.github.io/"},
+  "description": "An interactive illustration of measured AMD XDNA 1 experiments on a Ryzen 5 8645HS, covering data movement, matrix arithmetic and language models."
+}
+</script>
+<noscript><style>.deck,.events,#theme,footer{display:none!important}main{max-width:780px}main p{margin:1em 0}</style></noscript>
+<style>
+*{box-sizing:border-box}body{--bg:#090c10;--panel:#101419;--line:#293037;--ink:#f4f4f1;--muted:#a3acb4;--amber:#ffac61;--aqua:#54e2d0;--glaze:#ff9b4812;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;color-scheme:dark}
+body.light{--bg:#eff1f2;--panel:#fff;--ink:#171e27;--line:#cad2d8;--muted:#526172;--amber:#ac460c;--aqua:#09756d;--glaze:#ff99451f;color-scheme:light}
+header,footer,.row,.controls{display:flex;gap:14px;align-items:center;justify-content:space-between}header{height:64px;border-bottom:1px solid var(--line);padding:0 3.2vw}header strong{letter-spacing:.1em;font-size:14px}header small{border-left:1px solid var(--line);padding-left:14px;color:var(--muted)}svg{display:block}button,select{color:inherit;background:var(--panel);font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--amber)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}main{max-width:1510px;margin:auto;padding:24px 3.2vw 12px}.deck{display:grid;grid-template-columns:minmax(0,1fr) clamp(304px,27vw,382px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.stage{position:relative;background:#070a0d;isolation:isolate;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.scene{width:100%;position:relative;max-width:calc(104vh - 140px);aspect-ratio:1.25}canvas{position:absolute;width:100%;height:100%;display:block;inset:0}.tag,.metric,.hint,.num,#time,select,.eyebrow{font:12px/1.4 Consolas,monospace;letter-spacing:.075em}.tag{position:absolute;color:#d7e3e7;display:flex;align-items:center;gap:8px;left:18px;top:15px;z-index:2;background:#060a0ec4;padding:5px 10px;border:1px solid #b2cfd032;border-radius:20px;font-size:11px}.lightdot{width:7px;height:7px;border-radius:100%;background:#66f4dc;box-shadow:0 0 10px #48ebc9}.stage[data-paused] .lightdot{background:#a2afbf;box-shadow:none}
+.controls{padding:13px 18px;border-top:1px solid var(--line);gap:12px}.controls button{border:0;padding:9px;background:var(--amber);color:var(--bg);border-radius:50%}input{min-width:50px;flex:1;cursor:pointer;accent-color:var(--amber);height:5px}.controls select{font-size:12px;letter-spacing:0;padding:5px}.viewer{display:flex;flex-direction:column;min-width:0}.stage{flex:1}.metric{letter-spacing:0;color:var(--muted)}aside{border-left:1px solid var(--line);padding:clamp(18px,2.1vw,34px);display:flex;flex-direction:column;min-width:0}.eyebrow{font-weight:bold;color:var(--amber);font-size:11px;letter-spacing:.14em}h1{font-size:clamp(26px,2.24vw,38px);line-height:1.12;letter-spacing:-.04em;margin:18px 0 8px;font-weight:600}p{margin:0;color:var(--muted)}.result{font-weight:550;font-size:clamp(44px,4.1vw,65px);letter-spacing:-.055em;line-height:1.2;font-variant-numeric:tabular-nums}.result small{font:500 17px "Segoe UI",sans-serif;color:var(--muted);letter-spacing:0}.reading{border-block:1px solid var(--line);padding:16px 0 18px;margin:22px 0}.phase{margin-top:auto;padding-top:26px}.phase strong{font-size:17px;display:block;margin:7px 0}.phase p{font-size:14px}.shift{display:flex;gap:6px}.shift button{padding:5px 8px}.events{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:15px}.events button{min-width:0;padding:13px 14px;text-align:left;line-height:1.25;font-weight:500}.num{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.events button[aria-pressed=true]{background:var(--glaze);border-color:var(--amber)}.events button[aria-pressed=true] .num,#rname{color:var(--amber)}footer{font-size:12px;color:var(--muted);padding:16px 1px 5px;flex-wrap:wrap}a{color:inherit}.legend{display:flex;gap:16px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.wide{gap:6px}#info{font-size:14px}#theme{font-size:13px;display:flex;gap:8px;align-items:center}.stage:fullscreen .scene{max-width:125vh}.stage:fullscreen{width:100vw;height:100vh}.expand{position:absolute;top:14px;right:16px;background:#050b11ac;color:#ddd;padding:7px;border-color:#ffffff30}
+@media(max-width:1040px){.events{grid-template-columns:repeat(3,1fr)}main{padding:14px}aside{padding:18px}.reading{margin:14px 0;padding:10px 0}.phase{padding-top:15px}.events button{padding:10px}.num{margin-bottom:3px}header{height:54px}}
+@media(max-width:780px){.deck{display:flex;flex-direction:column}aside{border-left:0;border-top:1px solid var(--line)}.reading{display:flex;align-items:center;gap:20px}.result{font-size:38px;white-space:nowrap}.result small{font-size:14px}header small{display:none}h1{margin:8px 0 4px}.phase{padding-top:12px}.controls{gap:8px;padding:10px}.tag{left:8px;top:7px;font-size:9px}.expand{top:7px;right:8px;padding:4px}.events{gap:6px}.events button{font-size:13px}main{padding:9px}.metric{font-size:11px}#time{font-size:10px}.reading p{font-size:13px}.legend{gap:10px}}
+.events{grid-template-columns:repeat(4,1fr);gap:7px}.events button{padding:9px 13px;display:flex;gap:9px;align-items:baseline;font-size:14px}.num{margin:0;white-space:nowrap}
+@media(min-width:781px){.scene{max-width:max(480px,calc(125vh - 387px))}aside{padding:clamp(16px,1.7vw,27px)}.reading{padding:11px 0;margin:15px 0}.phase{padding-top:15px}main{padding-top:16px}.events{margin-top:10px}}
+@media(max-width:1050px){.events button{display:block;font-size:13px;padding:7px 9px}.num{margin-bottom:2px}}
+@media(max-width:780px){.deck,.viewer{display:contents}main{display:flex;flex-direction:column}.stage{flex:auto;order:0;border-radius:12px 12px 0 0}.scene{max-width:min(100%,66vh)}.controls{order:1;border-radius:0 0 12px 12px;background:var(--panel)}.events{order:2;margin:10px 0}.events button{font-size:clamp(10px,2.1vw,13px);padding:6px}.num{font-size:10px}aside{order:3;background:var(--panel);border-radius:12px;padding:14px}footer{order:4}.phase{min-height:100px}header{height:46px}.reading{margin:10px 0}#name{font-size:23px}}
+@media(max-width:480px){.events{gap:4px}.events button{padding:6px 5px;font-size:11px;line-height:1.35}.scene{max-width:100%}}
+/* Keep the phase caption and inspector visible in full screen too. */
+.stage{flex-direction:column;justify-content:center;container-type:inline-size}
+.phasebar{width:100%;padding:10px 54px 10px 18px;display:flex;align-items:center;gap:14px;background:#0c1117;border-bottom:1px solid #293037;min-height:68px;color:#f2f6fa;margin-bottom:auto}
+.phasebar .tag{position:static;padding:4px 8px;flex-shrink:0}
+.phasebar strong{display:block;font-size:clamp(14px,2.1cqw,18px);line-height:1.2;font-weight:600;letter-spacing:-.015em}
+#phaseStep{font:600 11px/1.6 Consolas,monospace;letter-spacing:.09em}
+.scene{margin:auto 0}.stage:fullscreen .scene{max-width:min(100%,calc(125vh - 95px))}
+#glow:focus-visible{outline:2px solid #ffaf56;outline-offset:-3px}
+.stage .tip{position:absolute;z-index:3;background:#0b121bfd;color:#f5f8fc;border:1px solid #516172;border-top:2px solid var(--accent);border-radius:10px;box-shadow:0 7px 30px #000b;font:13px/1.34 "Segoe UI",sans-serif;padding:11px 14px;pointer-events:none;width:min(328px,96%);font-variant-numeric:tabular-nums}
+.tip b,.tip span{display:block}.tip b{font-weight:600;font-size:15px;color:var(--accent);margin-bottom:4px}.tip small{display:block;color:#aabccc;margin:6px 0 2px;font:11px/1.25 Consolas,monospace}
+.tip .bench{border-top:1px solid #38414c;margin-top:7px;padding-top:6px;color:#cddae5;font-size:12px}
+.tip .metricline{font-weight:600;margin-top:4px}
+#layoutSwitch{background:var(--panel);padding:8px;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--line)}
+#layoutSwitch[hidden]{display:none}#layoutSwitch button{font-size:13px;padding:5px 12px}
+#layoutSwitch [aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:var(--glaze)}
+@container (max-width:740px){.stage .tip{width:min(275px,96%);font-size:12px;padding:8px 10px;line-height:1.25}.tip b{font-size:13px}.tip .bench{margin-top:4px;padding-top:4px}.tip small{font-size:10px}}
+@container (max-width:550px){.phasebar .tag{display:none}.phasebar{padding-left:12px}.stage .tip{font-size:12px;padding:7px 10px}.tip b{font-size:13px}}
+@media(min-width:1051px){.events{grid-template-columns:repeat(5,1fr)}.scene{max-width:max(490px,calc(125vh - 445px))}}
+@media(max-width:780px){#layoutSwitch{order:1} .events{grid-template-columns:repeat(5,1fr)} .events button{padding:6px 4px}}
+@media(max-width:480px){.events{grid-template-columns:repeat(3,1fr)}.reading{flex-wrap:wrap;gap:4px}}
+header a,#source{font-size:13px;color:var(--aqua);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#source{margin-top:12px;align-self:flex-start}
+@media(max-width:410px){header,.row{gap:8px}header{flex-wrap:wrap;min-height:46px;height:auto;padding-block:5px}header strong{letter-spacing:0}header svg{display:none}#theme{padding:5px 8px}}
+</style></head><body>
+<header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
+<main>
+<noscript>
+<h1>Inside the AMD XDNA 1 NPU</h1>
+<p>Silicon Lab illustrates experiments on the 20 compute tiles in a Ryzen 5 8645HS. JavaScript enables the replay and tile inspector. The measured results are also available in the research log.</p>
+<p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#168">Five vertical paths</a> let all five columns share four RAM ports. Column 0 reaches RAM through column 1.</p>
+<p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#169">Matrix arithmetic</a> sustained 35.55 TOPS with 8-bit inputs and 4-bit weights. The tiles reused local data.</p>
+<p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#170">Skipping a known zero block</a> reduced median time from 5.00 ms to 2.62 ms in a matrix test.</p>
+<a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">All experiments on GitHub</a>
+</noscript>
+<section class="deck">
+<div class="viewer"><div class="stage" id="stage"><div class="phasebar"><div class="tag"><span class="lightdot"></span><span id="state">REPLAY</span></div>
+<div><div id="phaseStep"></div><strong id="phaseTitle"></strong></div></div>
+<div class="scene"><canvas id="chip" width="1800" height="1440" aria-label="Illustrated close-up of the 20 compute tiles in five columns and four rows"></canvas><canvas id="glow" width="1200" height="960" tabindex="0" aria-label="Inspect the chip. Use arrow keys to explore tiles, memory and ports. Press Escape to dismiss." aria-describedby="tip"></canvas></div><button class="expand" id="expand" title="Expand chip" aria-label="Expand chip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 10V4H10 M14 4H20V10 M4 14V20H10 M14 20H20V14"/></svg></button><div class="tip" id="tip" role="tooltip" hidden></div></div>
+<div id="layoutSwitch" role="group" aria-label="Compare layouts" hidden><button id="layoutA"></button><button id="layoutB"></button></div>
+<div class="controls"><button id="play"></button><span id="time"></span><input type="range" id="seek" min="0" max="1000" value="420" aria-label="Replay position"><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
+<aside><div class="row"><span class="eyebrow" id="exp"></span><div class="shift"><button id="prev" aria-label="Previous experiment">←</button><button id="next" aria-label="Next experiment">→</button></div></div>
+<h1 id="name"></h1><p id="work"></p><div class="reading"><div class="result" id="stat"></div><p id="baseline"></p></div><p id="info"></p><a id="source" href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Read the experiment on GitHub</a><div class="phase"><span class="eyebrow" id="rname"></span><strong id="activity"></strong><p id="action"></p></div></aside>
+</section>
+<nav aria-label="Experiments" class="events" id="events"></nav>
+<footer><div class="legend"><span><i style="background:var(--amber)"></i>Compute</span><span><i style="background:var(--aqua)"></i>Memory</span><span><i style="background:#a59ee9"></i>Output</span></div><div>Hover or tap a tile, memory block or port · Measured results · Illustrated timing · <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment log</a> · <a href="https://www.kernel.org/doc/html/latest/accel/amdxdna/amdnpu.html">Architecture</a></div></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), tau=Math.PI*2;
+const runs=[
+ [136,'All 20 tiles','The fifth column','One partition · 5 columns','140','/ 140','Correct tile results across seven inputs','All five columns worked together. The four tiles at the left were the ones we had struggled to reach.','all'],
+ [142,'Memory paths','Feeding the array','Memory reads · Turbo','39.09','GB/s','Four columns · 38.54 GB/s with five','Adding a fifth column barely changed useful bandwidth. This test moved data without loading a model.','ram'],
+ [150,'Paired tiles','One read, two tiles','LFM3 1.7B · Prompt processing','40.05','tokens/s','Up from 26.96 prompt tokens/s','Each pair shares weights. One tile processes eight prompt positions and its partner takes the next eight. All eight answer checks matched.','pairs'],
+ [152,'Eight pairs','Vertical or horizontal?','LFM3 1.7B · Prompt processing','40.48','tokens/s','Vertical · 40.50 tokens/s horizontal','Eight pairs used the same eight input streams. Changing the direction made less than a tenth of a percent difference. All 20 checks matched.','orientation'],
+ [153,'Ten pairs','Sharing eight streams','LFM3 1.7B · Prompt processing','32.88','tokens/s','Vertical · 32.90 tokens/s mixed','Four pairs took turns on two streams. The other six each had a stream. Inspect a pair for its finish time on the first block of layer 1.','balance'],
+ [157,'Fast prompts','Fewer instructions','LFM3 1.7B · Prompt processing','56.64','tokens/s','Up from 41.08 prompt tokens/s','Overlapping loads with arithmetic sped up reading. On six full turns, the improvement shrank to about 2.5%.','parallel'],
+ [163,'8-bit inference','Lighter weights','LFM3 1.7B · Answer generation','16.02','tokens/s','Up from 10.41 generated tokens/s','Using 8-bit weights for the main calculations cut weight buffers from 3,344 to 1,678 MiB. All six replies kept the key facts.','eight'],
+ [164,'8 vs 20 tiles','More tiles, same speed','LFM3 1.7B · Matched generation','16.79','tokens/s','20 tiles · 16.87 tokens/s with eight','All 489 generated tokens matched. Feeding more tiles through the same eight streams offered little benefit. Watch the replay switch between both layouts.','compare'],
+ [165,'Bottleneck','The cost of moving data','LFM3 1.7B · Generation step','54.30','ms','Transfer test · 63.98 ms for the full step','Moving data and synchronizing the tiles took longer than the 50 ms budget for 20 tokens/s. Weights made up 97% of scheduled bytes. The two timings come from separate runs.','traffic'],
+ [167,'Peak arithmetic','All cores firing','INT8 arithmetic · Performance','17.81','TOPS','17.65 TOPS average over the timed run','All twenty tiles repeat matrix calculations on local data. This synthetic test measures arithmetic capacity separately from language generation.','peak'],
+ [168,'Five paths','Five paths, four ports','INT8 arithmetic · Timed average','17.661','TOPS','Up 0.38% from 17.594 TOPS on two paths','Each column gets its own packet. The fastest run reached 17.915 TOPS. Both the path lengths and the packet count changed, so the test cannot isolate the effect of the extra ports.','vertical'],
+ [169,'4-bit weights','Twice the work per instruction','8-bit inputs · Sustained matrix throughput','35.55','TOPS','','With 4-bit weights, each instruction handles 16 products per output instead of eight. The tiles reuse local inputs. A language model also has to fetch its weights.','matrix'],
+ [170,'Skip zeros','Skipping a known zero block','8-bit matrix math · Median time on 20 tiles','2.62','ms','','The last eight rows of a 16-row weight matrix were all zero. Skipping them gave the same checked results 1.91× as fast. The test excludes the cost of finding zeros in a model.','sparse']
+];
+// The three phases illustrate one cycle, not a recorded time series.
+const captions={
+ all:['Two inputs enter through columns 1 and 2','Each tile adds its answer to the packet','Both chains return their answers for checking'],
+ ram:['Eight streams bring data in from RAM','Four columns read the incoming blocks','The tiles send back a check of what they read'],
+ pairs:['Eight pairs receive the model weights','Each pair reads 16 prompt tokens together','Each pair combines and returns its results'],
+ orientation:['Each pair receives one stream of weights','Eight pairs split the prompt work','One tile per pair returns the results'],
+ balance:['Four pairs share two of the eight streams','Ten pairs process equal pieces of the prompt','Shared pairs finish last as results return'],
+ parallel:['Two streams split their data between four pairs','Tiles load new values while doing the math','The pairs send back the prompt results'],
+ eight:['Eight streams deliver smaller 8-bit weights','Eight tiles calculate the next token','The model returns its next-token scores'],
+ compare:['Eight streams deliver the same 8-bit weights','The tiles work on different rows of the model','The model returns its next-token scores'],
+ traffic:['The original weight buffers feed eight tiles','Tiles check incoming data with the math skipped','Tiles return checks on the transferred data'],
+ peak:['Two inputs travel along the tile chains','All 20 tiles repeat calculations on local data','Each chain returns its check values'],
+ vertical:['Four RAM ports feed five columns','All 20 tiles repeat the same 8-bit calculation','Five packets return with one checksum per tile'],
+ matrix:['Five columns receive their matrix inputs','Each tile multiplies two small matrices','Each tile returns 64 values for checking'],
+ sparse:['Both runs start with the same 16 rows','Tiles multiply the selected rows','The host checks the returned values']
+};
+const choices={orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
+const duration=()=>choices[runs[idx].at(-1)]?36:18;
+let seed=4547;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const c=$('chip').getContext('2d'),g=$('glow').getContext('2d');c.scale(1.5,1.5);
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function grad(x,y,w,h,colors,across=true){let k=c.createLinearGradient(x,y,x+(across?w:0),y+(across?0:h));colors.forEach((v,i)=>k.addColorStop(i/(colors.length-1),v));rect(x,y,w,h,k)}
+function stroke(x,y,w,h,color,s=1){c.strokeStyle=color;c.lineWidth=s;c.strokeRect(x,y,w,h)}
+function edge(x,y,w,h,d){rect(x,y,w,h,'#0b1011');grad(x,y,w,d,['#3d453c','#ecdfae','#66634d','#cbc8ac','#47483e']);grad(x,y,d,h,['#797969','#ced0bc','#616455'],false);rect(x+w-d,y,d,h,'#39362a');rect(x,y+h-d,w,d,'#282f31')}
+function substrate(){
+rect(0,0,1200,960,'#072028');
+for(let i=0;i<1100;i++){let x=rng()*1200,y=rng()*960,s=rng()>.5?1:-1;c.strokeStyle=rng()>.5?'#38696966':'#00111688';c.lineWidth=rng()*2+.4;c.beginPath();c.moveTo(x,y);c.lineTo(x+s*46,y+46);c.lineTo(x+s*46,y+125);c.stroke();if(i%3===0){rect(x-3,y-3,6,6,'#031215');rect(x-2,y-2,4,4,'#b8a074')}}
+function cap(x,y,a){c.save();c.translate(x,y);c.rotate(a);rect(-19,-8,42,24,'#020609ab');edge(-18,-8,36,16,1.2);grad(-17,-7,34,14,['#585e61','#e6e5d5','#867b69','#d5d4c7','#757d81'],false);grad(-11,-7,22,14,['#352c22','#ab9170','#665344','#2c2c2b'],false);c.restore()}
+for(let k=0;k<2;k++){for(let j=0;j<17;j++)for(let i=0;i<3;i++)if(rng()>.14)cap(12+22*i+k*1130,60+j*51,Math.PI/2);
+for(let j=0;j<22;j++)if(rng()>.12)cap(84+j*49,14+k*930,0)}
+c.shadowBlur=32;c.shadowColor='#000';edge(76,34,1048,890,6);c.shadowBlur=0;grad(82,40,1036,878,['#5f5747','#c0b399','#746d5c','#433f37','#989381','#dbd4b9','#5c5950']);edge(91,49,1018,860,3);stroke(97,55,1006,848,'#1f242a',7);
+for(let i=0;i<9;i++)stroke(101+i,59+i,998-i*2,840-i*2,['#c49e68','#272521','#695d48'][i%3],.85);
+rect(110,68,980,822,'#131921');for(let i=0;i<310;i++){for(const y of [76,872]){rect(114+i*3.14,y,1.8,10,rng()<.72?'#c7b480':'#524741')}};
+for(let i=0;i<260;i++){for(const x of [117,1070])rect(x,90+i*3,13,1.8,rng()<.66?'#a29874':'#403b2f')}
+}
+const X=162,Y=129,W=181,H=137,tw=172,th=149,tileW=148,tileH=114;
+function block(x,y,w,h,tone,scale){rect(x,y,w,h,'#181c1d');stroke(x,y,w,h,'#94917c',.8);rect(x+1,y+1,w-2,h-2,tone);for(let v=1;v<h;v+=scale){rect(x+1,y+v,w-2,.75,'#080d13bb');if(v%4==1)rect(x+1,y+v+.8,w-2,.5,'#cab782cc')}for(let u=3;u<w-1;u+=5)rect(x+u,y+1,.65,h-2,'#06080c99')}
+function tile(x,y,col,row){
+c.save();c.translate(x,y);c.scale(tileW/tw,tileH/th);edge(0,0,tw,th,1.4);grad(2,2,tw-4,th-4,['#414044','#171e25','#5c4c37','#38372d','#1d3737']);
+for(let a=0;a<1450;a++){let u=3+rng()*(tw-12),v=3+rng()*(th-7);rect(u,v,rng()*8+.4,rng()*1.7+.5,['#b1a477','#193039','#06090d','#87734f','#929993','#745348'][a%6])}
+for(let j=0;j<4;j++){for(let i=0;i<3;i++)block(8+27*i,7+j*26,25,24,'#475458',2);block(128,8+j*26,35,22,'#5b4c3f',2)}
+for(let i=0;i<5;i++)block(8+i*23,117,21,23,'#343842',1.6);
+block(94,11,26,50,'#917858',3);block(93,69,27,31,'#6a6051',2);block(132,118,29,20,'#4b534e',1.5);
+for(let i=0;i<5;i++){rect(3,109+i*1.32,tw-6,.7,i%2?'#a79565':'#1d2025');rect(121+i*1.25,4,.6,th-8,'#c2a770');rect(tw+i*1.4,0,.85,H,'#967d565f');rect(0,th+i*1.4,W,.85,'#7c7649aa')}
+for(let j=0;j<14;j++)for(let i=0;i<10;i++){rect(8+i*8,8+j*7,1.4,1.4,'#cdd5d9aa')}
+c.restore()}
+substrate();
+for(let i=0;i<5;i++){let x=X+i*W;for(let j=0;j<4;j++)tile(x,Y+j*H,i,j);edge(x,688,tileW,60,2);
+for(let j=0;j<8;j++)block(x+4+j*17.7,693,16,49,'#2c4947',1.8);
+if(i)for(let j=0;j<90;j++){let u=x+7+rng()*(tileW-16);rect(u,751,rng()*1.5,77,rng()>.5?'#ad975c77':'#58696c88')}}
+const sheen=c.createLinearGradient(10,960,920,10);['#48abdb2c','#ffffff03','#f0be690a','#cf823b29','#aa66d516','#5cdcd020','#faf7e413'].forEach((s,i)=>sheen.addColorStop(i/6,s));rect(110,68,980,822,sheen);
+let tex=c.getImageData(0,0,1800,1440);for(let i=0;i<tex.data.length;i+=4){let d=(rng()-.5)*24;for(let k=0;k<3;k++)tex.data[i+k]+=d}c.putImageData(tex,0,0);
+let vign=c.createRadialGradient(610,480,250,610,480,750);vign.addColorStop(0,'#04060a00');vign.addColorStop(.72,'#02040722');vign.addColorStop(1,'#010408cb');rect(0,0,1200,960,vign);
+let idx=0,t=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,label='',hover=null;
+const circuits=[];for(let j=0;j<3;j++){let s=document.createElement('canvas');s.width=350;s.height=320;const a=s.getContext('2d');a.translate(88,85);let color=['255,133,36','55,240,216','180,146,255'][j];let halo=a.createRadialGradient(82,68,8,82,68,164);halo.addColorStop(0,'rgba('+color+',.62)');halo.addColorStop(.5,'rgba('+color+',.32)');halo.addColorStop(1,'rgba('+color+',0)');a.fillStyle=halo;a.fillRect(-86,-82,350,320);
+a.fillStyle='rgba('+color+',.26)';a.fillRect(2,2,tw-4,th-4);a.fillStyle='rgba('+color+',.86)';
+for(let m=0;m<4;m++)for(let n=0;n<3;n++){let x=9+n*27,y=8+m*26;for(let k=0;k<11;k++){a.fillRect(x,y+k*2,22,1.1)}}
+for(let m=0;m<450;m++)a.fillRect(5+rng()*151,5+rng()*132,rng()*10,.9);
+a.shadowBlur=7;a.shadowColor='rgb('+color+')';a.strokeStyle='rgba('+color+',.95)';a.lineWidth=1.25;for(const [x,y,w,h] of [[6,6,82,102],[92,10,29,53],[127,6,37,104],[6,116,116,25]])a.strokeRect(x,y,w,h);circuits.push(s)}
+const teal='#55ffe0',gold='#ffaf56',violet='#c0a4ff',cx=i=>X+i*W+tileW/2,cy=r=>Y+(5-r)*H+tileH/2;
+const chains=[[[1,2],[0,2],[0,3],[0,4],[0,5],[1,5],[1,4],[1,3]],[[2,2],[3,2],[4,2],[4,3],[4,4],[4,5],[3,5],[3,4],[3,3],[2,3],[2,4],[2,5]]];
+function linePath(points){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))}
+function trace(points,p,color,lit=true){
+ const lengths=points.slice(1).map(([x,y],i)=>Math.hypot(x-points[i][0],y-points[i][1]));
+ const total=lengths.reduce((s,v)=>s+v,0),d=Math.min(1,Math.max(0,p))*total;
+ g.save();g.lineJoin=g.lineCap='round';linePath(points);g.strokeStyle='#041318ce';g.lineWidth=11;g.stroke();
+ g.strokeStyle=color;g.lineWidth=3;g.globalAlpha=lit?.54:.18;g.stroke();
+ if(lit){
+ g.setLineDash([Math.max(1,d),total+5]);g.lineWidth=5;g.globalAlpha=.95;g.shadowColor=color;g.shadowBlur=12;g.stroke();g.setLineDash([]);
+ let rem=d;
+ for(let k=0;k<lengths.length;k++){if(rem>lengths[k]&&k<lengths.length-1){rem-=lengths[k];continue}
+ const [x,y]=points[k],a=Math.atan2(points[k+1][1]-y,points[k+1][0]-x);
+ g.translate(x+Math.cos(a)*rem,y+Math.sin(a)*rem);g.rotate(a);
+ g.fillStyle=color;linePath([[14,0],[-12,-12],[-7,0],[-12,12]]);g.closePath();g.fill();g.fillStyle='white';g.beginPath();g.arc(0,0,4,0,tau);g.fill();break}
+ }
+ g.restore()
+}
+function badge(x,y,str,color,size=22,width=150){
+ g.save();g.beginPath();g.roundRect(x-width/2,y-18,width,36,7);g.fillStyle='#050c13f2';g.fill();g.strokeStyle=color;g.globalAlpha=.6;g.lineWidth=1.6;g.stroke();g.globalAlpha=1;g.textAlign='center';g.textBaseline='middle';g.font='bold '+size+'px Consolas, monospace';g.fillStyle=color;g.fillText(str,x,y+1);g.restore()
+}
+// Each item follows the physical A/B placement of the gate and up projections.
+const vPair=(col,row)=>[[col,row],[col,row+1]];
+const hPair=(col,row)=>[[col+1,row],[col,row]];
+const vertical8=Array.from({length:8},(_,k)=>vPair(1+(k>>1),2+2*(k%2)));
+const horizontal8=Array.from({length:8},(_,k)=>hPair(1+2*(k>>2),2+k%4));
+const vertical10=[vPair(1,2),vPair(0,2),vPair(1,4),vPair(0,4),...vertical8.slice(2)];
+const mixed10=[0,2].flatMap(i=>[2,3,4,5].map(r=>hPair(i,r))).concat(vertical8.slice(6));
+const pairLayouts={pairs:[vertical8],orientation:[vertical8,horizontal8],balance:[vertical10,mixed10],parallel:[mixed10]};
+function streamFor(layout,k){return layout.length===8?k:k<4?k>>1:k-2}
+function pairAt(layout,i,r){return layout.findIndex(pair=>pair.some(([x,y])=>x===i&&y===r))}
+function paintPairs(layout,p,entry,exit){
+ for(const [k,pair] of layout.entries()){
+  const stream=streamFor(layout,k);
+  const feed=1+(stream>>1),x=cx(feed)+(stream%2?36:-36);
+  if(!entry&&!exit)continue;
+  // The input fans out to both workers. Only the partner sends the combined result.
+  for(const [col,row] of (entry?pair:[pair[1]])){
+   const toX=cx(col)+(stream%2?36:-36),toY=cy(row),route=[[x,809],[x,717]];
+   if(toX!==x)route.push([toX,717]);
+   route.push([toX,toY]);
+   trace(exit?route.reverse():route,p,exit?violet:teal)
+  }
+ }
+ layout.forEach((pair,k)=>{
+  const [[a,b],[c,d]]=pair,vertical=a===c,tint=vertical?'#7dd4ff':'#ffcb75';
+  const x=Math.min(cx(a),cx(c))-tileW/2-6,y=Math.min(cy(b),cy(d))-tileH/2-6;
+  const w=tileW+12+(vertical?0:W),h=tileH+12+(vertical?H:0);
+  g.save();g.beginPath();g.roundRect(x,y,w,h,13);g.strokeStyle='#050a10';g.lineWidth=8;g.stroke();
+  g.strokeStyle=tint;g.lineWidth=3.8;g.stroke();g.restore();
+  badge(x+w/2,y+h/2,'P'+(k+1),tint,25,k===9?64:50)
+ })
+}
+// Hardware references are separate from the selected run. Exp 144 single-tile INT8
+// medians in GOPS (physical ID = column × 4 + row − 2) and 20-tile HWiNFO mean.
+// Exp 142 solo-column RAM reads in GB/s, reordered from 1,2,3,4,0 into 0..4.
+const refs={
+ Performance:{tiles:[885,881,883,886,888,880,883,872,888,883,879,879,886,883,878,876,886,888,884,877],memory:[13.70,13.54,13.70,13.55,13.67],clock:'1.80 GHz'},
+ Turbo:{tiles:[885,884,884,886,885,880,883,879,889,881,879,880,889,881,883,883,885,884,887,873],memory:[13.79,13.82,13.85,13.83,13.78],clock:'1.80 GHz'}
+};
+// Exp 153 first-block, first-layer end times in milliseconds, including dispatch.
+const finish=[[8.919,10.1433,8.9208,10.1445,5.1597,5.1604,5.1621,5.1635,5.1155,5.1181],[8.9182,10.1479,8.9193,10.1497,5.1731,5.1476,5.1749,5.1764,5.1294,5.1329]];
+const speeds={orientation:['40.480','40.497'],balance:['32.880','32.899'],compare:['16.87','16.79'],matrix:['35.55','17.72'],sparse:['2.62','5.00']};
+// Experiments 168–170 use the same five paths. C0 crosses at the memory row only.
+const verticalPaths=Array.from({length:5},(_,col)=>{
+ const port=Math.max(1,col),channel=col===1?1:0;
+ const x=cx(port)+(port===1?(channel?28:-28):0);
+ const points=[[x,811],[x,717]];
+ if(col===0)points.push([cx(0),717]);
+ points.push([col===0?cx(0):x,cy(5)]);
+ return {port,channel,points};
+});
+const straightWork={
+ vertical:['Each tile reuses local inputs for repeated 8-bit matrix products.'],
+ matrix:['Each tile uses 4-bit weights and forms 16 products per output.','Each tile uses 8-bit weights and forms eight products per output.'],
+ sparse:['Each tile computes the first eight rows and skips the eight known zero rows.','Each tile computes all 16 rows, including eight known zero rows.']
+};
+function pathLabel(col){
+ const {port,channel}=verticalPaths[col];
+ return 'Port '+port+' · Channel '+channel+(col===0?' through C1 memory.':col===1?' · C0 uses the other channel.':'.');
+}
+function paintVertical(p,entry,exit,mode,variant){
+ for(const [col,{points}] of verticalPaths.entries()){
+  trace(exit?[...points].reverse():points,p,exit?violet:teal,entry||exit);
+  if(entry||exit||mode==='vertical')continue;
+  const both=mode==='matrix'?!variant:!!variant;
+  const text=(both?'16':'8')+(mode==='matrix'?' terms':' rows');
+  for(let row=2;row<=5;row++){
+   badge(cx(col),cy(row),text,gold,21,126);
+  }
+ }
+}
+let pinned=null,tipKey='';
+function inspect({i,j},mode,n,stage,layout,variant,ports,key){
+ const r=5-j,unit=i*4+r-2,compute=j<4,memory=j===4,chain=mode==='peak'||mode==='all';
+ const straight=straightWork[mode];
+ const active=(n===20||i!==0)&&(n!==8||j>=2),k=compute?pairAt(layout,i,r):-1;
+ const port=chain?(i<2?1:2):Math.max(1,i),exists=i!==0;
+ const enabled=compute?active:memory&& !chain?active:ports.includes(i);
+ const x=X+i*W,y=compute?Y+j*H:memory?688:755,h=compute?tileH:memory?60:100;
+ g.strokeStyle='white';g.lineWidth=3;g.strokeRect(x-3,y-3,tileW+6,h+6);
+ const tip=$('tip'),stamp=[key,i,j,!!pinned].join('/');
+ if(tipKey===stamp&&!tip.hidden)return;
+ tipKey=stamp;
+ const power=mode==='ram'?'Turbo':'Performance',ref=refs[power],exp=runs[idx][0];
+ let title,detail,route,rate='';
+ if(compute){
+  title='Tile '+unit+' · Column '+i+' · Row '+r;
+  if(!active){detail='Idle in this layout. The other '+n+' tiles handle this step.';route='No work assigned.'}
+  else if(k>=0){
+   const pair=layout[k],mate=pair.find(([a,b])=>a!==i||b!==r),s=streamFor(layout,k);
+   detail='Pair '+(k+1)+' · '+(mate[0]===i?'Vertical':'Horizontal')+' with tile '+(mate[0]*4+mate[1]-2)+'.';
+   route='Stream '+s+' via C'+(1+(s>>1))+(layout.length===10&&k<4?' · Shared with P'+((k^1)+1):' · Dedicated to this pair');
+   if(mode==='balance')rate='Pair finished at '+finish[variant][k].toFixed(2)+' ms · Layer 1, first block';
+   else rate=pair[0][0]===i&&pair[0][1]===r?'Works on half of the prompt block':'Partner tile · Combines the output';
+  }else if(straight){
+   detail=straight[variant];
+   route='C'+i+' · Rows 2 → 5 · '+pathLabel(i);
+  }else if(chain){
+   const path=chains[port-1],pos=path.findIndex(([a,b])=>a===i&&b===r);
+   const id=([a,b])=>'tile '+(a*4+b-2);
+   detail=mode==='all'?'Adds its own answer to a test packet.':'Repeats 8-bit matrix math on local values.';
+   route='From '+(pos?id(path[pos-1]):'port '+port)+' to '+(pos===path.length-1?'port '+port:id(path[pos+1]))+'.';
+  }else{
+   detail=mode==='traffic'?'Checks data movement with the model math removed.':mode==='ram'?'Reads test data from shared RAM.':'Processes its part of the model weights.';
+   route='Uses port '+port+(i===0?' through its neighbor C1.':'.');
+   if(mode==='compare'&&n===20)route+=' The largest steps use all 20 tiles.';
+  }
+ }else if(memory){
+  title='Column '+i+' · Local memory';
+  if(straight){
+   detail=i===1?'This memory tile relays C0 traffic in both directions.':i===0?'C0 reaches RAM through the memory tile in C1.':'The input passes up the column. Each tile keeps a local copy.';
+   route=pathLabel(i);
+  }else{
+   detail=chain?'This chain links tiles directly. The memory block is outside the illustrated route.':!active?'This column sits out this run.':['Holds incoming blocks close to the tiles.','Feeds nearby tiles as they work.','Buffers the results on the way back.'][stage];
+   route=i===0?'No direct RAM port. C0 can receive data through C1.':!chain&&active?'Two input streams through port '+i+(i===1&&n===20?' shared with C0.':'.'):'Local storage and RAM access are separate.';
+  }
+ }else{
+  title=exists?'Column '+i+' · RAM port':'Column 0 · No direct RAM port';
+  detail=!exists?'Column 0 borrows the connection in column 1 when needed.':!enabled?'No traffic here in this layout.':chain?'Carries the input and output for a chain of '+chains[i-1].length+' tiles.':'Connects shared RAM to the NPU.';
+  route=straight?(i===1?'Channel 0 serves C0 through C1 memory. Channel 1 serves C1.':pathLabel(i)):!exists?'The read rate below uses C1.':!enabled?'This port is idle.':chain?'Chain '+i+' · '+(i===1?'Columns 0 and 1':'Columns 2, 3 and 4'):'Input streams '+(2*i-2)+' and '+(2*i-1)+'.';
+ }
+ const run=speeds[mode]?.[variant]||runs[idx][4],units=runs[idx][5];
+ const stats=compute?'Tile alone · '+ref.tiles[unit]+' billion 8-bit operations/s':'Column alone · '+ref.memory[i].toFixed(2)+' GB/s RAM reads'+(i===0?' via C1':'');
+ tip.style.setProperty('--accent',enabled?[teal,mode==='ram'||mode==='traffic'?teal:gold,violet][stage]:'#c3cfda');
+ tip.replaceChildren();
+ function line(tag,value,cls){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;tip.append(el)}
+ line('b',title);line('span',detail);line('span',route);
+ if(rate)line('span',rate,'metricline');
+ line('span','Exp '+exp+' overall · '+run+' '+units,'metricline');
+ line('span','Separate tests · '+power+' · Exp '+(compute?'144':'142 / 144'),'bench');
+ line('span',stats);line('span','NPU clock · '+ref.clock+' average under load');
+ line('small',pinned?'Pinned · Click again or press Esc to close':'Click to pin · Recorded values, not live');
+ tip.style.left=i<3?'auto':'2%';tip.style.right=i<3?'2%':'auto';
+ tip.style.top=j<2?'auto':'72px';tip.style.bottom=j<2?'6px':'auto';tip.hidden=false
+}
+function draw(){
+ const mode=runs[idx].at(-1),compare=mode==='compare',options=choices[mode],variant=options&&t>=.5?1:0;
+ const straight=straightWork[mode];
+ const layout=pairLayouts[mode]?.[variant]||[],compact=mode==='eight'||mode==='traffic'||(compare&&!variant),u=options?t*2-variant:t;
+ const stage=u<.36?0:u<.68?1:2,ram=mode==='ram'||mode==='traffic',chain=mode==='peak'||mode==='all',n=compact?8:layout.length?layout.length*2:ram?16:20;
+ const entry=stage===0,exit=stage===2,p=entry?u/.36:exit?(u-.68)/.32:(u-.36)/.32,color=entry?teal:exit?violet:ram?teal:gold;
+ const key=[idx,stage,variant].join('-'),base=compact?2:0;
+ if(key!==label){
+  label=key;
+  const phase=['Input',ram?'Transfer':'Compute','Output'][stage];
+  const layoutName=options?options[variant]:mode==='pairs'?'8 vertical pairs':mode==='parallel'?'8 horizontal + 2 vertical':n+' tiles';
+  $('phaseStep').style.color=color;
+  $('phaseStep').textContent=('0'+(stage+1)+' / 03  ·  '+phase+'  ·  '+layoutName).toUpperCase();
+  $('phaseTitle').textContent=straight&&stage===1?straight[variant]:captions[mode][stage];
+  $('layoutSwitch').hidden=!options;
+  if(options){
+   const unit=runs[idx][5];
+   $('layoutSwitch').setAttribute('aria-label',straight?'Compare calculations':'Compare layouts');
+   ['layoutA','layoutB'].forEach((id,i)=>{$(id).textContent=options[i];$(id).setAttribute('aria-pressed',i===variant)});
+   $('stat').innerHTML=speeds[mode][variant]+' <small>'+unit+'</small>';
+   $('baseline').textContent=options[variant]+' · '+speeds[mode][1-variant]+' '+unit+' with '+options[1-variant].toLowerCase()
+  }
+  $('rname').textContent=n+' TILES  /  '+phase.toUpperCase();
+  $('activity').textContent=straight?'Five paths · Four RAM ports':layout.length?layout.length+' pairs · 8 streams':chain?'Two chains · 8 + 12 tiles':n===20?'Column 0 shares port 1':'Direct ports in columns 1–4';
+  $('action').textContent=straight?['C0 and C1 use separate channels on port 1. Each packet travels straight up its column from row 2 to row 5.','Each tile forwards the input before calculating independently. The replay illustrates the steps. Only the reported results were timed.','Each column returns its own packet. C0 sends its results through the memory tile in C1.'][stage]:
+   layout.length?(layout===mixed10?'Gold outlines link horizontal partners. Blue outlines link vertical partners. P1–P4 share two feeds.':layout===horizontal8?'Gold outlines connect neighbors in the same row. One stream per pair.':'Blue outlines connect neighbors in the same column. '+(layout.length===10?'P1–P4 share two feeds.':'One stream per pair.')):
+   chain?['Port 1 feeds the left chain through column 1. Port 2 feeds the right chain.',mode==='peak'?'The tiles reuse local data. No new weights arrive.':'Each tile fills its own slot before forwarding the packet.','The left chain crosses back at the top and exits via port 1. The right chain exits via port 2.'][stage]:
+   n===20?'Two streams each serve four tiles. Six more each serve two. This shows the largest projections.':
+   ram?'This test measures data movement. No language model calculations are running in this step.':'Only the lower two rows in columns 1–4 are assigned to this step.';
+ }
+ g.clearRect(0,0,1200,960);g.globalCompositeOperation='lighter';
+ for(let i=0;i<5;i++){
+ if(i===0&&n<20)continue;
+ const x=X+i*W,glint=.5+.5*Math.sin(u*tau*2-i*.6);
+ g.globalAlpha=chain||straight&&i!==1?0:(stage===1&&!ram&&mode!=='parallel'?.15:.56)*(.6+.4*glint);g.shadowBlur=12;g.shadowColor=exit?violet:teal;g.fillStyle=g.shadowColor;
+ for(let k=0;k<8;k++)g.fillRect(x+4+k*17.7,693,16,49);g.shadowBlur=0;
+ for(let j=base;j<4;j++){
+ const y=Y+j*H,beat=.5+.5*Math.sin(u*tau*1.65-(mode==='pairs'?Math.floor((3-j)/2):3-j)*1.45-i*.6);
+ const progress=entry?p:exit?1-p:1,offset=(3-j)/(4-base)*.52+(i===0?.3:.15);
+ const brightness=stage===1?.48+.47*beat:.04+.5*Math.max(0,Math.min(1,(progress-offset)*5));
+ g.globalAlpha=ram?brightness*.55:brightness;g.drawImage(circuits[entry?1:exit?2:ram?1:0],x-88*tileW/tw,y-85*tileH/th,350*tileW/tw,320*tileH/th);
+ if(stage===1&&!ram){g.globalAlpha=.8*beat;g.fillStyle='#ffb749';for(let k=0;k<4;k++)g.fillRect(x+8,y+7+k*20+Math.floor((u*4+i*.2+j*.25)%1*9)*2,66,2)}
+ }}
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const ports=chain?[1,2]:[1,2,3,4],top=cy(compact?3:5);
+ for(let i=0;i<5;i++){
+ const x=cx(i);badge(x,101,'C'+i,i===0?gold:'#dde5ee',25,74);
+ const active=ports.includes(i);let portText=i===0?'NO PORT':active?(exit?'↓ OUT '+i:entry?'↑ IN '+i:'RAM '+i):'—';
+ badge(x,837,portText,i===0?gold:active?(exit?violet:teal):'#8795a3',24);
+ if(active&&(entry||exit||ram)){g.fillStyle='#05141a';g.fillRect(x-18,750,36,67);for(const yy of [765,796]){let d=exit?1:-1;linePath([[x-9,yy-d*6],[x,yy+d*3],[x+9,yy-d*6]]);g.strokeStyle=exit?violet:teal;g.lineWidth=4;g.stroke()}}
+ }
+ if(chain){
+ for(const [a,path] of chains.entries()){
+ const x=cx(a+1),pts=path.map(([i,r])=>[cx(i),cy(r)]),cut=a===0?4:6;
+ const input=[[x,810],...pts.slice(0,cut+1)],output=[...pts.slice(cut),[x-55,pts.at(-1)[1]],[x-55,717],[x,717],[x,810]];
+ trace(input,p,teal,entry);trace(output,p,violet,exit);
+ }
+ }else if(straight){
+ paintVertical(p,entry,exit,mode,variant)
+ }else if(layout.length){
+ paintPairs(layout,p,entry,exit)
+ }else{
+ for(const i of ports){
+ const x=cx(i),pts=[[x,811],[x,717],[x,top]];
+ trace(exit?pts.reverse():pts,p,exit?violet:teal,entry||exit||ram||mode==='parallel')
+ }
+ if(n===20){
+ const bridge=[[cx(1),717],[cx(0),717],[cx(0),top]];
+ trace(exit?bridge.reverse():bridge,entry?(p-.12)/.88:exit?p/.84:0,exit?violet:teal,entry||exit)
+ }}
+ badge(cx(0),782,n===20?'VIA C1':'IDLE',n===20?gold:'#9ca9b5',20,120);
+ if(n===20&&(entry||exit)){let y=chain?(exit?cy(5):cy(2)):717,mid=(cx(0)+cx(1))/2;
+ badge(mid,y-34,exit?'C0 → C1':'C0 ← C1',exit?violet:teal,21,124)}
+ if(pinned||hover)inspect(pinned||hover,mode,n,stage,layout,variant,ports,key);
+ else $('tip').hidden=true;
+ const seconds=duration();$('seek').value=Math.round(t*1000);$('time').textContent=(t*seconds).toFixed(1)+' / '+seconds+'s'
+}
+function choose(i,updateHash=true){
+ hover=pinned=null;label='';idx=(i+runs.length)%runs.length;
+ const [num,,name,work,val,unit,base,info]=runs[idx];
+ $('exp').textContent='EXPERIMENT '+num;$('name').textContent=name;$('work').textContent=work;
+ $('stat').innerHTML=val+' <small>'+unit+'</small>';$('baseline').textContent=base;$('info').textContent=info;
+ $('source').href='https://github.com/MirakSalama/xdna-first-gen-is-alive#'+num;
+ $('source').textContent='Read experiment '+num+' on GitHub';
+ [...$('events').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===idx));
+ if(updateHash)try{history.replaceState(null,'','#'+num)}catch{}
+ t=0;draw()
+}
+function openExperiment(){
+ const i=runs.findIndex(run=>String(run[0])===location.hash.slice(1));
+ choose(i<0?runs.length-1:i,false)
+}
+runs.forEach(([num,short],i)=>{let b=document.createElement('button');b.innerHTML='<span class="num">EXP '+num+'</span>'+short;b.onclick=()=>{choose(i);if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})};$('events').append(b)});
+function playState(){let title=play?'Pause replay':'Play replay';$('play').setAttribute('aria-label',title);$('play').title=title;$('play').innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="'+(play?'M5 3h3v14H5zm7 0h3v14h-3z':'M5 2l12 8-12 8z')+'"/></svg>';$('state').textContent=play?'REPLAY':'PAUSED';$('stage').toggleAttribute('data-paused',!play)}
+$('play').onclick=()=>{play=!play;playState()};$('prev').onclick=()=>choose(idx-1);$('next').onclick=()=>choose(idx+1);$('seek').oninput=e=>{play=false;playState();t=+e.target.value/1000;draw()};
+function hit(e){
+ const r=$('glow').getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width-X,y=(e.clientY-r.top)*960/r.height;
+ const i=Math.floor(x/W),j=y>=751?5:y>=683?4:Math.floor((y-Y)/H);
+ if(i<0||i>4||x%W>=tileW||j<0||y>859||(j<4&&(y-Y)%H>=tileH))return null;
+ return {i,j}
+}
+$('glow').onpointermove=e=>{
+ const point=hit(e);$('glow').style.cursor=point?'pointer':'default';
+ if(!pinned&&(hover?.i!==point?.i||hover?.j!==point?.j)){hover=point;draw()}
+};
+$('glow').onpointerleave=()=>{hover=null;draw()};
+$('glow').onclick=e=>{const point=hit(e);pinned=pinned&&point?.i===pinned.i&&point?.j===pinned.j?null:point;hover=null;draw()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){hover=pinned=null;draw();return}
+ if(e.target!==$('glow')||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ const {i,j}=pinned||hover||{i:1,j:3};
+ pinned={i:Math.min(4,Math.max(0,i+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))),j:Math.min(5,Math.max(0,j+(e.key==='ArrowDown')-(e.key==='ArrowUp')))};draw()
+});
+['layoutA','layoutB'].forEach((id,i)=>$(id).onclick=()=>{t=(t===1?.4999:t%.5)+.5*i;draw();if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})});
+function theme(light){
+ document.body.classList.toggle('light',light);
+ $('theme').textContent=light?'☾  Dark':'☀  Light';
+ $('theme').setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+}
+let savedTheme;
+try{savedTheme=localStorage.getItem('theme')||localStorage.getItem('xdna-skin')}catch{}
+theme(savedTheme?savedTheme==='light':matchMedia('(prefers-color-scheme: light)').matches);
+$('theme').onclick=()=>{
+ const light=!document.body.classList.contains('light');
+ theme(light);
+ try{for(const key of ['theme','xdna-skin'])localStorage.setItem(key,light?'light':'dark')}catch{}
+};
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();
+window.addEventListener('hashchange',openExperiment);
+openExperiment();
+t=choices[runs[idx].at(-1)]?.25:.5;draw();playState();
+function frame(ts){if(ts-last>32){if(play&&!document.hidden){t=(t+Math.min(120,ts-last)/(duration()*1000)*Number($('rate').value))%1;draw()}last=ts}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>

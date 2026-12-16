@@ -8,9 +8,15 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 169](#169), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 170](#170), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
-**[Inside the NPU](#inside-the-npu)** · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
+**[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
+
+## Silicon Lab
+
+[**Watch the NPU at work**](https://miraksalama.github.io/silicon-lab/). Pick an experiment, slow the replay down and select a tile to follow the data. Compare [horizontal and vertical pairs](https://miraksalama.github.io/silicon-lab/#152), [four-bit and eight-bit weights](https://miraksalama.github.io/silicon-lab/#169) or [skipping a block of zeros](https://miraksalama.github.io/silicon-lab/#170).
+
+The numbers come from the experiments. The moving lights illustrate the programmed layout and data paths. For offline use, download [the standalone HTML file](silicon/index.html) and open it in a browser.
 
 ## Inside the NPU
 
@@ -81,7 +87,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [What made follow-ups faster?](#history) · 105–135
 - [Can we reach all twenty tiles?](#silicon) · 136–149
 - [What improved real conversations?](#answers) · 150–167
-- [How do the arithmetic formats scale from one tile to twenty?](#arithmetic) · 168–169
+- [How do the arithmetic formats scale from one tile to twenty?](#arithmetic) · 168–170
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -90,7 +96,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 169 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 170 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -693,7 +699,7 @@ This is a curated results index, not a source distribution. It covers every numb
 
 ## Arithmetic
 
-*168–169 · How much math can the chip do when it can reuse its inputs?*
+*168–170 · How much math can the chip do when it can reuse its inputs?*
 
 <a id="168"></a>
 **168 · Five straight paths across four RAM ports**
@@ -735,6 +741,22 @@ Why did this nearly double the 8-bit result? The mixed instruction multiplies a 
 - **Timing.** Each configuration ran three blocks per format with five warm-ups and two short reference probes. We counted a multiply and an add separately. The timed average divides total work by summed submission-to-completion time. A peak is a single launch. Format rates are independent and cannot be added.
 - **Checks.** All 30 cases passed, covering 14,757 timed launches and 15,045 launches in total. Each tile returned 64 output values per launch, rotating through the full result. Timed inputs used small signed integers or exactly representable binary fractions.
 - **Limits.** The FP32 row approximates single precision with nine BF16 partial products and FP32 accumulation. It counts equivalent FP32 work. The largest normalized error across two short fractional probes was about 0.00005%. This does not guarantee exact FP32 behavior. Some wider integer formats needed extra instructions and temporary storage. These figures describe the compiled workloads.
+
+<a id="170"></a>
+**170 · What happens when we skip a known block of zeros?**
+
+On 20 tiles, computing the full matrix took **5.00 ms**. Skipping the half known to contain only zeros took **2.62 ms**. The result matched exactly. This 1.91× speedup applies to a synthetic matrix with the empty block known in advance. We did not measure the cost of locating zeros in model weights. The compiler could not link the native 2-of-4 sparse operation, so the test skipped a whole block explicitly.
+
+[Replay the comparison](https://miraksalama.github.io/silicon-lab/#170) · [Download all 30 timing records](results/170-workloads.csv)
+
+All five workloads ran on 1, 16 and 20 tiles with the same straight paths as 169 in Performance mode. The CPU prepared and checked inputs and outputs. The NPU did the timed calculations.
+
+- **Bitwise operations** reached 182.20 billion logical operations per second on 20 tiles.
+- **Eight-bit convolution** sustained 17.16 TOPS with four input channels and eight taps.
+- **Reciprocal and inverse square root** reached 4.80 and 5.04 billion evaluations per second. The largest relative error in the checked sums was below 1%.
+- **Mixed work** on alternating tiles took 7.26 ms versus 12.02 ms separately, including an empty relay to match the number of launches.
+
+All 9,599 launches passed their checks, including 9,407 timed calls. Integer outputs matched exactly. These rates use local data and do not predict conversation speed.
 
 ## Methods
 
