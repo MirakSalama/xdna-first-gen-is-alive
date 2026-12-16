@@ -1,0 +1,43 @@
+source_experiment,workload,unit,original,straight,throughput_change_percent,min_samples_per_arm,check
+137,bare,ms,28.210087,28.560107,-1.226,4,passed
+137,fresh,ms,206.08295,208.1754,-1.005,4,passed
+137,schedule,ms,2717.6038,2776.5979,-2.125,4,passed
+137,step,ms,28.244355,28.960217,-2.472,4,passed
+138,bare,ms,22.742628,23.080794,-1.465,4,passed
+138,fresh,ms,163.3955,164.8099,-0.858,4,passed
+138,schedule,ms,2214.53335,2219.6987,-0.233,4,passed
+138,spacing compact_aligned,steps/s,35.481991,35.200124,-0.794,,passed
+138,spacing compact_original_spacing,steps/s,33.487879,35.196378,5.102,,passed
+138,spacing original_aligned,steps/s,35.004475,34.120865,-2.524,,passed
+138,spacing original_original_spacing,steps/s,38.642513,40.737495,5.421,,passed
+138,step,ms,23.180024,23.201516,-0.093,4,passed
+139,packed_math,ms,36.7976,36.8078,-0.028,14,passed
+139,packed_transfer,ms,0.572,0.57845,-1.115,14,passed
+139,raw_math,ms,3.2488,3.28745,-1.176,14,passed
+139,raw_transfer,ms,0.5796,0.5929,-2.243,14,passed
+140,math,ms,0.8059,0.8048,0.137,14,passed
+140,transfer,ms,0.57825,0.56105,3.066,14,passed
+141,scalar,ms,49.37475,49.14855,0.46,14,passed
+141,vector,ms,33.6012,33.60235,-0.003,14,passed
+144,bf16,us,1504.3,1411.4,6.582,5,passed
+144,bit_mix,us,1223.5,1118.1,9.427,5,passed
+144,far,us,654.9,547.9,19.529,5,passed
+144,int8,us,9736.4,9705.7,0.316,5,passed
+144,leaky_relu,us,10763.0,10673.8,0.836,5,passed
+144,local_rw,us,5431.4,5342.1,1.672,5,passed
+144,mem,us,646.6,532.3,21.473,5,passed
+144,near,us,638.4,581.9,9.71,5,passed
+144,norm_step,us,12520.9,12414.8,0.855,5,passed
+144,sustained_int8,TOPS,17.662154,17.754796,0.525,224,passed
+144,sustained_int8,us,9726.94375,9676.189732,0.525,224,passed
+144,vector_add,us,693.6,581.5,19.278,5,passed
+145,prompt 24 positions,tokens/s,3.510989,3.508657,-0.066,1,same output and saved reference
+146,prompt 24 positions,tokens/s,23.395929,24.318578,3.944,1,same output and saved reference
+147,147_bf16 4096,us,373.95,291.65,28.219,20,passed
+147,147_bf16 65536,us,1481.3,1457.05,1.664,20,passed
+147,GB/s,GB/s,41.797035,42.595322,1.91,4,passed
+147,stream,ms,24.625425,24.095725,2.198,4,passed
+160,delivery and correction,tokens/s,8.027811,8.043011,0.189,1,same output and saved reference
+160,two complete turns,s,34.644192,34.560379,0.243,1,same output and saved reference
+164,delivery and correction,tokens/s,16.796265,16.808527,0.073,1,same output and saved reference
+164,two complete turns,s,28.096395,28.073443,0.082,1,same output and saved reference

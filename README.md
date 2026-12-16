@@ -8,13 +8,13 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 170](#170), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 172](#172), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
 ## Silicon Lab
 
-[**Watch the NPU at work**](https://miraksalama.github.io/silicon-lab/). Pick an experiment, slow the replay down and select a tile to follow the data. Compare [horizontal and vertical pairs](https://miraksalama.github.io/silicon-lab/#152), [four-bit and eight-bit weights](https://miraksalama.github.io/silicon-lab/#169) or [skipping a block of zeros](https://miraksalama.github.io/silicon-lab/#170).
+[**Watch the NPU at work**](https://miraksalama.github.io/silicon-lab/). Pick an experiment, slow the replay down and select a tile to follow the data. Compare [horizontal and vertical pairs](https://miraksalama.github.io/silicon-lab/#152), [four-bit and eight-bit weights](https://miraksalama.github.io/silicon-lab/#169) [skipping a block of zeros](https://miraksalama.github.io/silicon-lab/#170), [prompt reuse](https://miraksalama.github.io/silicon-lab/#171) or [return paths](https://miraksalama.github.io/silicon-lab/#172).
 
 The numbers come from the experiments. The moving lights illustrate the programmed layout and data paths. For offline use, download [the standalone HTML file](silicon/index.html) and open it in a browser.
 
@@ -88,6 +88,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [Can we reach all twenty tiles?](#silicon) · 136–149
 - [What improved real conversations?](#answers) · 150–167
 - [How do the arithmetic formats scale from one tile to twenty?](#arithmetic) · 168–170
+- [Do paired tokens or straight paths help LFM3?](#weight-reuse-and-routing) · 171–172
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -96,7 +97,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 170 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 172 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -757,6 +758,45 @@ All five workloads ran on 1, 16 and 20 tiles with the same straight paths as 169
 - **Mixed work** on alternating tiles took 7.26 ms versus 12.02 ms separately, including an empty relay to match the number of launches.
 
 All 9,599 launches passed their checks, including 9,407 timed calls. Integer outputs matched exactly. These rates use local data and do not predict conversation speed.
+
+## Weight reuse and routing
+
+*171–172 · Can faster arithmetic or simpler paths speed up an actual conversation?*
+
+<a id="171"></a>
+**171 · One weight read for two prompt tokens**
+
+Across three LFM3 conversations with one correction each, the model started writing **22.4% sooner** than [166](#166). The same six replies appeared in both runs, down to the last token. That includes picking a room with too few seats and running to the limit twice. Keep [163](#163) for quality.
+
+[Replay prompt reading and generation](https://miraksalama.github.io/silicon-lab/#171) · [Download the comparison](results/171-lfm3.csv)
+
+| Fresh control or trial | Mean wait for first token | Generated tokens/s | Core facts and natural stop | Six turns |
+|---|---:|---:|---:|---:|
+| 163 · 8 tiles · 8-bit | 8.58 s | 16.63 | 6/6 | 80.92 s |
+| 166 · 8 tiles · mixed | 6.64 s | 19.72 | 4/6 | 91.41 s |
+| 171 · 20 tiles · mixed and paired | 5.16 s | 19.38 | 4/6 | 83.40 s |
+
+In all 24 layers, the gate, up and down projections used native 8-bit inputs × 4-bit weights. Other projections stayed at 8-bit. Across 516 pairs, two known prompt positions shared the same weights. Attention and convolution stayed in order. Eight positions produced identical internal state with and without pairing. The largest projections used all 20 tiles.
+
+During writing, each next position depends on the previous one. The 30–35 tokens/s target remained out of reach. Across the four turns that passed the core checks in every run, 171 generated 19.92 tokens/s. Passing a core check does not guarantee the requested writing style. The two mixed runs produced 1,019 tokens each, versus 489 for 163. Generation rates count intervals between streamed tokens. Turn times exclude model loading and the paired state check. One fresh process per arm on the NPU in Performance mode. Tile count, routing and pairing changed together.
+
+<a id="172"></a>
+**172 · Straightening the paths**
+
+[Compare the two return paths](https://miraksalama.github.io/silicon-lab/#172) · [Download the paired measurements](results/172-routes.csv)
+
+**Long chains.** Replacing two winding paths with five vertical paths passed all seven tile identification challenges from [136](#136). The 20-tile communication tests from [144](#144) finished 9–18% sooner. Sustained 8-bit throughput changed from 17.662 to 17.755 TOPS (+0.53%). The sustained sweep ran for about two seconds per layout at 20 tiles. This short rerun changed the packet count and number of active ports too. The earlier [167 versus 168 comparison](#168) already covers the peak arithmetic replay.
+
+**Shorter return paths.** For eight streams, the two groups of four tiles on the left used to cross into a neighboring column and back. Each now combines results within its own column. The input still fans out. Column 0 shares port 1. Some layouts add a memory forwarding step. The full vector layer from 141 took 33.60 → 33.60 ms. Isolated streaming in 147 reached 41.80 → 42.60 GB/s.
+
+| LFM3 workload | Original → straight |
+|---|---:|
+| 145 · compressed prompt projection | 3.51 → 3.51 tokens/s (-0.07%) |
+| 146 · original-format prompt projection | 23.40 → 24.32 tokens/s (+3.94%) |
+| 160 · answer generation | 8.03 → 8.04 tokens/s (+0.19%) |
+| 164 · 8-bit answer generation | 16.80 → 16.81 tokens/s (+0.07%) |
+
+The prompt tests timed 24 positions after 16 warm-up positions. Each generation test used the delivery request and its correction. All four checks matched their original answers. One matched run per layout in Performance mode, with no other inference device. These short samples cannot establish small differences as repeatable gains. The CSV includes the other 20-tile checks from 137–141 and 147. The drawn paths illustrate the logical connections.
 
 ## Methods
 

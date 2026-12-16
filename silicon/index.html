@@ -54,6 +54,8 @@ header,footer,.row,.controls{display:flex;gap:14px;align-items:center;justify-co
 @media(max-width:480px){.events{grid-template-columns:repeat(3,1fr)}.reading{flex-wrap:wrap;gap:4px}}
 header a,#source{font-size:13px;color:var(--aqua);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#routeCase{font:inherit;font-size:14px;padding:7px 9px;border-radius:7px;color:var(--ink);border:1px solid var(--line);background:var(--panel);width:100%;margin:8px 0}
+#routeCase:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #source{margin-top:12px;align-self:flex-start}
 @media(max-width:410px){header,.row{gap:8px}header{flex-wrap:wrap;min-height:46px;height:auto;padding-block:5px}header strong{letter-spacing:0}header svg{display:none}#theme{padding:5px 8px}}
 </style></head><body>
@@ -65,6 +67,8 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#168">Five vertical paths</a> let all five columns share four RAM ports. Column 0 reaches RAM through column 1.</p>
 <p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#169">Matrix arithmetic</a> sustained 35.55 TOPS with 8-bit inputs and 4-bit weights. The tiles reused local data.</p>
 <p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#170">Skipping a known zero block</a> reduced median time from 5.00 ms to 2.62 ms in a matrix test.</p>
+<p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#171">Reusing weights across two prompt tokens</a> reduced average time to the first token to 5.16 seconds. The 4-bit versions still failed both venue questions.</p>
+<p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#172">Straight return paths</a> produced 16.81 tokens/s compared with 16.80 on the original layout in a two-turn LFM3 test.</p>
 <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">All experiments on GitHub</a>
 </noscript>
 <section class="deck">
@@ -74,7 +78,12 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <div id="layoutSwitch" role="group" aria-label="Compare layouts" hidden><button id="layoutA"></button><button id="layoutB"></button></div>
 <div class="controls"><button id="play"></button><span id="time"></span><input type="range" id="seek" min="0" max="1000" value="420" aria-label="Replay position"><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
 <aside><div class="row"><span class="eyebrow" id="exp"></span><div class="shift"><button id="prev" aria-label="Previous experiment">←</button><button id="next" aria-label="Next experiment">→</button></div></div>
-<h1 id="name"></h1><p id="work"></p><div class="reading"><div class="result" id="stat"></div><p id="baseline"></p></div><p id="info"></p><a id="source" href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Read the experiment on GitHub</a><div class="phase"><span class="eyebrow" id="rname"></span><strong id="activity"></strong><p id="action"></p></div></aside>
+<h1 id="name"></h1><p id="work"></p><select id="routeCase" aria-label="Experiment 172 workload" hidden>
+<option value="164">164 · 8-bit replies</option>
+<option value="160">160 · Original replies</option>
+<option value="146">146 · Original prompt weights</option>
+<option value="145">145 · Compressed prompt weights</option>
+</select><div class="reading"><div class="result" id="stat"></div><p id="baseline"></p></div><p id="info"></p><a id="source" href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Read the experiment on GitHub</a><div class="phase"><span class="eyebrow" id="rname"></span><strong id="activity"></strong><p id="action"></p></div></aside>
 </section>
 <nav aria-label="Experiments" class="events" id="events"></nav>
 <footer><div class="legend"><span><i style="background:var(--amber)"></i>Compute</span><span><i style="background:var(--aqua)"></i>Memory</span><span><i style="background:#a59ee9"></i>Output</span></div><div>Hover or tap a tile, memory block or port · Measured results · Illustrated timing · <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment log</a> · <a href="https://www.kernel.org/doc/html/latest/accel/amdxdna/amdnpu.html">Architecture</a></div></footer></main>
@@ -94,7 +103,9 @@ const runs=[
  [167,'Peak arithmetic','All cores firing','INT8 arithmetic · Performance','17.81','TOPS','17.65 TOPS average over the timed run','All twenty tiles repeat matrix calculations on local data. This synthetic test measures arithmetic capacity separately from language generation.','peak'],
  [168,'Five paths','Five paths, four ports','INT8 arithmetic · Timed average','17.661','TOPS','Up 0.38% from 17.594 TOPS on two paths','Each column gets its own packet. The fastest run reached 17.915 TOPS. Both the path lengths and the packet count changed, so the test cannot isolate the effect of the extra ports.','vertical'],
  [169,'4-bit weights','Twice the work per instruction','8-bit inputs · Sustained matrix throughput','35.55','TOPS','','With 4-bit weights, each instruction handles 16 products per output instead of eight. The tiles reuse local inputs. A language model also has to fetch its weights.','matrix'],
- [170,'Skip zeros','Skipping a known zero block','8-bit matrix math · Median time on 20 tiles','2.62','ms','','The last eight rows of a 16-row weight matrix were all zero. Skipping them gave the same checked results 1.91× as fast. The test excludes the cost of finding zeros in a model.','sparse']
+ [170,'Skip zeros','Skipping a known zero block','8-bit matrix math · Median time on 20 tiles','2.62','ms','','The last eight rows of a 16-row weight matrix were all zero. Skipping them gave the same checked results 1.91× as fast. The test excludes the cost of finding zeros in a model.','sparse'],
+ [171,'Token reuse','One weight read, two tokens','LFM3 1.7B · 8-bit inputs × 4-bit weights','5.16','s','','Sharing weights helped read the prompt. Both 4-bit versions gave identical replies. Four of six finished and passed the core checks. The 8-bit control passed six. One mistake was choosing 20 seats for 24 people.','reuse'],
+ [172,'Return paths','Straight or U-shaped?','LFM3 1.7B · 8-bit answers · Two turns','16.80','tokens/s','','The same 20 tiles wrote the same answers. We changed how the two leftmost groups combine results. Six shorter groups stayed in place. This is one matched run of the delivery request and its correction.','routes']
 ];
 // The three phases illustrate one cycle, not a recorded time series.
 const captions={
@@ -110,9 +121,11 @@ const captions={
  peak:['Two inputs travel along the tile chains','All 20 tiles repeat calculations on local data','Each chain returns its check values'],
  vertical:['Four RAM ports feed five columns','All 20 tiles repeat the same 8-bit calculation','Five packets return with one checksum per tile'],
  matrix:['Five columns receive their matrix inputs','Each tile multiplies two small matrices','Each tile returns 64 values for checking'],
- sparse:['Both runs start with the same 16 rows','Tiles multiply the selected rows','The host checks the returned values']
+ sparse:['Both runs start with the same 16 rows','Tiles multiply the selected rows','The host checks the returned values'],
+ reuse:['Eight streams carry packed weights','Two prompt tokens share a weight read','The tiles return separate results for both tokens'],
+ routes:['Four ports distribute eight weight streams','Tiles compute different parts of the same layer','Two groups turn sideways to combine their results']
 };
-const choices={orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
+const choices={reuse:['Read prompt','Write reply'],routes:['U-shaped','Straight'],orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
 const duration=()=>choices[runs[idx].at(-1)]?36:18;
 let seed=4547;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const c=$('chip').getContext('2d'),g=$('glow').getContext('2d');c.scale(1.5,1.5);
@@ -217,7 +230,7 @@ const refs={
 };
 // Exp 153 first-block, first-layer end times in milliseconds, including dispatch.
 const finish=[[8.919,10.1433,8.9208,10.1445,5.1597,5.1604,5.1621,5.1635,5.1155,5.1181],[8.9182,10.1479,8.9193,10.1497,5.1731,5.1476,5.1749,5.1764,5.1294,5.1329]];
-const speeds={orientation:['40.480','40.497'],balance:['32.880','32.899'],compare:['16.87','16.79'],matrix:['35.55','17.72'],sparse:['2.62','5.00']};
+const speeds={reuse:['5.16','19.38'],routes:['16.80','16.81'],orientation:['40.480','40.497'],balance:['32.880','32.899'],compare:['16.87','16.79'],matrix:['35.55','17.72'],sparse:['2.62','5.00']};
 // Experiments 168–170 use the same five paths. C0 crosses at the memory row only.
 const verticalPaths=Array.from({length:5},(_,col)=>{
  const port=Math.max(1,col),channel=col===1?1:0;
@@ -247,6 +260,42 @@ function paintVertical(p,entry,exit,mode,variant){
   }
  }
 }
+// For the LFM3 feed-forward stage the inputs fan out and the results merge.
+// Coordinates are [column, physical row]. The first two streams share port 1.
+const mergeMap={"145":{"original":[[[0,2],[0,3],[1,3],[1,2]],[[0,4],[0,5],[1,5],[1,4]]],"straight":[[[0,5],[0,4],[0,3],[0,2]],[[1,5],[1,4],[1,3],[1,2]]]},"146":{"original":[[[0,2],[0,3],[1,3],[1,2]],[[0,4],[0,5],[1,5],[1,4]]],"straight":[[[0,5],[0,4],[0,3],[0,2]],[[1,5],[1,4],[1,3],[1,2]]]},"160":{"original":[[[0,3],[1,3],[1,2],[0,2]],[[0,5],[1,5],[1,4],[0,4]]],"straight":[[[0,5],[0,4],[0,3],[0,2]],[[1,5],[1,4],[1,3],[1,2]]]},"164":{"original":[[[0,3],[1,3],[1,2],[0,2]],[[0,5],[1,5],[1,4],[0,4]]],"straight":[[[0,5],[0,4],[0,3],[0,2]],[[1,5],[1,4],[1,3],[1,2]]]}};
+const routeRates={"145": ["3.511", "3.509"], "146": ["23.396", "24.319"], "160": ["8.028", "8.043"], "164": ["16.796", "16.809"]};
+const changes={"145": "-0.07%", "146": "+3.94%", "160": "+0.19%", "164": "+0.07%"};
+let routeCase='164';
+$('routeCase').onchange=e=>{routeCase=e.target.value;label='';pinned=hover=null;draw()};
+function modelRoutes(bend){
+ const left=mergeMap[routeCase][bend?'original':'straight'];
+ return left.concat([2,3,4].flatMap(col=>[2,4].map(r=>[[col,r+1],[col,r]])));
+}
+function paintModel(mode,variant,p,stage){
+ const bend=mode==='routes'&&!variant,paths=modelRoutes(bend);
+ for(const [stream,path] of paths.entries()){
+  const port=1+(stream>>1),x=cx(port)+(stream%2?34:-34);
+  const lane=[ [x,810],[x,717] ],color=stage===2?violet:teal;
+  if(stage===0){
+   // Shared broadcast, not a chain through all the tiles.
+   for(const col of new Set(path.map(a=>a[0]))){
+    const dst=col!==port?cx(col)+(stream%2?34:-34):x;
+    const rows=path.filter(a=>a[0]===col).map(a=>a[1]);
+    trace([...lane,...(dst===x?[]:[[dst,717]]),[dst,cy(Math.max(...rows))]],p,color,true);
+   }
+  }else if(stage===2){
+   const coords=path.map(([i,r])=>[cx(i),cy(r)]);
+   const [x0,y0]=coords.at(-1),side=x0+(stream%2?-59:56);
+   trace([...coords,[side,y0],[side,717],...lane.slice().reverse()],p,color,true);
+  }else{
+   for(const [k,[i,r]] of path.entries()){
+    const name=mode==='reuse'?(variant?'1 token':'2 tokens'):'S'+(stream+1)+' · '+(k+1);
+    badge(cx(i),cy(r),name,stream===0?gold:stream===1?teal:'#dbedff',21,122);
+   }
+  }
+ }
+}
+
 let pinned=null,tipKey='';
 function inspect({i,j},mode,n,stage,layout,variant,ports,key){
  const r=5-j,unit=i*4+r-2,compute=j<4,memory=j===4,chain=mode==='peak'||mode==='all';
@@ -297,7 +346,15 @@ function inspect({i,j},mode,n,stage,layout,variant,ports,key){
   detail=!exists?'Column 0 borrows the connection in column 1 when needed.':!enabled?'No traffic here in this layout.':chain?'Carries the input and output for a chain of '+chains[i-1].length+' tiles.':'Connects shared RAM to the NPU.';
   route=straight?(i===1?'Channel 0 serves C0 through C1 memory. Channel 1 serves C1.':pathLabel(i)):!exists?'The read rate below uses C1.':!enabled?'This port is idle.':chain?'Chain '+i+' · '+(i===1?'Columns 0 and 1':'Columns 2, 3 and 4'):'Input streams '+(2*i-2)+' and '+(2*i-1)+'.';
  }
- const run=speeds[mode]?.[variant]||runs[idx][4],units=runs[idx][5];
+ if((mode==='reuse'||mode==='routes')&&compute){
+  const paths=modelRoutes(mode==='routes'&&!variant);
+  const lane=paths.findIndex(path=>path.some(([a,b])=>a===i&&b===r)),path=paths[lane];
+  const step=path.findIndex(([a,b])=>a===i&&b===r);
+  route='Stream '+(lane+1)+' · Port '+(1+(lane>>1))+' · Result merge '+(step+1)+' of '+path.length+'.';
+  detail=mode==='reuse'?(variant?'The next token depends on the last answer. The tile reads the weights again.':'Two known positions share the same 4-bit weights in this projection.'):
+    step+1===path.length?'This tile returns the combined result.':'Hands the result to column '+path[step+1][0]+', row '+path[step+1][1]+'.';
+ }
+ const run=speeds[mode]?.[variant]||runs[idx][4],units=mode==='reuse'&&variant?'tokens/s':runs[idx][5];
  const stats=compute?'Tile alone · '+ref.tiles[unit]+' billion 8-bit operations/s':'Column alone · '+ref.memory[i].toFixed(2)+' GB/s RAM reads'+(i===0?' via C1':'');
  tip.style.setProperty('--accent',enabled?[teal,mode==='ram'||mode==='traffic'?teal:gold,violet][stage]:'#c3cfda');
  tip.replaceChildren();
@@ -324,18 +381,37 @@ function draw(){
   const layoutName=options?options[variant]:mode==='pairs'?'8 vertical pairs':mode==='parallel'?'8 horizontal + 2 vertical':n+' tiles';
   $('phaseStep').style.color=color;
   $('phaseStep').textContent=('0'+(stage+1)+' / 03  ·  '+phase+'  ·  '+layoutName).toUpperCase();
-  $('phaseTitle').textContent=straight&&stage===1?straight[variant]:captions[mode][stage];
+  const reading=mode==='reuse',routing=mode==='routes';
+  $('routeCase').hidden=!routing;
+  if(routing){
+   speeds.routes=routeRates[routeCase];
+   const prompt=Number(routeCase)<150;
+   $('work').textContent=prompt?'LFM3 1.7B · 24 prompt positions':'LFM3 1.7B · Two delivery turns';
+   $('info').textContent=(prompt?'The same prompt left exactly the same model state. ':'The same 20 tiles wrote identical answers. ')+
+       'Watch S1 and S2 on the left. Six routes stay fixed. One run per layout. In a separate test, straight paths cut communication time by 9–18%.';
+  }
+  const special=reading&&variant?['The previous token enters the next step','Each tile works on a single position','The model chooses the next token']:
+     routing&&variant&&stage===2?['','','The two left groups now merge vertically']:null;
+  $('phaseTitle').textContent=special?special[stage]:straight&&stage===1?straight[variant]:captions[mode][stage];
   $('layoutSwitch').hidden=!options;
   if(options){
-   const unit=runs[idx][5];
-   $('layoutSwitch').setAttribute('aria-label',straight?'Compare calculations':'Compare layouts');
+   const unit=reading&&variant?'tokens/s':runs[idx][5];
+   $('layoutSwitch').setAttribute('aria-label',reading?'Compare prompt and reply':straight?'Compare calculations':'Compare layouts');
    ['layoutA','layoutB'].forEach((id,i)=>{$(id).textContent=options[i];$(id).setAttribute('aria-pressed',i===variant)});
    $('stat').innerHTML=speeds[mode][variant]+' <small>'+unit+'</small>';
    $('baseline').textContent=options[variant]+' · '+speeds[mode][1-variant]+' '+unit+' with '+options[1-variant].toLowerCase()
   }
+  if(routing){
+   $('baseline').textContent=options[variant]+' · '+changes[routeCase]+' for straight paths';
+  }
+  if(reading){
+   $('baseline').textContent=variant?'Generation · 19.72 with 166 · 16.63 with 163':'Mean wait for first token · 6.64 s with 166';
+  }
   $('rname').textContent=n+' TILES  /  '+phase.toUpperCase();
-  $('activity').textContent=straight?'Five paths · Four RAM ports':layout.length?layout.length+' pairs · 8 streams':chain?'Two chains · 8 + 12 tiles':n===20?'Column 0 shares port 1':'Direct ports in columns 1–4';
-  $('action').textContent=straight?['C0 and C1 use separate channels on port 1. Each packet travels straight up its column from row 2 to row 5.','Each tile forwards the input before calculating independently. The replay illustrates the steps. Only the reported results were timed.','Each column returns its own packet. C0 sends its results through the memory tile in C1.'][stage]:
+  $('activity').textContent=reading||routing?'20 tiles · 8 streams · 4 ports':straight?'Five paths · Four RAM ports':layout.length?layout.length+' pairs · 8 streams':chain?'Two chains · 8 + 12 tiles':n===20?'Column 0 shares port 1':'Direct ports in columns 1–4';
+  $('action').textContent=reading?(variant?'Answer generation uses one token at a time. The animation shows the feed-forward work.':'Two prompt positions share the largest calculations. Attention still runs in order.'):
+   routing?(variant?'Follow S1 and S2 down separate columns. C0 shares the port in C1.':'Follow S1 and S2 on the left. These groups merge across C0 and C1 during output.'):
+   straight?['C0 and C1 use separate channels on port 1. Each packet travels straight up its column from row 2 to row 5.','Each tile forwards the input before calculating independently. The replay illustrates the steps. Only the reported results were timed.','Each column returns its own packet. C0 sends its results through the memory tile in C1.'][stage]:
    layout.length?(layout===mixed10?'Gold outlines link horizontal partners. Blue outlines link vertical partners. P1–P4 share two feeds.':layout===horizontal8?'Gold outlines connect neighbors in the same row. One stream per pair.':'Blue outlines connect neighbors in the same column. '+(layout.length===10?'P1–P4 share two feeds.':'One stream per pair.')):
    chain?['Port 1 feeds the left chain through column 1. Port 2 feeds the right chain.',mode==='peak'?'The tiles reuse local data. No new weights arrive.':'Each tile fills its own slot before forwarding the packet.','The left chain crosses back at the top and exits via port 1. The right chain exits via port 2.'][stage]:
    n===20?'Two streams each serve four tiles. Six more each serve two. This shows the largest projections.':
@@ -362,7 +438,9 @@ function draw(){
  badge(x,837,portText,i===0?gold:active?(exit?violet:teal):'#8795a3',24);
  if(active&&(entry||exit||ram)){g.fillStyle='#05141a';g.fillRect(x-18,750,36,67);for(const yy of [765,796]){let d=exit?1:-1;linePath([[x-9,yy-d*6],[x,yy+d*3],[x+9,yy-d*6]]);g.strokeStyle=exit?violet:teal;g.lineWidth=4;g.stroke()}}
  }
- if(chain){
+ if(mode==='routes'||mode==='reuse'){
+ paintModel(mode,variant,p,stage)
+ }else if(chain){
  for(const [a,path] of chains.entries()){
  const x=cx(a+1),pts=path.map(([i,r])=>[cx(i),cy(r)]),cut=a===0?4:6;
  const input=[[x,810],...pts.slice(0,cut+1)],output=[...pts.slice(cut),[x-55,pts.at(-1)[1]],[x-55,717],[x,717],[x,810]];

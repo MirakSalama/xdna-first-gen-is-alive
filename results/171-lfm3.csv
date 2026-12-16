@@ -1,0 +1,4 @@
+experiment,tiles,power_mode,weight_mib,peak_process_mib,setup_s,turns_s,mean_first_token_s,generation_tokens_per_s,first_4_turns_tokens_per_s,core_pass_of_6,natural_stop_of_6,output_tokens,prompt_tokens_processed,paired_positions
+163,8,Performance,1678.13281,2339.81641,17.17099,80.91772,8.58433,16.62736,16.66193,6,6,489,1038,0
+166,8,Performance,1138.13281,1798.79297,30.34212,91.40508,6.63983,19.72144,20.28319,4,4,1019,1039,0
+171,20,Performance,1138.13281,1800.81641,33.71442,83.40285,5.15567,19.38239,19.91944,4,4,1019,1039,1032
