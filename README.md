@@ -1,8 +1,58 @@
 # XDNA First Gen Is Alive
 
-**What can a first-generation AMD Ryzen AI NPU actually do?** A field guide to 167 numbered experiments on one Ryzen 5 8645HS laptop. Start with the measurements below, then jump to the experiment that tested your question.
+My laptop had a dedicated AI processor that spent most of its day sitting idle. I wanted to see if it could carry a conversation.
 
-[Research home](https://github.com/MirakSalama/xdna-first-gen-is-alive) · [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) · [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime)
+**It could.** On a Ryzen 5 8645HS running Windows, the first-generation AMD XDNA NPU ran all 24 layers of LFM3 1.7B. Across [six conversation turns](#163), it generated **16.02 tokens per second**, up from 10.41. The CPU prepared the model and handled text. The NPU did the model math.
+
+The surprise came when we put all 20 tiles to work. In a separate [head-to-head test](#164), **eight tiles delivered 16.87 tokens/s. All twenty delivered 16.79.** The bigger win came from [switching to 8-bit math and halving the memory needed for weights](#163). Those weights accounted for [97% of the data our program scheduled for transfer](#165).
+
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 167](#167), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+
+**[Inside the NPU](#inside-the-npu)** · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
+
+## Inside the NPU
+
+Five columns, four compute tiles each. The grid is hardware. We chose the jobs and the routes. These drawings show how we explored **reading a prompt**, a separate step from generating the answer.
+
+![The 20-tile version of Experiment 150. Four support tiles in column zero sit beside eight computing pairs. Each column has local memory.](diagrams/xdna1.png)
+
+In [Experiment 150](#150), each pair read the same weights and split a block of 16 prompt tokens, eight per tile. The four orange tiles helped with activation and output in the [20-tile variant](#150.1).
+
+<details>
+<summary><strong>What if all 20 tiles did the math? Compare eight pairs with ten.</strong></summary>
+
+![Side-by-side sketches of eight pairs with four helpers and ten vertical pairs with no dedicated helpers.](diagrams/pair-layouts.png)
+
+The right side was our first proposal. We later tried ten vertical pairs and a mix of horizontal and vertical pairs. With equal work assigned, the two layouts were [effectively tied](#153).
+
+</details>
+
+<details>
+<summary><strong>How do eight streams feed ten pairs?</strong></summary>
+
+![Proposed feed from column one to column zero, with eight horizontal pairs and two vertical pairs.](diagrams/ten-pair-flow.png)
+
+[Experiment 151](#151) used this mix of pairs for two large calculations. Two streams each served two pairs. The other six served one pair each. Other stages kept eight pairs. We chose eight streams for this design. The experiment left the hardware limit open.
+
+</details>
+
+<details>
+<summary><strong>Follow a batch through the physical grid and back to memory.</strong></summary>
+
+![Twenty tiles in five columns. Blue arrows carry inputs from RAM, green arrows show reuse and orange arrows return results to RAM.](diagrams/grid-cycle.png)
+
+Start at shared RAM along the bottom. Follow blue up to the tiles, then orange back down. The tile positions follow the chip. The arrows sketch the proposed routes.
+
+</details>
+
+<details>
+<summary><strong>Where does the output go before the next token?</strong></summary>
+
+![A reservoir diagram showing partial results joining, returning to shared RAM or taking a proposed local shortcut, then a loop from token selection back to the model.](diagrams/water-cycle.png)
+
+Each layer feeds the next. The green shortcut was a design goal. After the last layer, the model scores possible next tokens. The selected token becomes the next input, and the cycle repeats.
+
+</details>
 
 ## Record book
 
