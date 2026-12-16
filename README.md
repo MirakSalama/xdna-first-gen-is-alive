@@ -8,7 +8,7 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 172](#172), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 173](#173), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
@@ -89,6 +89,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [What improved real conversations?](#answers) · 150–167
 - [How do the arithmetic formats scale from one tile to twenty?](#arithmetic) · 168–170
 - [Do paired tokens or straight paths help LFM3?](#weight-reuse-and-routing) · 171–172
+- [Can we predict enough tokens to reach 30 per second?](#173) · 173
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -97,7 +98,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 172 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 173 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -797,6 +798,15 @@ During writing, each next position depends on the previous one. The 30–35 toke
 | 164 · 8-bit answer generation | 16.80 → 16.81 tokens/s (+0.07%) |
 
 The prompt tests timed 24 positions after 16 warm-up positions. Each generation test used the delivery request and its correction. All four checks matched their original answers. One matched run per layout in Performance mode, with no other inference device. These short samples cannot establish small differences as repeatable gains. The CSV includes the other 20-tile checks from 137–141 and 147. The drawn paths illustrate the logical connections.
+
+<a id="173"></a>
+**173 · Could three guesses per step reach 30 generated tokens/s?**
+
+**Stop at replay.** We checked 489 saved LFM3 tokens from three conversations and their follow-ups. The original [163](#163), its repeat in [171](#171) and the 20-tile [164](#164) produced identical token sequences. For each guess the predictor could see only the prompt and the reply so far. It could copy up to three tokens from earlier text.
+
+The best of five rules copied what followed the longest matching phrase. After the six first tokens, it reduced 483 single-token steps to 282 simulated passes. Only 45 passes accepted all three guesses. At 164’s recorded 16.79 tokens/s, this projects **28.75 tokens/s** if extra verification and mistakes cost nothing. Reaching 30 at the same cost would require 270 passes or fewer. Even choosing among these guesses with hindsight took 280 passes (28.96 tokens/s).
+
+These are optimistic projections for these lookup rules. Saved output supplied the corrections. No new inference ran, so the speed and accuracy of an actual verifier remain untested. [Compare the replay estimates](results/173-replay.csv).
 
 ## Methods
 

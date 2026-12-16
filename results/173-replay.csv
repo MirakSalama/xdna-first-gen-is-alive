@@ -1,0 +1,7 @@
+rule,causal,saved_output_tokens,stream_steps,simulated_passes,assumed_reference_tokens_per_s,optimistic_projected_tokens_per_s
+lookup3,True,489,483,355,16.7874,22.8403
+longest,True,489,483,282,16.7874,28.7529
+frequent,True,489,483,284,16.7874,28.5504
+strong,True,489,483,317,16.7874,25.5783
+adaptive,True,489,483,310,16.7874,26.1559
+hindsight,False,489,483,280,16.7874,28.9583

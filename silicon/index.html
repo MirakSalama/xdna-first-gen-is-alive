@@ -57,6 +57,9 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #routeCase{font:inherit;font-size:14px;padding:7px 9px;border-radius:7px;color:var(--ink);border:1px solid var(--line);background:var(--panel);width:100%;margin:8px 0}
 #routeCase:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #source{margin-top:12px;align-self:flex-start}
+.offline-note{padding:14px 18px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;line-height:1.5;color:var(--muted);font-size:14px}
+.offline-note:target{border-color:var(--amber)}
+.offline-note strong{color:var(--ink)}.offline-note .eyebrow{display:block;margin-bottom:4px}
 @media(max-width:410px){header,.row{gap:8px}header{flex-wrap:wrap;min-height:46px;height:auto;padding-block:5px}header strong{letter-spacing:0}header svg{display:none}#theme{padding:5px 8px}}
 </style></head><body>
 <header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
@@ -86,6 +89,10 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </select><div class="reading"><div class="result" id="stat"></div><p id="baseline"></p></div><p id="info"></p><a id="source" href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Read the experiment on GitHub</a><div class="phase"><span class="eyebrow" id="rname"></span><strong id="activity"></strong><p id="action"></p></div></aside>
 </section>
 <nav aria-label="Experiments" class="events" id="events"></nav>
+<section class="offline-note" id="173" aria-label="Experiment 173 offline estimate">
+<span class="eyebrow">EXP 173 · OFFLINE ESTIMATE</span>
+<strong>Could prediction reach 30 tokens/s?</strong> Across 489 saved LFM3 tokens, the best lookup rule reduced 483 generation steps to 282. Even with free verification that projects to <strong>28.75 tokens/s</strong>. We stopped before a hardware run. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#173">See the replay results</a>
+</section>
 <footer><div class="legend"><span><i style="background:var(--amber)"></i>Compute</span><span><i style="background:var(--aqua)"></i>Memory</span><span><i style="background:#a59ee9"></i>Output</span></div><div>Hover or tap a tile, memory block or port · Measured results · Illustrated timing · <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment log</a> · <a href="https://www.kernel.org/doc/html/latest/accel/amdxdna/amdnpu.html">Architecture</a></div></footer></main>
 <script>
 'use strict';
