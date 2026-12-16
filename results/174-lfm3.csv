@@ -1,0 +1,3 @@
+experiment,load,cold_s,seconds,first,tokens,stream_steps,stream_s,tps,wall_tps,cold_tps,core_pass,complete,peak,stream_calls,total_calls,matched
+163,25.68316,111.92051,86.23736,9.18,489,483,30.77549,15.69431,5.6704,4.36917,6,6,2338.58984,,,
+174,19.37378,115.69623,96.32245,9.784,489,483,37.15504,12.99958,5.0767,4.22659,6,6,2341.51953,282,285,204

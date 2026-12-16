@@ -91,7 +91,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <nav aria-label="Experiments" class="events" id="events"></nav>
 <section class="offline-note" id="173" aria-label="Experiment 173 offline estimate">
 <span class="eyebrow">EXP 173 · OFFLINE ESTIMATE</span>
-<strong>Could prediction reach 30 tokens/s?</strong> Across 489 saved LFM3 tokens, the best lookup rule reduced 483 generation steps to 282. Even with free verification that projects to <strong>28.75 tokens/s</strong>. We stopped before a hardware run. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#173">See the replay results</a>
+<strong>Could prediction reach 30 tokens/s?</strong> Across 489 saved LFM3 tokens, the best lookup rule reduced 483 generation steps to 282. Even with free verification that projects to <strong>28.75 tokens/s</strong>. Experiment 174 measured <strong>13.00 tokens/s</strong> with verification included. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#173">See the replay results</a>
 </section>
 <footer><div class="legend"><span><i style="background:var(--amber)"></i>Compute</span><span><i style="background:var(--aqua)"></i>Memory</span><span><i style="background:#a59ee9"></i>Output</span></div><div>Hover or tap a tile, memory block or port · Measured results · Illustrated timing · <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment log</a> · <a href="https://www.kernel.org/doc/html/latest/accel/amdxdna/amdnpu.html">Architecture</a></div></footer></main>
 <script>
@@ -112,7 +112,8 @@ const runs=[
  [169,'4-bit weights','Twice the work per instruction','8-bit inputs · Sustained matrix throughput','35.55','TOPS','','With 4-bit weights, each instruction handles 16 products per output instead of eight. The tiles reuse local inputs. A language model also has to fetch its weights.','matrix'],
  [170,'Skip zeros','Skipping a known zero block','8-bit matrix math · Median time on 20 tiles','2.62','ms','','The last eight rows of a 16-row weight matrix were all zero. Skipping them gave the same checked results 1.91× as fast. The test excludes the cost of finding zeros in a model.','sparse'],
  [171,'Token reuse','One weight read, two tokens','LFM3 1.7B · 8-bit inputs × 4-bit weights','5.16','s','','Sharing weights helped read the prompt. Both 4-bit versions gave identical replies. Four of six finished and passed the core checks. The 8-bit control passed six. One mistake was choosing 20 seats for 24 people.','reuse'],
- [172,'Return paths','Straight or U-shaped?','LFM3 1.7B · 8-bit answers · Two turns','16.80','tokens/s','','The same 20 tiles wrote the same answers. We changed how the two leftmost groups combine results. Six shorter groups stayed in place. This is one matched run of the delivery request and its correction.','routes']
+ [172,'Return paths','Straight or U-shaped?','LFM3 1.7B · 8-bit answers · Two turns','16.80','tokens/s','','The same 20 tiles wrote the same answers. We changed how the two leftmost groups combine results. Six shorter groups stayed in place. This is one matched run of the delivery request and its correction.','routes'],
+ [174,'Prediction','Checking three guesses','LFM3 1.7B · 8-bit · Six turns','13.00','tokens/s','163 reached 15.69 tokens/s on 8 tiles','All 489 tokens matched. Sharing weights cut 483 streaming steps to 282 passes, but each took 132 ms on average. The break-even point was 109 ms. The animation shows a shared projection on 20 tiles. Eight leads handle the serial stages.','predict']
 ];
 // The three phases illustrate one cycle, not a recorded time series.
 const captions={
@@ -130,6 +131,7 @@ const captions={
  matrix:['Five columns receive their matrix inputs','Each tile multiplies two small matrices','Each tile returns 64 values for checking'],
  sparse:['Both runs start with the same 16 rows','Tiles multiply the selected rows','The host checks the returned values'],
  reuse:['Eight streams carry packed weights','Two prompt tokens share a weight read','The tiles return separate results for both tokens'],
+ predict:['Up to three guesses join the current token','20 tiles reuse weights across the positions','Keep matching tokens and discard the rest'],
  routes:['Four ports distribute eight weight streams','Tiles compute different parts of the same layer','Two groups turn sideways to combine their results']
 };
 const choices={reuse:['Read prompt','Write reply'],routes:['U-shaped','Straight'],orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
@@ -296,7 +298,7 @@ function paintModel(mode,variant,p,stage){
    trace([...coords,[side,y0],[side,717],...lane.slice().reverse()],p,color,true);
   }else{
    for(const [k,[i,r]] of path.entries()){
-    const name=mode==='reuse'?(variant?'1 token':'2 tokens'):'S'+(stream+1)+' · '+(k+1);
+    const name=mode==='predict'?'1 + ≤3':mode==='reuse'?(variant?'1 token':'2 tokens'):'S'+(stream+1)+' · '+(k+1);
     badge(cx(i),cy(r),name,stream===0?gold:stream===1?teal:'#dbedff',21,122);
    }
   }
@@ -353,12 +355,12 @@ function inspect({i,j},mode,n,stage,layout,variant,ports,key){
   detail=!exists?'Column 0 borrows the connection in column 1 when needed.':!enabled?'No traffic here in this layout.':chain?'Carries the input and output for a chain of '+chains[i-1].length+' tiles.':'Connects shared RAM to the NPU.';
   route=straight?(i===1?'Channel 0 serves C0 through C1 memory. Channel 1 serves C1.':pathLabel(i)):!exists?'The read rate below uses C1.':!enabled?'This port is idle.':chain?'Chain '+i+' · '+(i===1?'Columns 0 and 1':'Columns 2, 3 and 4'):'Input streams '+(2*i-2)+' and '+(2*i-1)+'.';
  }
- if((mode==='reuse'||mode==='routes')&&compute){
+ if((mode==='predict'||mode==='reuse'||mode==='routes')&&compute){
   const paths=modelRoutes(mode==='routes'&&!variant);
   const lane=paths.findIndex(path=>path.some(([a,b])=>a===i&&b===r)),path=paths[lane];
   const step=path.findIndex(([a,b])=>a===i&&b===r);
   route='Stream '+(lane+1)+' · Port '+(1+(lane>>1))+' · Result merge '+(step+1)+' of '+path.length+'.';
-  detail=mode==='reuse'?(variant?'The next token depends on the last answer. The tile reads the weights again.':'Two known positions share the same 4-bit weights in this projection.'):
+  detail=mode==='predict'?'The tile uses its part of the 8-bit weights for up to four positions at once. Only the verified prefix survives.':mode==='reuse'?(variant?'The next token depends on the last answer. The tile reads the weights again.':'Two known positions share the same 4-bit weights in this projection.'):
     step+1===path.length?'This tile returns the combined result.':'Hands the result to column '+path[step+1][0]+', row '+path[step+1][1]+'.';
  }
  const run=speeds[mode]?.[variant]||runs[idx][4],units=mode==='reuse'&&variant?'tokens/s':runs[idx][5];
@@ -445,7 +447,7 @@ function draw(){
  badge(x,837,portText,i===0?gold:active?(exit?violet:teal):'#8795a3',24);
  if(active&&(entry||exit||ram)){g.fillStyle='#05141a';g.fillRect(x-18,750,36,67);for(const yy of [765,796]){let d=exit?1:-1;linePath([[x-9,yy-d*6],[x,yy+d*3],[x+9,yy-d*6]]);g.strokeStyle=exit?violet:teal;g.lineWidth=4;g.stroke()}}
  }
- if(mode==='routes'||mode==='reuse'){
+ if(mode==='predict'||mode==='routes'||mode==='reuse'){
  paintModel(mode,variant,p,stage)
  }else if(chain){
  for(const [a,path] of chains.entries()){
