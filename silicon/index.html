@@ -93,6 +93,10 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <span class="eyebrow">EXP 173 · OFFLINE ESTIMATE</span>
 <strong>Could prediction reach 30 tokens/s?</strong> Across 489 saved LFM3 tokens, the best lookup rule reduced 483 generation steps to 282. Even with free verification that projects to <strong>28.75 tokens/s</strong>. Experiment 174 measured <strong>13.00 tokens/s</strong> with verification included. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#173">See the replay results</a>
 </section>
+<section class="offline-note" id="175" aria-label="Experiment 175 offline estimate">
+<span class="eyebrow">EXP 175 · OFFLINE ESTIMATE</span>
+<strong>Would fewer guesses help?</strong> Waiting for a two-token match cut misses from 112 to 34. Even assuming checks fell to 85 ms, the best four-position rule projected <strong>22.25 tokens/s</strong>. Knowing exactly when to use the same guesses would give 25.24. Both fell short of 30, so we skipped the hardware run. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive#175">Compare the estimates</a>
+</section>
 <footer><div class="legend"><span><i style="background:var(--amber)"></i>Compute</span><span><i style="background:var(--aqua)"></i>Memory</span><span><i style="background:#a59ee9"></i>Output</span></div><div>Hover or tap a tile, memory block or port · Measured results · Illustrated timing · <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment log</a> · <a href="https://www.kernel.org/doc/html/latest/accel/amdxdna/amdnpu.html">Architecture</a></div></footer></main>
 <script>
 'use strict';
