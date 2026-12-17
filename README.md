@@ -8,7 +8,7 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 177](#177), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 178](#178), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
@@ -94,6 +94,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [Would checking fewer guesses reach 30 tokens/s?](#175) · 175
 - [When should LFM3 skip a guess?](#176) · 176
 - [Can one read serve four positions?](#177) · 177
+- [Can eight positions double generation speed?](#178) · 178
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -102,7 +103,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 177 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 178 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -855,6 +856,17 @@ The first version reached **15.41 tokens/s** but made single-position checks sli
 **Where the time went.** Of the 2.98 seconds saved during generation versus 176, about 2.92 came from checks of three or four positions. The 267 single-position calls went from 20.03 to 19.98 seconds. That difference is small enough to be run variation. First-token waits absorbed nearly all the savings. Total time across six turns was **97.78 s** versus **97.82 s** on 176 and **95.35 s** on 163. The 30 tokens/s target remains open.
 
 One run per method in Performance mode. 177.1 reused the 163 and 176 measurements from the first batch. Each new image ran both with and without prediction. All model calculations ran on the NPU. [Conversation results](results/177-lfm3.csv) · [Compiled transfers in bytes](results/177-transfers.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#177)
+
+<a id="178"></a>
+**178 · Can eight positions double generation speed?**
+
+No gain on these six LFM3 turns. In Performance mode the four-position control reached **16.63 tokens/s**. Allowing up to seven guesses and a bonus reached **16.62 tokens/s**. Seven small online classifiers reached **10.72 tokens/s**. All three matched the 489 reference tokens, stopped naturally and passed all six fact checks.
+
+- **178 · Budget check.** At a hypothetical 160 ms per eight-position pass, reaching 30 or 35 tokens/s required roughly 86% or 91% conditional agreement in a constant-probability model. This is an estimate including turn boundaries.
+- **178.1 · Longer lookup.** We tested a single draft in up to two sequential groups of four, stopping on a mismatch. The 20-tile verifier launched 357 times in both runs. Eight tokens arrived together eight times. The 267 single-position checks alone took 19.03 seconds. The whole 30 tokens/s budget was 16.10 seconds.
+- **178.2 · Online prediction.** Seven NPU classifiers used the latest examples from each chat to predict future tokens from LFM3’s internal state. They missed the first guess 314 times in 378 streaming attempts. Only four attempts reached the second check. These small classifiers differ from prediction heads pretrained on a large corpus.
+
+One run per method, using the same underlying NPU program. The control and lookup alternated order by conversation. The classifier ran separately. Times including prompt processing were 90.29, 91.08 and 106.57 seconds respectively. Speed covers 483 intervals after the first token of each reply. Model calculations ran on the NPU. The host packed data, managed history and scheduled calls. A native eight-position verifier remains untested. [Measured results](results/178-lfm3.csv) · [Timing assumptions](results/178-budget.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#178)
 
 ## Methods
 

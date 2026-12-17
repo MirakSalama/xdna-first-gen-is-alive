@@ -119,7 +119,8 @@ const runs=[
  [172,'Return paths','Straight or U-shaped?','LFM3 1.7B · 8-bit answers · Two turns','16.80','tokens/s','','The same 20 tiles wrote the same answers. We changed how the two leftmost groups combine results. Six shorter groups stayed in place. This is one matched run of the delivery request and its correction.','routes'],
  [174,'Prediction','Checking three guesses','LFM3 1.7B · 8-bit · Six turns','13.00','tokens/s','163 reached 15.69 tokens/s on 8 tiles','All 489 tokens matched. Sharing weights cut 483 streaming steps to 282 passes, but each took 132 ms on average. The break-even point was 109 ms. The animation shows a shared projection on 20 tiles. Eight leads handle the serial stages.','predict'],
  [176,'Selective checks','When to predict','LFM3 1.7B · 8-bit · Six turns','13.95','tokens/s','Same verifier · 20 tiles','Selective checks missed the first guess 27 times, down from 112. Unfiltered prediction reached 12.90 tokens/s. The eight-tile control reached 15.32. All 489 tokens matched. The animation shows one projection.','selective'],
- [177,'Shared weights','One read per matrix','LFM3 1.7B · 8-bit · Six turns','13.27','tokens/s','One or more positions · 20 tiles','We cut 1.08 GB of repeated matrix reads from a four-position check. The same six turns reached 14.58 tokens/s on 176 and 14.24 on 163. All 489 output tokens matched. The animation illustrates one projection.','shared']
+ [177,'Shared weights','One read per matrix','LFM3 1.7B · 8-bit · Six turns','13.27','tokens/s','One or more positions · 20 tiles','We cut 1.08 GB of repeated matrix reads from a four-position check. The same six turns reached 14.58 tokens/s on 176 and 14.24 on 163. All 489 output tokens matched. The animation illustrates one projection.','shared'],
+ [178,'Eight positions','Can guesses save time?','LFM3 1.7B · 8-bit · Six turns','16.62','tokens/s','Two checks of up to four positions','The four-position control reached 16.63 tokens/s. Both wider policies reproduced all 489 tokens. A first mismatch ends the check. The animation shows the verification stage. No native eight-wide kernel was used.','eight']
 ];
 // The three phases illustrate one cycle, not a recorded time series.
 const captions={
@@ -140,9 +141,10 @@ const captions={
  predict:['Up to three guesses join the current token','20 tiles reuse weights across the positions','Keep matching tokens and discard the rest'],
  selective:['One confirmed token enters the model','20 tiles split the projection','The model returns the next token'],
  shared:['One confirmed token enters the model','The tiles calculate a single row','The model returns the next token'],
+ eight:['Look for a familiar phrase','Check the first four positions','Continue only if the first four predictions match'],
  routes:['Four ports distribute eight weight streams','Tiles compute different parts of the same layer','Two groups turn sideways to combine their results']
 };
-const choices={shared:['Direct','Selective'],selective:['Direct','Selective'],reuse:['Read prompt','Write reply'],routes:['U-shaped','Straight'],orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
+const choices={eight:['178.1 · Lookup','178.2 · Learned'],shared:['Direct','Selective'],selective:['Direct','Selective'],reuse:['Read prompt','Write reply'],routes:['U-shaped','Straight'],orientation:['8 vertical','8 horizontal'],balance:['10 vertical','8 horizontal + 2 vertical'],compare:['8 tiles','20 tiles'],matrix:['4-bit weights','8-bit weights'],sparse:['Skip zeros','All rows']};
 const duration=()=>choices[runs[idx].at(-1)]?36:18;
 let seed=4547;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const c=$('chip').getContext('2d'),g=$('glow').getContext('2d');c.scale(1.5,1.5);
@@ -247,7 +249,7 @@ const refs={
 };
 // Exp 153 first-block, first-layer end times in milliseconds, including dispatch.
 const finish=[[8.919,10.1433,8.9208,10.1445,5.1597,5.1604,5.1621,5.1635,5.1155,5.1181],[8.9182,10.1479,8.9193,10.1497,5.1731,5.1476,5.1749,5.1764,5.1294,5.1329]];
-const speeds={shared:['13.27','16.02'],selective:['13.95','15.08'],reuse:['5.16','19.38'],routes:['16.80','16.81'],orientation:['40.480','40.497'],balance:['32.880','32.899'],compare:['16.87','16.79'],matrix:['35.55','17.72'],sparse:['2.62','5.00']};
+const speeds={eight:['16.62','10.72'],shared:['13.27','16.02'],selective:['13.95','15.08'],reuse:['5.16','19.38'],routes:['16.80','16.81'],orientation:['40.480','40.497'],balance:['32.880','32.899'],compare:['16.87','16.79'],matrix:['35.55','17.72'],sparse:['2.62','5.00']};
 // Experiments 168–170 use the same five paths. C0 crosses at the memory row only.
 const verticalPaths=Array.from({length:5},(_,col)=>{
  const port=Math.max(1,col),channel=col===1?1:0;
@@ -306,7 +308,7 @@ function paintModel(mode,variant,p,stage){
    trace([...coords,[side,y0],[side,717],...lane.slice().reverse()],p,color,true);
   }else{
    for(const [k,[i,r]] of path.entries()){
-    const name=(mode==='selective'||mode==='shared')?(variant?'1 + ≤3':'1 token'):mode==='predict'?'1 + ≤3':mode==='reuse'?(variant?'1 token':'2 tokens'):'S'+(stream+1)+' · '+(k+1);
+    const name=mode==='eight'?'≤4 + ≤4':(mode==='selective'||mode==='shared')?(variant?'1 + ≤3':'1 token'):mode==='predict'?'1 + ≤3':mode==='reuse'?(variant?'1 token':'2 tokens'):'S'+(stream+1)+' · '+(k+1);
     badge(cx(i),cy(r),name,stream===0?gold:stream===1?teal:'#dbedff',21,122);
    }
   }
@@ -363,12 +365,12 @@ function inspect({i,j},mode,n,stage,layout,variant,ports,key){
   detail=!exists?'Column 0 borrows the connection in column 1 when needed.':!enabled?'No traffic here in this layout.':chain?'Carries the input and output for a chain of '+chains[i-1].length+' tiles.':'Connects shared RAM to the NPU.';
   route=straight?(i===1?'Channel 0 serves C0 through C1 memory. Channel 1 serves C1.':pathLabel(i)):!exists?'The read rate below uses C1.':!enabled?'This port is idle.':chain?'Chain '+i+' · '+(i===1?'Columns 0 and 1':'Columns 2, 3 and 4'):'Input streams '+(2*i-2)+' and '+(2*i-1)+'.';
  }
- if(((mode==='selective'||mode==='shared')||mode==='predict'||mode==='reuse'||mode==='routes')&&compute){
+ if(((mode==='selective'||mode==='shared'||mode==='eight')||mode==='predict'||mode==='reuse'||mode==='routes')&&compute){
   const paths=modelRoutes(mode==='routes'&&!variant);
   const lane=paths.findIndex(path=>path.some(([a,b])=>a===i&&b===r)),path=paths[lane];
   const step=path.findIndex(([a,b])=>a===i&&b===r);
   route='Stream '+(lane+1)+' · Port '+(1+(lane>>1))+' · Result merge '+(step+1)+' of '+path.length+'.';
-  detail=mode==='shared'?(variant?'One matrix read serves up to four positions. Attention and convolution still update in order.':'Only the confirmed position is processed. There are no guesses to check.'):mode==='selective'?(variant?'Up to three guesses share part of the weight reads. A first-token miss triggers one direct step.':'The same circuit processes one position per call, without guessing.'):mode==='predict'?'The tile uses its part of the 8-bit weights for up to four positions at once. Only the verified prefix survives.':mode==='reuse'?(variant?'The next token depends on the last answer. The tile reads the weights again.':'Two known positions share the same 4-bit weights in this projection.'):
+  detail=mode==='eight'?(variant?'Seven small classifiers use earlier internal states from this chat. LFM3 verifies their guesses.':'A matching phrase supplies up to seven guesses. LFM3 checks up to four positions at a time.'):mode==='shared'?(variant?'One matrix read serves up to four positions. Attention and convolution still update in order.':'Only the confirmed position is processed. There are no guesses to check.'):mode==='selective'?(variant?'Up to three guesses share part of the weight reads. A first-token miss triggers one direct step.':'The same circuit processes one position per call, without guessing.'):mode==='predict'?'The tile uses its part of the 8-bit weights for up to four positions at once. Only the verified prefix survives.':mode==='reuse'?(variant?'The next token depends on the last answer. The tile reads the weights again.':'Two known positions share the same 4-bit weights in this projection.'):
     step+1===path.length?'This tile returns the combined result.':'Hands the result to column '+path[step+1][0]+', row '+path[step+1][1]+'.';
  }
  const run=speeds[mode]?.[variant]||runs[idx][4],units=mode==='reuse'&&variant?'tokens/s':runs[idx][5];
@@ -407,13 +409,13 @@ function draw(){
    $('info').textContent=(prompt?'The same prompt left exactly the same model state. ':'The same 20 tiles wrote identical answers. ')+
        'Watch S1 and S2 on the left. Six routes stay fixed. One run per layout. In a separate test, straight paths cut communication time by 9–18%.';
   }
-  const special=mode==='shared'&&variant?['Choose up to three likely next tokens','Use each matrix once for all positions','Keep only the verified sequence']:mode==='selective'&&variant?['Look for a strong match in earlier text','Check up to three guesses together','Keep verified tokens and correct the first miss']:reading&&variant?['The previous token enters the next step','Each tile works on a single position','The model chooses the next token']:
+  const special=mode==='eight'&&variant?['Predict seven tokens from past examples','Verify up to four positions at a time','Discard the guesses after the first mistake']:mode==='shared'&&variant?['Choose up to three likely next tokens','Use each matrix once for all positions','Keep only the verified sequence']:mode==='selective'&&variant?['Look for a strong match in earlier text','Check up to three guesses together','Keep verified tokens and correct the first miss']:reading&&variant?['The previous token enters the next step','Each tile works on a single position','The model chooses the next token']:
      routing&&variant&&stage===2?['','','The two left groups now merge vertically']:null;
   $('phaseTitle').textContent=special?special[stage]:straight&&stage===1?straight[variant]:captions[mode][stage];
   $('layoutSwitch').hidden=!options;
   if(options){
    const unit=reading&&variant?'tokens/s':runs[idx][5];
-   $('layoutSwitch').setAttribute('aria-label',(mode==='selective'||mode==='shared')?'Compare generation methods':reading?'Compare prompt and reply':straight?'Compare calculations':'Compare layouts');
+   $('layoutSwitch').setAttribute('aria-label',(mode==='selective'||mode==='shared'||mode==='eight')?'Compare generation methods':reading?'Compare prompt and reply':straight?'Compare calculations':'Compare layouts');
    ['layoutA','layoutB'].forEach((id,i)=>{$(id).textContent=options[i];$(id).setAttribute('aria-pressed',i===variant)});
    $('stat').innerHTML=speeds[mode][variant]+' <small>'+unit+'</small>';
    $('baseline').textContent=options[variant]+' · '+speeds[mode][1-variant]+' '+unit+' with '+options[1-variant].toLowerCase()
@@ -455,7 +457,7 @@ function draw(){
  badge(x,837,portText,i===0?gold:active?(exit?violet:teal):'#8795a3',24);
  if(active&&(entry||exit||ram)){g.fillStyle='#05141a';g.fillRect(x-18,750,36,67);for(const yy of [765,796]){let d=exit?1:-1;linePath([[x-9,yy-d*6],[x,yy+d*3],[x+9,yy-d*6]]);g.strokeStyle=exit?violet:teal;g.lineWidth=4;g.stroke()}}
  }
- if((mode==='selective'||mode==='shared')||mode==='predict'||mode==='routes'||mode==='reuse'){
+ if((mode==='selective'||mode==='shared'||mode==='eight')||mode==='predict'||mode==='routes'||mode==='reuse'){
  paintModel(mode,variant,p,stage)
  }else if(chain){
  for(const [a,path] of chains.entries()){

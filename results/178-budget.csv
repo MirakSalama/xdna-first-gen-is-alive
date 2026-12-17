@@ -1,0 +1,6 @@
+estimate,width,assumed_ms,perfect_calls,ceiling_tps,required_conditional_match_30,required_conditional_match_35
+width4_at_recorded_mean,4,119.547,123,32.84758,0.93871,infeasible
+two_serial_width4_at_recorded_mean,8,239.0939,63,32.0655,0.979674,infeasible
+width8_120ms,8,120,63,63.88889,0.759405,0.813101
+width8_160ms,8,160,63,47.91667,0.857174,0.905775
+width8_200ms,8,200,63,38.33333,0.926835,0.97253
