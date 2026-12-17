@@ -8,7 +8,7 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 176](#176), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 177](#177), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
@@ -93,6 +93,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [Did checking guesses on 20 tiles actually help?](#174) · 174
 - [Would checking fewer guesses reach 30 tokens/s?](#175) · 175
 - [When should LFM3 skip a guess?](#176) · 176
+- [Can one read serve four positions?](#177) · 177
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -101,7 +102,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 176 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 177 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -843,6 +844,17 @@ Selective prediction raised streamed throughput by **16.9% over 174** and **8.1%
 The four-position block took 135.75 ms at the median on a fixed prompt prefix, with eight timed samples per width. Its scheduled weight reads grew from 1.76 GB for one position to 2.85 GB for four. Counting repeated matrix blocks in the first two stages accounts for 1.08 GB. These figures describe the program instructions. They do not measure physical RAM traffic or isolate the time caused by those reads.
 
 One run per method. Each of the three 20-tile methods ran first, second and third once across the three conversations. They share setup and process memory figures. The 163 control ran separately. [Conversation results](results/176-lfm3.csv) · [Block timings and scheduled bytes](results/176-widths.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#176)
+
+<a id="177"></a>
+**177 · Can one read serve four positions?**
+
+Yes. The 20-tile NPU now reads the first two large matrices of each LFM3 layer once for up to four positions. Each position still has its own values. Attention and short convolution update in sequence. A four-position call dropped **1.078 GB of repeated matrix reads** from the compiled schedule. Total scheduled weight reads fell from 2.849 to 1.761 GB. This is a program count per four-position call, not a physical RAM measurement or a saving on every token.
+
+The first version reached **15.41 tokens/s** but made single-position checks slightly slower. **177.1** uses a single-row calculation when there is no guess to verify and precomputes where the matrix starts. It reached **16.02 tokens/s**, versus **14.58** on 176 and **14.24** on 163 in this comparison. All six replies ended naturally, passed the fact checks and matched all 489 reference tokens. Generation alone covers 483 intervals after the first token of each turn.
+
+**Where the time went.** Of the 2.98 seconds saved during generation versus 176, about 2.92 came from checks of three or four positions. The 267 single-position calls went from 20.03 to 19.98 seconds. That difference is small enough to be run variation. First-token waits absorbed nearly all the savings. Total time across six turns was **97.78 s** versus **97.82 s** on 176 and **95.35 s** on 163. The 30 tokens/s target remains open.
+
+One run per method in Performance mode. 177.1 reused the 163 and 176 measurements from the first batch. Each new image ran both with and without prediction. All model calculations ran on the NPU. [Conversation results](results/177-lfm3.csv) · [Compiled transfers in bytes](results/177-transfers.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#177)
 
 ## Methods
 
