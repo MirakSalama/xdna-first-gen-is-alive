@@ -8,7 +8,7 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 175](#175), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 176](#176), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
@@ -92,6 +92,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [Can we predict enough tokens to reach 30 per second?](#173) · 173
 - [Did checking guesses on 20 tiles actually help?](#174) · 174
 - [Would checking fewer guesses reach 30 tokens/s?](#175) · 175
+- [When should LFM3 skip a guess?](#176) · 176
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -100,7 +101,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 175 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 176 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -829,6 +830,19 @@ We compared 24 rules for copying text from earlier in the same conversation. All
 Even choosing in hindsight when to use the existing three guesses gave 25.24 tokens/s at those prices. This limits the current lookup strategy under the stated assumptions. We did not measure a new hardware speed or answer quality. [All projections](results/175-screen.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#175)
 
 In the CSV, 163 and 164 identify ordinary step timings. The 85 and 100 columns assume that many milliseconds per check. A negative check budget means ordinary steps alone exceeded the available time.
+
+<a id="176"></a>
+**176 · When should LFM3 skip a guess?**
+
+Fresh NPU measurements on LFM3 1.7B in Performance mode. Across six turns the eight-tile 163 control generated **15.32 tokens/s**. On the same 20-tile verifier, direct generation reached **13.95**, unfiltered prediction **12.90** and selective prediction **15.08 tokens/s**. All four produced identical 489-token outputs with six natural stops and six fact checks. Streaming covers the 483 intervals after each first token.
+
+We preferred previous assistant text on tied matches, required longer matches in prompts and skipped a check after an immediate miss. The new rule accepted at least one guess in 63 of 90 checks. Immediate misses fell from 112 to 27. The 267 ordinary steps still took 19.1 seconds. The entire streaming budget at 30 tokens/s is 16.10 seconds.
+
+Selective prediction raised streamed throughput by **16.9% over 174** and **8.1% over direct generation on the same verifier**. The six turns still took 92.68 seconds compared with 88.71 for 163, excluding load. Keep 163 as the default. Even free checks would leave 19.10 seconds of ordinary steps with this policy, above the 16.10 seconds available at 30 tokens/s.
+
+The four-position block took 135.75 ms at the median on a fixed prompt prefix, with eight timed samples per width. Its scheduled weight reads grew from 1.76 GB for one position to 2.85 GB for four. Counting repeated matrix blocks in the first two stages accounts for 1.08 GB. These figures describe the program instructions. They do not measure physical RAM traffic or isolate the time caused by those reads.
+
+One run per method. Each of the three 20-tile methods ran first, second and third once across the three conversations. They share setup and process memory figures. The 163 control ran separately. [Conversation results](results/176-lfm3.csv) · [Block timings and scheduled bytes](results/176-widths.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#176)
 
 ## Methods
 
