@@ -61,9 +61,78 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .offline-note:target{border-color:var(--amber)}
 .offline-note strong{color:var(--ink)}.offline-note .eyebrow{display:block;margin-bottom:4px}
 @media(max-width:410px){header,.row{gap:8px}header{flex-wrap:wrap;min-height:46px;height:auto;padding-block:5px}header strong{letter-spacing:0}header svg{display:none}#theme{padding:5px 8px}}
+#labTabs{display:flex;gap:22px;margin:0 3.2vw;border-bottom:1px solid var(--line)}
+#labTabs button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:var(--muted);padding:12px 2px;font-weight:600}
+#labTabs [aria-selected=true]{border-color:var(--amber);color:var(--ink)}
+#replay[hidden],#flow[hidden]{display:none}
+#flow{--violet:#b4a8ff;max-width:1440px;margin:auto;padding:22px 3.2vw 44px}
+.light #flow{--violet:#6250b5}
+#flow h1,#flow h2,#flow p{margin:0;letter-spacing:normal;line-height:1.45}
+#flow h1{font-size:clamp(22px,3vw,32px)}#flow h2{font-size:21px}
+#flow p{color:var(--muted);font-size:14px}
+#flow .cap{font:600 11px/1.6 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--aqua)}
+#flow .spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#flow .inputs{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
+#flow label{display:grid;gap:5px;color:var(--muted);font-size:13px;min-width:0}
+#flow select{width:100%;min-width:0;color:var(--ink);font-size:14px;padding:9px}
+#flow .board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+#flow .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line)}
+#flow .steps button{text-align:left;border-radius:0;position:relative;border:0;border-bottom:3px solid transparent;padding:12px 14px;font-size:14px;font-weight:600}
+#flow .steps button:focus-visible{outline-offset:-3px}
+#flow .steps button span{display:block;color:var(--muted);font:12px/1.7 Consolas,monospace}
+#flow .steps button[aria-current=step]{background:linear-gradient(var(--glaze),var(--glaze)),var(--panel);border-color:var(--amber)}
+#flow .steps button[aria-current=step] span,#flow .steps button:hover{color:var(--amber)}
+#flow .steps button:disabled{color:var(--muted);cursor:default;text-decoration:line-through}
+#flow .work{display:grid;grid-template-columns:1.85fr 1fr}
+#flow .map{background:radial-gradient(ellipse at center,transparent,var(--bg)),radial-gradient(var(--line) .85px,transparent .9px);background-size:auto,16px 16px;display:grid;align-content:center;min-width:0;padding:10px}
+#flow svg{width:100%;font:600 14px 'Segoe UI',sans-serif;max-height:52vh}
+#flow svg text{fill:var(--ink);text-anchor:middle}
+#flow svg .sub{font:12px Consolas,monospace;fill:var(--muted)}
+#flow .signal{stroke-dasharray:4 10;animation:travel 1.8s linear infinite}
+#flow .fork{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+#flow .fork strong{color:var(--aqua)}
+#flow .fork s{text-decoration-thickness:1.5px}
+#flow .fork i{font-style:normal;color:var(--amber)}
+#flow .fork small{font-size:12px;margin-left:auto}
+@keyframes travel{to{stroke-dashoffset:-42}}
+#flow.paused .signal{animation-play-state:paused}
+#flow .info{border-left:1px solid var(--line);padding:22px;display:grid;gap:12px;align-content:start}
+#flow .info b{display:block;font-size:13px;margin-bottom:3px;color:var(--ink)}
+#flow .callout{border-left:2px solid var(--aqua);padding-left:12px}
+#flow .bar{padding:12px 18px;border-top:1px solid var(--line);font-size:13px}
+#flow .bar button{padding:6px 12px}
+#flow .primary{background:var(--amber);color:var(--bg);border-color:transparent;font-weight:650}
+#flow details{padding:14px 0;border-bottom:1px solid var(--line)}
+#flow summary{cursor:pointer;font-weight:600}
+#flow details p{margin-top:9px;max-width:95ch}
+#flow a{color:var(--aqua)}
+@media(max-width:900px){#flow .inputs{grid-template-columns:1fr 1fr}#flow .work{grid-template-columns:1fr}#flow .info{border:0;border-top:1px solid var(--line);padding:16px}#flow .steps{grid-template-columns:repeat(3,1fr)}#flow .steps button{padding:8px;font-size:13px}}
+@media(max-width:540px){#flow .map{overflow:auto;display:block;padding:0}#flow svg{min-width:500px;max-height:none}#flow .inputs{gap:8px}#flow select{font-size:13px;padding:7px 3px}#labTabs{gap:14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#flow .signal{animation:none}}
 </style></head><body>
 <header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
-<main>
+<nav id="labTabs" role="tablist" aria-label="Silicon Lab views"><button id="showReplay" role="tab" aria-selected="true" aria-controls="replay">Experiment replay</button><button id="showFlow" role="tab" aria-selected="false" tabindex="-1" aria-controls="flow">Phoenix Core &amp; Flow</button></nav>
+<main id="flow" hidden role="tabpanel" aria-labelledby="showFlow">
+<div class="spread"><div><div class="cap">Design preview · XDNA Gen 1</div><h1>Phoenix Core &amp; Flow</h1></div><p>Design only · No hardware running</p></div>
+<div class="inputs">
+<label>Model<select id="fModel"></select></label>
+<label>Task<select id="fTask"></select></label>
+<label>Plan cache<select id="fCache"><option>Verified match</option><option>New model</option><option>Driver changed</option><option>Unsupported operator</option></select></label>
+<label>Execution policy<select id="fPolicy"><option>NPU only</option><option>Allow iGPU assist</option><option>Allow CPU fallback</option></select></label>
+</div>
+<div class="board">
+<div class="bar spread"><span class="cap">Illustrative layout</span><select id="fLayout" aria-label="Preview tile layout" style="width:auto"><option>20 tiles · C0 via C1</option><option>16 tiles · C1–C4</option></select></div>
+<div class="steps" id="fSteps" aria-label="Inspect a stage"></div>
+<div class="fork" id="fFork"></div>
+<div class="work"><div class="map" id="fMap" tabindex="0" aria-label="Projected data path"></div>
+<div class="info"><div class="cap" id="fPhase"></div><h2 id="fTitle" aria-live="polite"></h2><p id="fAction"></p><p id="fAvoid" class="callout"></p><p id="fCheck"></p></div></div>
+<div class="spread bar"><div class="spread"><button id="fPlay" class="primary">Play path</button><button id="fPrev">Back</button><button id="fNext">Next</button></div><span id="fRoute"></span></div>
+</div>
+<details open><summary>Why this route?</summary><p id="fProof"></p><p id="fPlan"></p></details>
+<details><summary>How would a plan earn a place in the cache?</summary><p>Match the weights, graph, tokenizer or preprocessing, precision, input range, task, memory budget, device, driver, runtime, power mode and program hashes. Keep converted weights separate from the plan. Keep private conversation state separate from both.</p><p>Compare complete requests with a verified baseline. Require five paired wins, at least 5% median time saved, a gain above three median absolute deviations, no accuracy regression and no memory or tail latency regression. Otherwise retain the baseline. If nothing passes correctness, stop. Report cold conversion, cached load and execution separately.</p></details>
+<details><summary>What shaped the design?</summary><p>Ryzen AI NPU Lab, NPU Dictate and xdna1-camera informed device checks, speech and vision. AirLLM informed the distinction between fitting and running quickly. Magnitude and GCPU inspired selective scoring and command reuse. HexEn informed image quality checks. ONWX inspired grouped launches with safe recovery. Dash inspired independent GPU comparisons, including zero NPU assistance in a separate hybrid benchmark.</p><p>These are design references. All routes are hypothetical. Historical figures below the diagram are from different workloads. <a href="https://github.com/MirakSalama/xdna-first-gen-is-alive">Experiment archive</a></p></details>
+</main>
+<main id="replay" role="tabpanel" aria-labelledby="showReplay">
 <noscript>
 <h1>Inside the AMD XDNA 1 NPU</h1>
 <p>Silicon Lab illustrates experiments on the 20 compute tiles in a Ryzen 5 8645HS. JavaScript enables the replay and tile inspector. The measured results are also available in the research log.</p>
@@ -537,8 +606,128 @@ $('theme').onclick=()=>{
  try{for(const key of ['theme','xdna-skin'])localStorage.setItem(key,light?'light':'dark')}catch{}
 };
 $('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen();
-window.addEventListener('hashchange',openExperiment);
-openExperiment();
+;(()=>{
+const models=[
+['LFM 2.5 · 230M','Compact recurrent + attention','Prompt|Generate|Correction','Keep recurrent state and the fused vocabulary head together. Avoid staging the full output on the host.','209 · The 8-tile reference generated 66.20 tokens/s versus 58.09 on 16. Keep it as the control. A 20-tile win is unproven.'],
+['LFM 2.5 · 350M','Compact language model','Prompt|Generate|Correction','Bind this checkpoint’s dimensions and conversion separately. Reuse compatible operations only.','203 · Inventory baseline. The 230M layout and performance do not transfer automatically.'],
+['LFM3 · 1.7B','INT8 language model','Prompt|Generate|Correction|Concurrent chats','Share converted weights once. Batch known positions, skip unused prompt scores and keep independent state per conversation.','188 · Ten turns took 61.45 s versus 73.27 s in 187. Generation stayed near 16.5 tokens/s. The gain came from prompt and history handling.'],
+['Gemma 4 · E2B','Text path with layer embeddings','Prompt|Generate|Correction','Keep the body and vocabulary selector separate where instruction storage requires it. Reuse layer embeddings safely.','207 · Both layouts reached 11.6 tokens/s. Both repeated a reference arithmetic error. Exact tokens alone cannot certify answer quality.'],
+['Bonsai · 27B','Packed binary Q1 weights','Prompt|Generate','Stream packed weights in consumption order. Charge unpacking, temporary buffers and host waits to the request.','060 · 0.358 tokens/s in a short NPU run. Prepacking gained 1.85% for 540 MiB extra. ONWX used a different ternary model and newer chip.'],
+['Mixture of experts','Sparse expert routing','Prompt|Generate','Verify the router, selected experts and gather operations. Load only selected blocks if the routing contract permits it.','Concept only. No verified adapter in 209. An expert cache must preserve routing decisions.'],
+['Vision-language model','Image encoder + language model','Image prompt|Generate','Check both encoder and decoder plus the embedding bridge. Reuse image features only for an identical image and transform.','Concept only. A verified text adapter does not establish image support.'],
+['YOLOv8 · 640','Vision detector','Detect objects','Rank repeated convolutions and patch conversions. Keep compatible feature maps on device. Measure the entire frame.','208 · 20 tiles took 11.696 s versus 14.324 s on 16. The first convolution alone accounted for under 1% of frame time in the follow-up analysis.'],
+['Parakeet','Speech recognition','Transcribe','Stream bounded audio windows. Reuse overlap only where the encoder permits it. Verify the decoder separately.','012 · Prior encoder work is evidence for one stage. A complete registered speech route still needs validation.']
+];
+const id=s=>document.getElementById(s), [model,task,cache,policy]=['fModel','fTask','fCache','fPolicy'].map(id);
+models.forEach(m=>model.add(new Option(m[0])));
+let stage=0,timer=null,limit=5;
+const labels=['Identify','Check cache','Choose plan','Move data','Compute','Validate'];
+labels.forEach((name,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span>0'+(i+1)+' · '+(i<3?'CORE':i<5?'FLOW':'CORE')+'</span>'+name;
+ b.onclick=()=>jump(i);id('fSteps').append(b);
+});
+function scenario(){
+ const index=model.selectedIndex,[name,kind,,strategy,proof]=models[index],job=task.value,c=cache.selectedIndex,p=policy.selectedIndex;
+ const unsupported=c===3,blocked=unsupported&&p!==2,fallback=unsupported&&p===2;
+ const assist=!unsupported&&p===1&&['Prompt','Image prompt'].includes(job),hit=c===0,stale=c===2;
+ const route=blocked?'Stop · no compatible NPU path':fallback?'CPU reference required':assist?'NPU + iGPU candidate':'NPU arithmetic · CPU host';
+ const plan=hit?'Reuse verified plan':stale?'Recheck device bindings':unsupported?'Missing kernel':'Match supported operations';
+ const text=index<7,accuracy=index===7?'Compare tensors, class labels, missed objects, false positives and box overlap.':index===8?'Check word error rate, timestamps and dropped audio at window boundaries.':'Check deterministic token IDs and independently score task answers and corrections.';
+ const work=job==='Correction'?'Invalidate the edited suffix. Restore only an exact matching prefix and rebuild the rest.':job==='Concurrent chats'?'Share immutable weights across requests. Separate all private caches and track per-user latency.':job==='Prompt'?'Process known input positions together and score only required outputs.':job==='Generate'?'Read the weights for one dependent token at a time. Count generation separately from prompt speed.':job==='Image prompt'?'Encode image features once and verify the projection into the language model.':index===7?'Measure from image preparation through detections.':'Measure the whole audio window through final transcript.';
+ const check=hit?'The scenario assumes a verified match. Skip calibration, but still verify runtime bindings.':stale?'Discard the old timing choice. Retain converted weights only if their format and hashes still match.':unsupported?'The graph requires an operation outside the trusted NPU library.':'A new file has no timing history. Verify every operation and shape before preparing weights. Continue only if coverage is complete.';
+ const steps=[
+ ['Read the model contract',kind+' · '+job+'. Match graph, weights, shapes, precision and input processing before allocating buffers.','Do not trust a filename or reuse another model’s timings.','Host CPU inspects metadata. No inference yet.'],
+ [plan,check,'Keep the execution plan, weight conversion and private session state separate.','A plan must match the task, device and memory budget.'],
+ blocked?['Stop before execution','Report the missing operation. This policy does not permit a CPU reference run.','Do not launch a partial graph or silently change devices.','Add a validated kernel or explicitly allow CPU fallback.']:fallback?['Check CPU coverage','Use the CPU for the whole request only if a trusted reference engine covers it. Otherwise stop.','Avoid repeated device transfers for a fragmented graph.','This route is outside NPU-only results.']: [hit?'Bind the saved layout':'Compare eligible layouts',hit?'Use the winning compatible program for this task. Recheck available memory and keep a rollback plan.':'Screen straight 20- and 16-tile paths against the best verified baseline. Reject incorrect or oversized plans.',assist?'Only consider disjoint prompt slices when merging costs less than the time saved.':'Avoid recalibration on every request.','A tie keeps the established plan. Never replace a faster control just to occupy more tiles.'],
+ ['Prepare the inputs',fallback?'Load the reference weights in host memory. Keep the accelerator idle.':work,fallback?'No NPU conversion required.':'Use shared ports. Count copies, padding, setup and return traffic.','Overlap transfers only where useful work can hide them.'],
+ [blocked?'Stopped':fallback?'Run the CPU reference':assist?'Compare prompt placement':'Run the selected program',fallback?'Execute the supported reference graph on CPU.':assist?'Test independent output slices against NPU-only and iGPU-only baselines, including synchronization and merge time. Keep assistance off unless it wins.':strategy,'Reuse compatible buffers and commands. Discard partial output after interruption.',assist?'Hybrid timings stay separate from NPU scores.':text?'Measure first token, generation and complete response.':'Include preprocessing and postprocessing costs.'],
+ ['Check the result',accuracy,'Reject regressions. Roll back to a verified path or stop if none exists.',fallback?'Never store a CPU result as an NPU plan.':hit?'Keep a valid plan. Invalidate it after a failure.':'Save only a correct winner that clears the timing and memory gates.']
+ ];
+ return {steps,blocked,fallback,hit,assist,route,proof,strategy,plan,index,job};
+}
+function diagram(s){
+ const full=id('fLayout').selectedIndex===0;
+ const mint='var(--aqua)',gold='var(--amber)',violet='var(--violet)',line='var(--line)',panel='var(--panel)';
+ const compute=stage===4,device=!s.blocked&&!s.fallback,active=device&&(stage===3||compute),gpu=active&&s.assist;
+ const box=(x,y,w,h,c,r=9)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+panel+'" stroke="'+c+'" stroke-width="1.6"/>';
+ const label=(x,y,v,sub=false)=>'<text x="'+x+'" y="'+y+'" class="'+(sub?'sub':'')+'">'+v+'</text>';
+ const link=(d,c,on)=>'<path fill="none" stroke="'+line+'" stroke-width="3" d="'+d+'"/>'+(on?'<path class="signal" fill="none" stroke="'+c+'" marker-end="url(#fTip)" stroke-width="2.5" d="'+d+'"/>':'');
+ const node=(x,y,w,a,b,c)=>box(x,y,w,61,c)+label(x+w/2,y+25,a)+label(x+w/2,y+44,b,true);
+ let out=link('M170 52H240',mint,stage<=1)+link('M410 52H480',mint,stage===2)+link('M558 83V104H325V130',gold,active)+link('M90 83V152',gold,s.fallback&&stage>=2)+link('M90 213V320H205',mint,active)+link('M445 183H489',violet,gpu)+link('M445 306H563V285',violet,stage===5&&device)+link('M563 213V224',violet,stage===5&&s.assist)+link('M90 213V362H610V285',violet,stage===5&&s.fallback);
+ out+=node(12,22,158,'CPU · host','Model identity',stage===0?mint:line)+node(240,22,170,'Plan cache',['Match','Miss','Stale','No coverage'][cache.selectedIndex],stage===1?mint:line)+node(480,22,158,'Core',s.blocked?'Stop':s.fallback?'CPU check':s.hit?'Reuse':'Calibrate',stage===2?gold:line);
+ out+=node(12,152,156,s.fallback?'CPU · math':'System RAM',s.blocked?'No allocation':s.fallback?'If supported':'Weights + state',active||s.fallback&&stage>=3?mint:line);
+ out+=node(489,152,149,'iGPU',s.assist?'Prompt option':'Idle',gpu?violet:line)+node(489,224,149,'Result',s.blocked?'Blocked':'Quality check',stage===5?violet:line);
+ out+=box(205,130,240,216,active?gold:line,13)+label(325,153,'XDNA 1 · '+(device?(full?'20 tiles':'16 tiles'):'Idle'));
+ for(let x=0;x<5;x++){
+  const cx=237+44*x;
+  if(!x&&!full){out+=label(cx,232,'Off',true)+label(cx,297,'C0',true);continue}
+  for(let y=0;y<4;y++){
+   out+=box(cx-17,167+29*y,34,23,active?(compute?gold:mint):line,4);
+   if(active)out+='<rect x="'+(cx-14)+'" y="'+(170+29*y)+'" width="28" height="17" rx="2" fill="'+(compute?gold:mint)+'" opacity="'+(compute?.34:.1)+'"/>';
+  }
+  if(x)out+=link('M'+cx+' 306V174',mint,stage===3&&device);
+  out+=label(cx,297,'C'+x,true)+box(cx-16,305,32,12,x&&active?mint:line,2);
+ }
+ if(full)out+=link('M281 278H237V174',mint,stage===3&&device);
+ out+=label(325,336,full?'4 ports · C0 via C1':'4 ports · C1–C4',true);
+ return '<svg viewBox="0 0 650 380" role="img" aria-label="'+s.route+'. '+labels[stage]+'. Illustrative five-column layout."><defs><marker id="fTip" refX="4" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L5 3L0 6Z" fill="var(--ink)"/></marker></defs>'+out+'</svg>';
+}
+function render(){
+ const s=scenario();limit=s.blocked?2:5;stage=Math.min(stage,limit);
+ const chain=s.blocked?['Missing operation','Stop','Report unsupported operation']:
+  s.fallback?['Missing operation','Verify CPU engine','CPU reference only']:
+  s.hit?['Exact match','Reuse plan','Bind buffers']:
+  cache.selectedIndex===2?['Driver changed','Invalidate timings','Recheck bindings','Recalibrate']:
+  ['New weights','Verify graph','Prepare once','Compare layouts'];
+ id('fFork').innerHTML='<strong>'+chain[0]+'</strong>'+chain.slice(1).map(v=>'<i aria-hidden="true">→</i>'+v).join('')+
+  (s.hit?'<small>Skip <s>conversion</s> if cached · <s>calibration</s></small>':s.blocked?'<small>No buffers allocated</small>':'');
+ const [title,action,avoid,check]=s.steps[stage];
+ id('fPhase').textContent=(stage<3||stage===5?'Phoenix Core':'Phoenix Flow')+' / '+(stage+1)+' of '+(limit+1);
+ id('fTitle').textContent=title;id('fAction').textContent=action;
+ id('fAvoid').innerHTML='<b>Waste avoided</b>'+avoid;id('fCheck').innerHTML='<b>Decision rule</b>'+check;
+ id('fMap').innerHTML=diagram(s);id('fRoute').textContent=s.route;
+ id('fProof').textContent=s.proof;
+ id('fPlan').textContent=(s.blocked?'This scenario stops at coverage. ':s.fallback?'CPU fallback needs an independent reference engine. ':s.strategy+' ')+(s.index>=5&&s.index!==7?'This model type is a future adapter. ':'')+'The diagram illustrates a candidate layout. It does not report tile activity or a measured winner.';
+ [...id('fSteps').children].forEach((b,i)=>{b.disabled=i>limit;b.setAttribute('aria-current',stage===i?'step':'false')});
+ id('fPrev').disabled=!stage;id('fNext').textContent=stage===limit?'Restart':'Next';
+}
+function pause(){
+ clearInterval(timer);timer=null;id('fPlay').textContent='Play path';id('flow').classList.add('paused');
+}
+function jump(i){pause();stage=i;render()}
+function loadModel(){
+ task.replaceChildren(...models[model.selectedIndex][2].split('|').map(v=>new Option(v)));
+ const future=[5,6,8].includes(model.selectedIndex);
+ cache.options[0].disabled=cache.options[2].disabled=future;
+ if(future&&[0,2].includes(cache.selectedIndex))cache.selectedIndex=1;
+ jump(0);
+}
+id('fLayout').onchange=render;model.onchange=loadModel;task.onchange=()=>jump(0);cache.onchange=()=>jump(1);policy.onchange=()=>jump(2);
+id('fNext').onclick=()=>jump(stage===limit?0:stage+1);id('fPrev').onclick=()=>jump(Math.max(0,stage-1));
+id('fPlay').onclick=()=>{
+ if(timer)return pause();
+ if(stage===limit)jump(0);
+ id('flow').classList.remove('paused');id('fPlay').textContent='Pause path';
+ timer=setInterval(()=>{stage++;render();if(stage===limit)pause()},5200);
+};
+let initialized=false;
+function switchLab(){
+ const flow=location.hash==='#phoenix-flow';
+ id('replay').hidden=flow;id('flow').hidden=!flow;
+ [id('showReplay'),id('showFlow')].forEach((el,i)=>{const chosen=flow===Boolean(i);el.setAttribute('aria-selected',String(chosen));el.tabIndex=chosen?0:-1});
+ if(!flow){pause();openExperiment()}else if(!initialized){openExperiment()}
+ initialized=true;
+}
+id('showFlow').onclick=()=>{location.hash='phoenix-flow'};
+id('showReplay').onclick=()=>{location.hash=String(runs[idx][0])};
+id('labTabs').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();const target=id((e.key==='Home'||(e.key!=='End'&&id('flow').hidden===false))?'showReplay':'showFlow');target.focus();target.click();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+loadModel();window.addEventListener('hashchange',switchLab);switchLab();
+})();
 t=choices[runs[idx].at(-1)]?.25:.5;draw();playState();
-function frame(ts){if(ts-last>32){if(play&&!document.hidden){t=(t+Math.min(120,ts-last)/(duration()*1000)*Number($('rate').value))%1;draw()}last=ts}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(ts){if(ts-last>32){if(play&&!document.hidden&&!$('replay').hidden){t=(t+Math.min(120,ts-last)/(duration()*1000)*Number($('rate').value))%1;draw()}last=ts}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
