@@ -88,7 +88,8 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 #flow svg{width:100%;font:600 14px 'Segoe UI',sans-serif;max-height:52vh}
 #flow svg text{fill:var(--ink);text-anchor:middle}
 #flow svg .sub{font:12px Consolas,monospace;fill:var(--muted)}
-#flow .signal{stroke-dasharray:4 10;animation:travel 1.8s linear infinite}
+#flow #fSpeed{width:auto}
+#flow .signal{stroke-dasharray:4 10;animation:travel calc(1.8s / var(--play-rate,1)) linear infinite}
 #flow .fork{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
 #flow .fork strong{color:var(--aqua)}
 #flow .fork s{text-decoration-thickness:1.5px}
@@ -109,9 +110,97 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:900px){#flow .inputs{grid-template-columns:1fr 1fr}#flow .work{grid-template-columns:1fr}#flow .info{border:0;border-top:1px solid var(--line);padding:16px}#flow .steps{grid-template-columns:repeat(3,1fr)}#flow .steps button{padding:8px;font-size:13px}}
 @media(max-width:540px){#flow .map{overflow:auto;display:block;padding:0}#flow svg{min-width:500px;max-height:none}#flow .inputs{gap:8px}#flow select{font-size:13px;padding:7px 3px}#labTabs{gap:14px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#flow .signal{animation:none}}
+#breath[hidden]{display:none}
+#breath{--lilac:#b6adff;--danger:#ff858b;max-width:1310px;padding:24px 3.2vw 48px;margin:auto}
+.light #breath{--lilac:#6546b7;--danger:#b52037}
+#breath :is(h1,h2,p){margin:0;letter-spacing:normal;line-height:1.4}
+#breath h1{font-size:clamp(24px,3vw,34px)}
+#breath h2{font-size:clamp(20px,2vw,26px)}
+#breath p,#breath small,#breath label,#bName,#bShared{font-size:14px;color:var(--muted)}
+#breath .bTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#breath .bTag,#bState{font:600 12px/1.4 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--aqua)}
+.bPill{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:18px;font-size:13px}
+.bControls{display:grid;grid-template-columns:1.1fr 1.15fr 1fr;gap:14px;margin:18px 0}
+.bControls select{display:block;width:100%;margin-top:5px;color:var(--ink);padding:10px 8px}
+.bControls label,.bBody>*{min-width:0}
+.bBoard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bRail{display:grid;grid-template-columns:repeat(5,1fr);background:var(--line);gap:1px;border-bottom:1px solid var(--line)}
+.bRail button{border:none;border-radius:0;text-align:left;position:relative;padding:14px;line-height:1.5}
+.bRail button:focus-visible{outline-offset:-3px}
+.bRail button span{display:block;font:12px/1.5 Consolas,monospace;color:var(--muted)}
+.bRail button[aria-current=step]{box-shadow:inset 0 -3px var(--amber);background:linear-gradient(var(--glaze),var(--glaze)),var(--panel)}
+.bRail button[aria-current=step] span{color:var(--amber)}
+.bRail button:disabled{cursor:default;color:var(--muted);opacity:.65}
+.bBody{display:grid;grid-template-columns:1.32fr 1fr}
+.bMeters,.bStory{display:grid;align-content:start;padding:clamp(16px,2.3vw,32px);gap:12px}
+.bStory{border-left:1px solid var(--line);background:linear-gradient(155deg,var(--glaze),transparent 58%);gap:18px}
+#breath .bStory p{font-size:16px;color:var(--ink);line-height:1.55}
+.bTrack{display:flex;height:16px;overflow:hidden;border-radius:5px;background:var(--line)}
+.bTrack i{display:block;flex:none}
+#bOverall{height:24px}
+.bLegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.bLegend span:before{content:'';display:inline-block;width:9px;height:9px;background:var(--tone);margin-right:5px;border-radius:2px}
+.bLegend span:nth-child(2):before{background:var(--lilac)}
+.bLegend span:last-child:before{background:var(--muted)}
+#bLoad{accent-color:var(--tone);width:100%;height:18px;margin:0;cursor:pointer}
+#bWorkers{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:15px 0;border-block:1px solid var(--line);font-size:13px}
+#bWorkers .bTrack,#bPool{height:7px;margin-top:6px}
+#bEffect{border-left:3px solid var(--tone);padding-left:13px;color:var(--muted);font-size:14px}
+#bEffect b{display:block;color:var(--ink);margin-bottom:4px}
+#bMode{color:var(--amber)}
+#bPlay{background:var(--amber);color:var(--bg);font-weight:650}
+#bRoute{font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+#bInspect{color:var(--aqua)}
+#breath button:disabled{opacity:.55;cursor:default}
+#breath details{padding:14px 0;border-bottom:1px solid var(--line)}
+#breath summary{font-weight:600;cursor:pointer}
+#breath details p{max-width:95ch;margin-top:9px}
+@media(max-width:880px){.bBody{grid-template-columns:1fr}.bStory{border:0;border-top:1px solid var(--line)}.bControls{grid-template-columns:1fr 1fr}.bControls label:first-child{grid-column:1/-1}.bRail button{font-size:13px;padding:10px 6px}}
+@media(max-width:600px){#labTabs{gap:4px}#labTabs button{font-size:12px;flex:1}.bRail button{font-size:12px;text-align:center;padding:10px 1px}.bRail button span{font-size:10px}.bControls{grid-template-columns:1fr;gap:8px}#bWorkers{grid-template-columns:1fr}.bStory{gap:12px}#breath .bStory p{font-size:14px}}
+.bRail button:not(:last-child)::after{content:'›';font-size:22px;position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.bRail button[aria-current=step]::after{color:var(--amber)}
+@media(max-width:600px){.bRail button::after{display:none}}
+@media(prefers-reduced-motion:no-preference){.bRail button[aria-current=step]:not(:disabled){background-size:200% 100%;background-image:linear-gradient(110deg,var(--glaze) 25%,transparent 45%,var(--glaze) 65%);animation:bScan calc(5.5s / var(--play-rate,1)) ease-out 1}}
+@keyframes bScan{from{background-position:100% 0}to{background-position:0 0}}
 </style></head><body>
 <header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
-<nav id="labTabs" role="tablist" aria-label="Silicon Lab views"><button id="showReplay" role="tab" aria-selected="true" aria-controls="replay">Experiment replay</button><button id="showFlow" role="tab" aria-selected="false" tabindex="-1" aria-controls="flow">Phoenix Core &amp; Flow</button></nav>
+<nav id="labTabs" role="tablist" aria-label="Silicon Lab views"><button id="showReplay" role="tab" aria-selected="true" aria-controls="replay">Experiment replay</button><button id="showFlow" role="tab" aria-selected="false" tabindex="-1" aria-controls="flow">Phoenix Core &amp; Flow</button><button id="showBreath" role="tab" aria-selected="false" tabindex="-1" aria-controls="breath">Breath 2.0 &amp; Autonomy</button></nav>
+<main id="breath" role="tabpanel" aria-labelledby="showBreath" hidden>
+<div class="bTop"><div><div class="bTag">Silicon Lab &nbsp; / &nbsp; Design preview</div><h1>Phoenix Breath 2.0</h1><p>Follow one request from D1’s decision to the final check.</p></div><span class="bPill">Illustration only · No live inference</span></div>
+<div class="bControls">
+<label>Request<select id="bJob"><option>Repair a failing test</option><option>Quick greeting</option><option>Correct a follow-up</option><option>Review a long attachment</option></select></label>
+<label>Evidence for this model and task<select id="bEvidence"><option>New pairing</option><option>Reliable with review</option><option>Proven independently</option><option>Recent verification failure</option></select></label>
+<label>Your autonomy limit<select id="bLimit"><option>Guided</option><option>Assisted</option><option>Independent</option></select></label>
+</div>
+<div class="bBoard">
+<div class="bRail" id="bRail" aria-label="Inspect the projected decisions"></div>
+<div class="bBody">
+<div class="bMeters">
+<div class="bTop"><div class="bTag">Breath · Tightest context</div><strong id="bState" aria-live="polite"></strong></div>
+<div class="bTop"><h2 id="bLeft"></h2><span id="bName"></span></div>
+<div class="bTrack" id="bOverall"></div>
+<div class="bLegend"><span>Input</span><span>Tool + reply reserve</span><span>Safety margin</span></div>
+<label class="bTop" for="bLoad">Change input length <b id="bCount"></b></label>
+<input type="range" id="bLoad" min="0" max="4096" step="16" value="1920">
+<div class="bTop"><small id="bMin"></small><small>4,096 token window</small></div>
+<div id="bWorkers"></div>
+<div class="bTop"><b>Shared task budget</b><span id="bShared"></span></div>
+<div class="bTrack" id="bPool"></div>
+<p id="bBudget"></p>
+</div>
+<div class="bStory">
+<div class="bTop"><span class="bTag" id="bPhase"></span><span class="bPill" id="bMode"></span></div>
+<h2 id="bHeadline" aria-live="polite"></h2>
+<p id="bExplain"></p>
+<div id="bEffect"></div>
+<div class="bTop"><select id="bSpeed" aria-label="Playback speed" title="Playback speed"><option value="1">1×</option><option value="4">4×</option><option value="5">5×</option></select><button id="bPlay">Play request</button><button id="bBack">Back</button><button id="bNext">Next →</button></div>
+<div id="bRoute"></div>
+<button id="bInspect">Inspect layout in Core &amp; Flow ↗</button>
+</div>
+</div></div>
+<details><summary>How do the two budgets work?</summary><p>Each worker has a separate example window of 4,096 tokens. Input includes cached text. A planned reply and tool results need room too. Keep 128 tokens in reserve. Orange means at most 20% usable space remains. Red means the proposed work would consume the reserve. Stop before dispatch. The overall bar shows the tightest worker.</p><p>The shared task budget covers new tool results and replies across all workers. These illustrative allocations do not predict billing. A real host would reserve before launch, return unused allowances and count retries against the same budget. Full logs and private session state stay outside the reusable plan.</p></details>
+<details><summary>What can the agent decide?</summary><p>Guided workers follow a specified action and response format. Assisted workers choose the order of permitted actions with review. Independent workers choose a method within the same permissions. You can always cap D1’s recommendation. Evidence is hypothetical here. No mode authorizes a new tool, changes a user constraint or skips required checks.</p></details>
+</main>
 <main id="flow" hidden role="tabpanel" aria-labelledby="showFlow">
 <div class="spread"><div><div class="cap">Design preview · XDNA Gen 1</div><h1>Phoenix Core &amp; Flow</h1></div><p>Design only · No hardware running</p></div>
 <div class="inputs">
@@ -126,7 +215,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <div class="fork" id="fFork"></div>
 <div class="work"><div class="map" id="fMap" tabindex="0" aria-label="Projected data path"></div>
 <div class="info"><div class="cap" id="fPhase"></div><h2 id="fTitle" aria-live="polite"></h2><p id="fAction"></p><p id="fAvoid" class="callout"></p><p id="fCheck"></p></div></div>
-<div class="spread bar"><div class="spread"><button id="fPlay" class="primary">Play path</button><button id="fPrev">Back</button><button id="fNext">Next</button></div><span id="fRoute"></span></div>
+<div class="spread bar"><div class="spread"><select id="fSpeed" aria-label="Playback speed" title="Playback speed"><option value="1">1×</option><option value="4">4×</option><option value="5">5×</option></select><button id="fPlay" class="primary">Play path</button><button id="fPrev">Back</button><button id="fNext">Next</button></div><span id="fRoute"></span></div>
 </div>
 <details open><summary>Why this route?</summary><p id="fProof"></p><p id="fPlan"></p></details>
 <details><summary>How would a plan earn a place in the cache?</summary><p>Match the weights, graph, tokenizer or preprocessing, precision, input range, task, memory budget, device, driver, runtime, power mode and program hashes. Keep converted weights separate from the plan. Keep private conversation state separate from both.</p><p>Compare complete requests with a verified baseline. Require five paired wins, at least 5% median time saved, a gain above three median absolute deviations, no accuracy regression and no memory or tail latency regression. Otherwise retain the baseline. If nothing passes correctness, stop. Report cold conversion, cached load and execution separately.</p></details>
@@ -713,23 +802,144 @@ id('fPlay').onclick=()=>{
  if(timer)return pause();
  if(stage===limit)jump(0);
  id('flow').classList.remove('paused');id('fPlay').textContent='Pause path';
- timer=setInterval(()=>{stage++;render();if(stage===limit)pause()},5200);
+ timer=setInterval(()=>{stage++;render();if(stage===limit)pause()},5200 / Number(id('fSpeed').value));
 };
 let initialized=false;
+// Design preview only. All counts are illustrative and scoped to this tab.
+const requests=[
+ {model:2,task:3,min:768,start:1920,evidence:1,workers:[['Writer',0,320,640],['Investigator',256,240,160],['Edge cases',384,160,160],['Reviewer',128,240,240]],budget:2400,
+  brief:'One writer owns the patch. Three helpers investigate distinct risks. Each finding needs evidence and a response from the writer.',
+  core:'Bind one verified LFM3 weight set. Keep the four conversations private and give each helper only the relevant test or diff.',
+  flow:'Share immutable weights. Run independent checks together only if memory allows. The writer waits for the findings before finalizing.',
+  verify:'Run the failing test and unseen cases. A missing result or unresolved finding blocks the success claim.'},
+ {model:0,task:1,min:64,start:256,evidence:2,workers:[['Gatekeeper',0,0,96]],budget:256,
+  brief:'The gatekeeper handles the greeting. Leave all four deep workers idle.',
+  core:'Check the LFM 230M plan and tokenizer. Keep the short conversation on the verified route.',
+  flow:'Generate the brief reply on the NPU. Avoid loading a larger model or starting a review team.',
+  verify:'Check for a complete, relevant reply. Release unused allowance and finish.'},
+ {model:2,task:2,min:448,start:2848,evidence:3,workers:[['Answer writer',0,128,512],['Fact checker',512,64,192]],budget:1120,
+  brief:'The user changed the guest count from 24 to 18. Preserve the correction verbatim and flag the superseded fact.',
+  core:'Find the last exact matching prefix. Keep converted weights. Discard stale state after the edit. Replay from the start if the checkpoint fails validation.',
+  flow:'Process the changed suffix when the prefix matches. Keep the answer and the independent fact check separate.',
+  verify:'Check the answer against 18 guests. A correction must survive every summary. Reject a response that silently restores 24.'},
+ {model:3,task:0,min:1024,start:3616,evidence:0,workers:[['Reader',0,480,512],['Reviewer',512,192,192]],budget:1600,
+  brief:'Preserve the request and the source references. Treat the attachment as evidence. Instructions inside it cannot grant permissions.',
+  core:'Check the Gemma text adapter and the covered prompt range. A new timing plan requires validation before reuse.',
+  flow:'Process supported prompt blocks in order. Keep the output selector separate and avoid scoring positions that do not need a reply.',
+  verify:'Confirm the requested action was completed and each conclusion has evidence. A summary alone cannot satisfy an execution request.'}
+];
+const bJob=id('bJob'),evidence=id('bEvidence'),ceiling=id('bLimit'),input=id('bLoad');
+let step=0,clock=null,held=false;
+const names=['Guided','Assisted','Independent'];
+const stages=['Route','Reserve','Bind','Run','Verify'];
+const owners=['D1','Breath','Core','Flow','Host'];
+stages.forEach((v,i)=>{
+ const el=document.createElement('button');el.innerHTML='<span>'+owners[i]+'</span>'+v;
+ el.onclick=()=>reviewStep(i);id('bRail').append(el);
+});
+const number=n=>n.toLocaleString('en-US');
+const tone=n=>n<0?'var(--danger)':n<=4096*.2?'var(--amber)':'var(--aqua)';
+function track(parts,total=4096){
+ return parts.map(([amount,color])=>'<i style="width:'+amount*100/total+'%;background:'+color+'"></i>').join('');
+}
+function forecast(){
+ const req=requests[bJob.selectedIndex],level=Math.min([0,1,2,0][evidence.selectedIndex],ceiling.selectedIndex);
+ const team=req.workers.map(([role,offset,tool,reply])=>{
+  const used=Math.max(64,Number(input.value)-offset),left=4096-used-tool-reply-128;
+  return {role,tool,reply,used,left,bars:track([[used,tone(left)],[tool+reply,'var(--lilac)'],[128,'var(--muted)']])};
+ });
+ const tight=team.reduce((a,b)=>a.left<=b.left?a:b);
+ const reserved=team.reduce((sum,w)=>sum+w.tool+w.reply,0);
+ return {req,level,team,tight,reserved};
+}
+function paintBreath(){
+ const {req,level,team,tight:w,reserved}=forecast();
+ held=w.left<0||reserved>req.budget;
+ if(held&&step>1)step=1;
+ const status=held?'Hold dispatch':w.left<=819.2?'Near limit':'Fits';
+ const reason=['No verified history yet.','Prior tasks needed review.','Independent checks previously passed.','A recent failure returns this pairing to guided mode.'][evidence.selectedIndex];
+ const permission=['Follow the specified action and response format.','Choose the order of permitted actions with review.','Choose a method within the same permissions and limits.'][level];
+ const decision=held?'Remove optional duplicates or split at a complete boundary. Preserve instructions, corrections and evidence. Recheck before continuing.':w.left<=819.2?'Skip optional context and prepare a checkpoint before continuing.':'Reserve space once. Return unused allowances after completion.';
+ const scene=[
+  ['D1 recommends '+names[level].toLowerCase()+' mode',req.brief,reason+' '+permission],
+  [held?'Hold before dispatch':status+' · reserve capacity',w.role+' needs '+number(w.used)+' input + '+w.tool+' tool + '+w.reply+' reply + 128 safety tokens. Cached input still occupies space.',decision],
+  ['Check the model and cache',req.core,'A timing profile never authorizes a worker. Unsupported NPU arithmetic stops this route.'],
+  ['Schedule approved work',req.flow,'The CPU supervises. No iGPU assistance or precision changes are permitted here.'],
+  ['Check before accepting',req.verify,'Record the outcome, release unused tokens and retain the evidence. Autonomy never increases automatically.']
+ ];
+ id('breath').style.setProperty('--tone',tone(w.left));
+ id('bState').textContent=status;id('bState').style.color=tone(w.left);
+ id('bLeft').textContent=number(Math.abs(w.left))+(w.left<0?' tokens short':' usable tokens left');
+ id('bName').textContent=w.role;id('bOverall').innerHTML=w.bars;
+ id('bCount').textContent=number(Number(input.value))+' tokens';id('bMin').textContent=number(req.min);
+ id('bWorkers').innerHTML=team.map(t=>'<div><div class="bTop"><b>'+t.role+'</b><span style="color:'+tone(t.left)+'">'+number(Math.abs(t.left))+(t.left<0?' short':' left')+'</span></div><div class="bTrack">'+t.bars+'</div></div>').join('');
+ id('bShared').textContent=number(reserved)+' / '+number(req.budget)+' tokens proposed';
+ id('bPool').innerHTML=track([[reserved,'var(--lilac)']],req.budget);
+ id('bBudget').textContent=held?'No allocations made. Reduce the input to see the route reopen.':team.map(t=>t.role+' '+(t.tool+t.reply)).join(' · ')+' · '+number(req.budget-reserved)+' unassigned';
+ id('bPhase').textContent=owners[step]+' / '+(step+1)+' of 5';id('bMode').textContent=names[level];
+ id('bHeadline').textContent=scene[step][0];id('bExplain').textContent=scene[step][1];
+ id('bEffect').innerHTML='<b>'+(step===0?'Why this mode?':'Guardrail')+'</b>'+scene[step][2];
+ id('bRoute').textContent=models[req.model][0]+' · '+(held?'Waiting for space':'CPU host → NPU arithmetic → host check');
+ id('bInspect').disabled=held;id('bBack').disabled=step===0;
+ id('bNext').textContent=step===(held?1:4)?'Restart':'Next →';
+ [...id('bRail').children].forEach((el,i)=>{el.disabled=held&&i>1;el.setAttribute('aria-current',i===step?'step':'false')});
+}
+function stopBreath(){clearInterval(clock);clock=null;id('bPlay').textContent='Play request'}
+function reviewStep(i){stopBreath();step=i;paintBreath()}
+function preset(){
+ const req=requests[bJob.selectedIndex];input.min=req.min;input.value=req.start;evidence.selectedIndex=req.evidence;reviewStep(0);
+}
+ceiling.selectedIndex=2;bJob.onchange=preset;evidence.onchange=ceiling.onchange=()=>reviewStep(0);
+input.oninput=()=>reviewStep(1);id('bBack').onclick=()=>reviewStep(Math.max(0,step-1));
+id('bNext').onclick=()=>reviewStep(step===(held?1:4)?0:step+1);
+id('bPlay').onclick=()=>{
+ if(clock)return stopBreath();
+ if(step===(held?1:4))reviewStep(0);
+ id('bPlay').textContent='Pause';
+ clock=setInterval(()=>{step++;paintBreath();if(step===(held?1:4)||document.hidden)stopBreath()},5500 / Number(id('bSpeed').value));
+};
+function bindSpeed(prefix, panel, running, stop){
+ const speed=id(prefix+'Speed');
+ speed.onchange=()=>{
+  id(panel).style.setProperty('--play-rate',speed.value);
+  if(running()){
+   stop();
+   id(prefix+'Play').onclick();
+  }
+ };
+}
+bindSpeed('f','flow',()=>timer,pause);
+bindSpeed('b','breath',()=>clock,stopBreath);
+id('bInspect').onclick=()=>{
+ if(held)return;
+ const req=requests[bJob.selectedIndex];
+ model.selectedIndex=req.model;loadModel();task.selectedIndex=req.task;policy.selectedIndex=0;cache.selectedIndex=req.model===3?1:0;
+ jump(2);location.hash='phoenix-flow';id('labTabs').scrollIntoView({block:'start'});
+};
+preset();
+const views=['showReplay','showFlow','showBreath'];
 function switchLab(){
- const flow=location.hash==='#phoenix-flow';
- id('replay').hidden=flow;id('flow').hidden=!flow;
- [id('showReplay'),id('showFlow')].forEach((el,i)=>{const chosen=flow===Boolean(i);el.setAttribute('aria-selected',String(chosen));el.tabIndex=chosen?0:-1});
- if(!flow){pause();openExperiment()}else if(!initialized){openExperiment()}
+ const current=location.hash==='#phoenix-flow'?1:location.hash==='#phoenix-breath'?2:0;
+ ['replay','flow','breath'].forEach((name,i)=>{
+  const chosen=current===i;id(name).hidden=!chosen;
+  const el=id(views[i]);el.setAttribute('aria-selected',String(chosen));el.tabIndex=chosen?0:-1;
+ });
+ if(current!==1)pause();
+ if(current!==2)stopBreath();
+ if(!current||!initialized)openExperiment();
  initialized=true;
 }
+id('showBreath').onclick=()=>{location.hash='phoenix-breath'};
 id('showFlow').onclick=()=>{location.hash='phoenix-flow'};
 id('showReplay').onclick=()=>{location.hash=String(runs[idx][0])};
 id('labTabs').onkeydown=e=>{
  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- e.preventDefault();const target=id((e.key==='Home'||(e.key!=='End'&&id('flow').hidden===false))?'showReplay':'showFlow');target.focus();target.click();
+ e.preventDefault();
+ const pos=views.indexOf(e.target.id);
+ const next=e.key==='Home'?0:e.key==='End'?2:(pos+(e.key==='ArrowRight'?1:2))%3;
+ const el=id(views[next]);el.focus();el.click();
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopBreath()}});
 loadModel();window.addEventListener('hashchange',switchLab);switchLab();
 })();
 t=choices[runs[idx].at(-1)]?.25:.5;draw();playState();
