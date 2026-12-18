@@ -244,9 +244,9 @@ for(let i=0;i<5;i++){rect(3,109+i*1.32,tw-6,.7,i%2?'#a79565':'#1d2025');rect(121
 for(let j=0;j<14;j++)for(let i=0;i<10;i++){rect(8+i*8,8+j*7,1.4,1.4,'#cdd5d9aa')}
 c.restore()}
 substrate();
-for(let i=0;i<5;i++){let x=X+i*W;for(let j=0;j<4;j++)tile(x,Y+j*H,i,j);if(!i)continue;edge(x,688,tileW,60,2);
+for(let i=0;i<5;i++){let x=X+i*W;for(let j=0;j<4;j++)tile(x,Y+j*H,i,j);edge(x,688,tileW,60,2);
 for(let j=0;j<8;j++)block(x+4+j*17.7,693,16,49,'#2c4947',1.8);
-for(let j=0;j<90;j++){let u=x+7+rng()*(tileW-16);rect(u,751,rng()*1.5,77,rng()>.5?'#ad975c77':'#58696c88')}}
+if(i)for(let j=0;j<90;j++){let u=x+7+rng()*(tileW-16);rect(u,751,rng()*1.5,77,rng()>.5?'#ad975c77':'#58696c88')}}
 const sheen=c.createLinearGradient(10,960,920,10);['#48abdb2c','#ffffff03','#f0be690a','#cf823b29','#aa66d516','#5cdcd020','#faf7e413'].forEach((s,i)=>sheen.addColorStop(i/6,s));rect(110,68,980,822,sheen);
 let tex=c.getImageData(0,0,1800,1440);for(let i=0;i<tex.data.length;i+=4){let d=(rng()-.5)*24;for(let k=0;k<3;k++)tex.data[i+k]+=d}c.putImageData(tex,0,0);
 let vign=c.createRadialGradient(610,480,250,610,480,750);vign.addColorStop(0,'#04060a00');vign.addColorStop(.72,'#02040722');vign.addColorStop(1,'#010408cb');rect(0,0,1200,960,vign);
@@ -510,7 +510,7 @@ function draw(){
  if(i===0&&n<20)continue;
  const x=X+i*W,glint=.5+.5*Math.sin(u*tau*2-i*.6);
  g.globalAlpha=chain||straight&&i!==1?0:(stage===1&&!ram&&mode!=='parallel'?.15:.56)*(.6+.4*glint);g.shadowBlur=12;g.shadowColor=exit?violet:teal;g.fillStyle=g.shadowColor;
- if(i)for(let k=0;k<8;k++)g.fillRect(x+4+k*17.7,693,16,49);g.shadowBlur=0;
+ for(let k=0;k<8;k++)g.fillRect(x+4+k*17.7,693,16,49);g.shadowBlur=0;
  for(let j=base;j<4;j++){
  const y=Y+j*H,beat=.5+.5*Math.sin(u*tau*1.65-(mode==='pairs'?Math.floor((3-j)/2):3-j)*1.45-i*.6);
  const progress=entry?p:exit?1-p:1,offset=(3-j)/(4-base)*.52+(i===0?.3:.15);
@@ -574,7 +574,7 @@ $('play').onclick=()=>{play=!play;playState()};$('prev').onclick=()=>choose(idx-
 function hit(e){
  const r=$('glow').getBoundingClientRect(),x=(e.clientX-r.left)*1200/r.width-X,y=(e.clientY-r.top)*960/r.height;
  const i=Math.floor(x/W),j=y>=751?5:y>=683?4:Math.floor((y-Y)/H);
- if((i===0&&j>=4)||i<0||i>4||x%W>=tileW||j<0||y>859||(j<4&&(y-Y)%H>=tileH))return null;
+ if((i===0&&j===5)||i<0||i>4||x%W>=tileW||j<0||y>859||(j<4&&(y-Y)%H>=tileH))return null;
  return {i,j}
 }
 $('glow').onpointermove=e=>{
@@ -588,7 +588,7 @@ document.addEventListener('keydown',e=>{
  if(e.target!==$('glow')||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();
  const {i,j}=pinned||hover||{i:1,j:3};
- pinned={i:Math.min(4,Math.max(0,i+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))),j:Math.min(5,Math.max(0,j+(e.key==='ArrowDown')-(e.key==='ArrowUp')))};if(!pinned.i&&pinned.j>=4){if(e.key==='ArrowLeft')pinned.i=1;else pinned.j=3}draw()
+ pinned={i:Math.min(4,Math.max(0,i+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))),j:Math.min(5,Math.max(0,j+(e.key==='ArrowDown')-(e.key==='ArrowUp')))};if(!pinned.i&&pinned.j===5){if(e.key==='ArrowLeft')pinned.i=1;else pinned.j=4}draw()
 });
 ['layoutA','layoutB'].forEach((id,i)=>$(id).onclick=()=>{t=(t===1?.4999:t%.5)+.5*i;draw();if($('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})});
 function theme(light){
@@ -657,21 +657,25 @@ function diagram(s){
  out+=node(12,22,158,'CPU · host','Model identity',stage===0?mint:line)+node(240,22,170,'Plan cache',['Match','Miss','Stale','No coverage'][cache.selectedIndex],stage===1?mint:line)+node(480,22,158,'Core',s.blocked?'Stop':s.fallback?'CPU check':s.hit?'Reuse':'Calibrate',stage===2?gold:line);
  out+=node(12,152,156,s.fallback?'CPU · math':'System RAM',s.blocked?'No allocation':s.fallback?'If supported':'Weights + state',active||s.fallback&&stage>=3?mint:line);
  out+=node(489,152,149,'iGPU',s.assist?'Prompt option':'Idle',gpu?violet:line)+node(489,224,149,'Result',s.blocked?'Blocked':'Quality check',stage===5?violet:line);
- out+=box(205,130,240,216,active?gold:line,13)+label(325,153,'XDNA 1 · '+(device?(full?'20 tiles':'16 tiles'):'Idle'));
+ out+=box(205,130,240,226,active?gold:line,13)+label(325,153,'XDNA 1 · '+(device?(full?'20 tiles':'16 tiles'):'Idle'));
  for(let x=0;x<5;x++){
   const cx=237+44*x;
-  if(!x&&!full){out+=label(cx,232,'Off',true)+label(cx,297,'C0',true);continue}
-  for(let y=0;y<4;y++){
+  if(!x&&!full)out+=label(cx,232,'Off',true);
+  if(x||full)for(let y=0;y<4;y++){
    out+=box(cx-17,167+29*y,34,23,active?(compute?gold:mint):line,4);
    if(active)out+='<rect x="'+(cx-14)+'" y="'+(170+29*y)+'" width="28" height="17" rx="2" fill="'+(compute?gold:mint)+'" opacity="'+(compute?.34:.1)+'"/>';
   }
-  if(x)out+=link('M'+cx+' 306V174',mint,stage===3&&device);
-  out+=label(cx,297,'C'+x,true);
-  if(x>0)out+=box(cx-16,305,32,12,active?mint:line,2);
+  if(x)out+=link('M'+cx+' 318V174',mint,stage===3&&device);
+  out+=label(cx,292,'C'+x,true);
+  const mem=active&&(x||full)?mint:'var(--muted)';
+  out+='<g><title>C'+x+' local memory'+(x?' · RAM port '+x:' · RAM via C1 only')+'</title>'+box(cx-16,297,32,12,mem,2);
+  for(const dx of [-8,0,8])out+='<path stroke="'+mem+'" d="M'+(cx+dx)+' 298v10"/>';
+  out+='</g>';
+  if(x>0)out+=box(cx-16,317,32,10,active?mint:line,2);
  }
- if(full)out+=link('M281 278H237V174',mint,stage===3&&device);
- out+=label(325,336,full?'4 ports · C0 via C1':'4 ports · C1–C4',true);
- return '<svg viewBox="0 0 650 380" role="img" aria-label="'+s.route+'. '+labels[stage]+'. Illustrative five-column layout."><defs><marker id="fTip" refX="4" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L5 3L0 6Z" fill="var(--ink)"/></marker></defs>'+out+'</svg>';
+ if(full)out+=link('M265 303H253 M237 297V174',mint,stage===3&&device);
+ out+=label(325,346,'5 memory tiles · 4 RAM ports',true);
+ return '<svg viewBox="0 0 650 380" role="img" aria-label="'+s.route+'. '+labels[stage]+'. Five local memory tiles. Four RAM ports. C0 via C1."><defs><marker id="fTip" refX="4" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L5 3L0 6Z" fill="var(--ink)"/></marker></defs>'+out+'</svg>';
 }
 function render(){
  const s=scenario();limit=s.blocked?2:5;stage=Math.min(stage,limit);
