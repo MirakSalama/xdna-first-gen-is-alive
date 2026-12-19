@@ -1,5 +1,7 @@
 # XDNA First Gen Is Alive
 
+[Personal website](https://miraksalama.github.io/) · [Project page](https://miraksalama.github.io/xdna-first-gen-is-alive/)
+
 My laptop had a dedicated AI processor that spent most of its day sitting idle. I wanted to see if it could carry a conversation.
 
 **It could.** On a Ryzen 5 8645HS running Windows, the first-generation AMD XDNA NPU ran all 24 layers of LFM3 1.7B. Across [six conversation turns](#163), it generated **16.02 tokens per second**, up from 10.41. The CPU prepared the model and handled text. The NPU did the model math.
