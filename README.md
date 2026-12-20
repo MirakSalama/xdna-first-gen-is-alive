@@ -10,9 +10,13 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 178](#178), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 226](#226), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
+
+## New in the lab · Ternary Bonsai
+
+How much time does an extra handoff cost? On Bonsai 4B, combining recurrent updates cut that part of the first layer from 10.16 to 4.47 ms. Across three requests, 4B finished 24% sooner, 9B saved 25.3% and 27B saved 21%. All 68 generated IDs matched the control. [Replay the data path](https://miraksalama.github.io/silicon-lab/#226) · [Start at 179](#179) · [Bonsai series](#219) · [Results across clients](results/226-clients.csv)
 
 ## Silicon Lab
 
@@ -105,7 +109,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 178 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This is a curated results index, not a source distribution. It covers every numbered slot through 226 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -869,6 +873,135 @@ No gain on these six LFM3 turns. In Performance mode the four-position control r
 - **178.2 · Online prediction.** Seven NPU classifiers used the latest examples from each chat to predict future tokens from LFM3’s internal state. They missed the first guess 314 times in 378 streaming attempts. Only four attempts reached the second check. These small classifiers differ from prediction heads pretrained on a large corpus.
 
 One run per method, using the same underlying NPU program. The control and lookup alternated order by conversation. The classifier ran separately. Times including prompt processing were 90.29, 91.08 and 106.57 seconds respectively. Speed covers 483 intervals after the first token of each reply. Model calculations ran on the NPU. The host packed data, managed history and scheduled calls. A native eight-position verifier remains untested. [Measured results](results/178-lfm3.csv) · [Timing assumptions](results/178-budget.csv) · [Silicon Lab](https://miraksalama.github.io/silicon-lab/#178)
+
+## Experiments 179–226
+
+These records include successful runs, negative results and checks that stopped before deployment. Commands and local artifacts mentioned in the reports refer to the original research workspace. The archive publishes findings and selected measurements.
+
+### LFM3 prediction and shared weights
+
+<a id="179"></a>
+- [179 · LFM3 next-token timing budget](results/179.md)
+<a id="180"></a>
+- [180 · LFM3 progressive selection and command reuse](results/180.md)
+<a id="181"></a>
+- [181 · LFM3 weight-read feasibility gate](results/181.md)
+<a id="182"></a>
+- [182 · Frozen multi-prototype prediction on XDNA 1](results/182.md)
+<a id="183"></a>
+- [183 · LFM3 INT8 on 8, 12, 16 and 20 tiles](results/183.md)
+<a id="184"></a>
+- [184 · LFM3 combined prompt, history and decode benchmark](results/184.md)
+<a id="185"></a>
+- [185 · • Equal-length LFM3 conversations](results/185.md)
+<a id="186"></a>
+- [186 · • Shared LFM3 weights](results/186.md)
+<a id="187"></a>
+- [187 · • Skip unused vocabulary calculations during prompt processing](results/187.md)
+<a id="188"></a>
+- [188 · • Adaptive prompt batching](results/188.md)
+
+### Transfer timing, stalls and compression
+
+<a id="189"></a>
+- [189 · LFM3 stream timing](results/189.md)
+<a id="189.1"></a>
+- [189.1 · Can we trust Windows NPU wait tracing?](results/189.1.md)
+<a id="190"></a>
+- [190 · LFM3 decode weight spacing](results/190.md)
+<a id="191"></a>
+- [191 · XDNA 1 LFM3 wait placement](results/191.md)
+<a id="192"></a>
+- [192 · LFM3 word selection](results/192.md)
+<a id="193"></a>
+- [193 · selective FFN routing](results/193.md)
+<a id="194"></a>
+- [194 · LFM3 lossless storage and paired input transfers](results/194.md)
+<a id="195"></a>
+- [195 · Combining LFM3 body transfer instructions](results/195.md)
+<a id="196"></a>
+- [196 · Can exact vocabulary bounds prevent enough reads?](results/196.md)
+<a id="197"></a>
+- [197 · LFM3 single-step headroom](results/197.md)
+<a id="197.1"></a>
+- [197.1 · How sensitive is the schedule to weight payload?](results/197.1.md)
+<a id="198"></a>
+- [198 · Carrying sums and filtering vocabulary candidates](results/198.md)
+<a id="199"></a>
+- [199 · LFM3 traffic reduction screen](results/199.md)
+<a id="200"></a>
+- [200 · exact LFM3 weight storage](results/200.md)
+<a id="200.1"></a>
+- [200.1 · Shared tables and local range adaptation](results/200.1.md)
+<a id="200.2"></a>
+- [200.2 · streamed lossless LFM3 projections](results/200.2.md)
+
+### Model design and vision
+
+<a id="201"></a>
+- [201 · Phoenix Core Zero](results/201.md)
+<a id="202"></a>
+- [202 · Phoenix Core Zero history processing](results/202.md)
+<a id="203"></a>
+- [203 · Trained model inventory](results/203.md)
+<a id="204"></a>
+- [204 · Gemma 4 E2B on Phoenix XDNA 1](results/204.md)
+<a id="205"></a>
+- [205 · SDR lighting, phase 1](results/205.md)
+<a id="206"></a>
+- [206 · independent luma restoration screens](results/206.md)
+<a id="207"></a>
+- [207 · Phoenix Core v1](results/207.md)
+<a id="208"></a>
+- [208 · Phoenix Core pretrained vision calibration](results/208.md)
+
+### Phoenix Flow and routing
+
+<a id="209"></a>
+- [209 · Phoenix Core workload recognition](results/209.md)
+<a id="210"></a>
+- [210 · Phoenix Flow, controlled scheduling test](results/210.md)
+<a id="211"></a>
+- [211 · LFM 2.5 230M dedicated input and output ports](results/211.md)
+<a id="212"></a>
+- [212 · Phoenix Flow request audit and LFM prefill](results/212.md)
+<a id="213"></a>
+- [213 · YOLOv8 compact return on XDNA 1](results/213.md)
+<a id="214"></a>
+- [214 · LFM2-VL 450M on XDNA 1](results/214.md)
+<a id="215"></a>
+- [215 · Weight reuse for LFM2-VL 450M](results/215.md)
+<a id="216"></a>
+- [216 · Phoenix decision routing](results/216.md)
+<a id="217"></a>
+- [217 · results](results/217.md)
+<a id="218"></a>
+- [218 · D1 routing and NPU coexistence](results/218.md)
+
+### Ternary Bonsai
+
+<a id="219"></a>
+- [219 · Bonsai text GGUF on XDNA 1](results/219.md)
+<a id="220"></a>
+- [220 · Automatic schedule selection on XDNA 1](results/220.md)
+<a id="221"></a>
+- [221 · Bonsai on Phoenix Core](results/221.md)
+<a id="222"></a>
+- [222 · Reducing Bonsai submissions](results/222.md)
+<a id="223"></a>
+- [223 · Continuous 16-head Bonsai 2B recurrence](results/223.md)
+<a id="224"></a>
+- [224 · Full Bonsai 2B decoder](results/224.md)
+<a id="225"></a>
+- [225 · Ternary Bonsai on Phoenix XDNA 1](results/225.md) · [Replay](https://miraksalama.github.io/silicon-lab/#225)
+<a id="226"></a>
+- [226 · NPU-only Bonsai consolidation](results/226.md) · [Replay](https://miraksalama.github.io/silicon-lab/#226)
+
+### One prompt, three integrations
+
+Each model returned the same 14 visible token IDs in Phoenix Core, the compiled Phoenix AI engine and the installed Bionic backend. Each listed the first five primes correctly. The largest generation-rate spread within a model was 0.80%. This checks one prompt per model. Additional direct Core checks replayed saved completions and corrections.
+
+[Download all 12 measurements](results/226-clients.csv) · [Read the validation record](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/qa/bonsai226/RESULTS.md) · [Inspect the resident engine](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/bonsai_resident.py)
 
 ## Methods
 

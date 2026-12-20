@@ -1,23 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silicon Lab | AMD XDNA 1 NPU experiments | Karim Salama</title>
-<meta name="description" content="Explore 20 AMD XDNA 1 compute tiles on a Ryzen 5 8645HS. Compare measured results for memory, matrix math and language models in an illustrated replay.">
+<meta name="description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and measured results through Experiment 226.">
 <link rel="canonical" href="https://miraksalama.github.io/silicon-lab/">
 <meta property="og:title" content="Silicon Lab | Inside the AMD XDNA 1 NPU">
-<meta property="og:description" content="Inspect 20 tiles, trace data paths and compare measured results on a Ryzen 5 8645HS. The animation illustrates how the experiments work.">
+<meta property="og:description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and measured results through Experiment 226.">
 <meta property="og:url" content="https://miraksalama.github.io/silicon-lab/">
 <meta property="og:type" content="website">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Silicon Lab",
   "url": "https://miraksalama.github.io/silicon-lab/",
-  "about": {"@type": "Thing", "name": "AMD XDNA 1 NPU architecture and performance"},
-  "author": {"@type": "Person", "name": "Karim Salama", "url": "https://miraksalama.github.io/"},
-  "description": "An interactive illustration of measured AMD XDNA 1 experiments on a Ryzen 5 8645HS, covering data movement, matrix arithmetic and language models."
-}
-</script>
+  "about": {
+    "@type": "Thing",
+    "name": "AMD XDNA 1 NPU architecture and performance"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Karim Salama",
+    "url": "https://miraksalama.github.io/"
+  },
+  "description": "Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and measured results through Experiment 226."
+}</script>
 <noscript><style>.deck,.events,#theme,footer{display:none!important}main{max-width:780px}main p{margin:1em 0}</style></noscript>
 <style>
 *{box-sizing:border-box}body{--bg:#090c10;--panel:#101419;--line:#293037;--ink:#f4f4f1;--muted:#a3acb4;--amber:#ffac61;--aqua:#54e2d0;--glaze:#ff9b4812;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;color-scheme:dark}
@@ -162,7 +167,8 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:600px){.bRail button::after{display:none}}
 @media(prefers-reduced-motion:no-preference){.bRail button[aria-current=step]:not(:disabled){background-size:200% 100%;background-image:linear-gradient(110deg,var(--glaze) 25%,transparent 45%,var(--glaze) 65%);animation:bScan calc(5.5s / var(--play-rate,1)) ease-out 1}}
 @keyframes bScan{from{background-position:100% 0}to{background-position:0 0}}
-</style></head><body>
+</style><style>#bonsaiCase{background:var(--panel);color:var(--ink);border:1px solid currentColor;border-radius:7px;font:inherit;font-size:14px;padding:6px 9px;max-width:100%;margin:6px 0}#bonsaiCase[hidden]{display:none}#bonsaiCase option{background:Canvas;color:CanvasText}</style>
+</head><body>
 <header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
 <nav id="labTabs" role="tablist" aria-label="Silicon Lab views"><button id="showReplay" role="tab" aria-selected="true" aria-controls="replay">Experiment replay</button><button id="showFlow" role="tab" aria-selected="false" tabindex="-1" aria-controls="flow">Phoenix Core &amp; Flow</button><button id="showBreath" role="tab" aria-selected="false" tabindex="-1" aria-controls="breath">Breath 2.0 &amp; Autonomy</button></nav>
 <main id="breath" role="tabpanel" aria-labelledby="showBreath" hidden>
@@ -239,7 +245,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 <div id="layoutSwitch" role="group" aria-label="Compare layouts" hidden><button id="layoutA"></button><button id="layoutB"></button></div>
 <div class="controls"><button id="play"></button><span id="time"></span><input type="range" id="seek" min="0" max="1000" value="420" aria-label="Replay position"><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
 <aside><div class="row"><span class="eyebrow" id="exp"></span><div class="shift"><button id="prev" aria-label="Previous experiment">←</button><button id="next" aria-label="Next experiment">→</button></div></div>
-<h1 id="name"></h1><p id="work"></p><select id="routeCase" aria-label="Experiment 172 workload" hidden>
+<h1 id="name"></h1><p id="work"></p><select id="bonsaiCase" aria-label="Experiment 226 model" hidden><option value="4">Bonsai 2 · 4B</option><option value="9">Bonsai 2 · 9B</option><option value="27">Bonsai 2.5 · 27B</option></select><select id="routeCase" aria-label="Experiment 172 workload" hidden>
 <option value="164">164 · 8-bit replies</option>
 <option value="160">160 · Original replies</option>
 <option value="146">146 · Original prompt weights</option>
@@ -278,12 +284,16 @@ const runs=[
  [174,'Prediction','Checking three guesses','LFM3 1.7B · 8-bit · Six turns','13.00','tokens/s','163 reached 15.69 tokens/s on 8 tiles','All 489 tokens matched. Sharing weights cut 483 streaming steps to 282 passes, but each took 132 ms on average. The break-even point was 109 ms. The animation shows a shared projection on 20 tiles. Eight leads handle the serial stages.','predict'],
  [176,'Selective checks','When to predict','LFM3 1.7B · 8-bit · Six turns','13.95','tokens/s','Same verifier · 20 tiles','Selective checks missed the first guess 27 times, down from 112. Unfiltered prediction reached 12.90 tokens/s. The eight-tile control reached 15.32. All 489 tokens matched. The animation shows one projection.','selective'],
  [177,'Shared weights','One read per matrix','LFM3 1.7B · 8-bit · Six turns','13.27','tokens/s','One or more positions · 20 tiles','We cut 1.08 GB of repeated matrix reads from a four-position check. The same six turns reached 14.58 tokens/s on 176 and 14.24 on 163. All 489 output tokens matched. The animation illustrates one projection.','shared'],
- [178,'Eight positions','Can guesses save time?','LFM3 1.7B · 8-bit · Six turns','16.62','tokens/s','Two checks of up to four positions','The four-position control reached 16.63 tokens/s. Both wider policies reproduced all 489 tokens. A first mismatch ends the check. The animation shows the verification stage. No native eight-wide kernel was used.','eight']
+ [178,'Eight positions','Can guesses save time?','LFM3 1.7B · 8-bit · Six turns','16.62','tokens/s','Two checks of up to four positions','The four-position control reached 16.63 tokens/s. Both wider policies reproduced all 489 tokens. A first mismatch ends the check. The animation shows the verification stage. No native eight-wide kernel was used.','eight'],
+ [225,'Bonsai 2B','A layer in one command','Bonsai 2 · 2B · Counting task','5.296','tokens/s','3.709 tokens/s with the previous engine','Packed weights and resident state helped the model generate 70 tokens. The answer took 18.46 s, down from 26.08 s. Each token ID matched. The replay illustrates one recurrent block.','bonsai2'],
+ [226,'Bonsai 4–27B','Fewer trips between steps','Bonsai 2 · 4B · Prime completion','1.980','tokens/s','1.504 tokens/s with 225','One command combines the recurrent update and gated output.','bonsai']
 ];
 // The three phases illustrate one cycle, not a recorded time series.
 const captions={
  all:['Two inputs enter through columns 1 and 2','Each tile adds its answer to the packet','Both chains return their answers for checking'],
  ram:['Eight streams bring data in from RAM','Four columns read the incoming blocks','The tiles send back a check of what they read'],
+ bonsai2:['Eight streams feed 16 tiles','Each tile processes its part of the layer','Keep the updated state for the next token'],
+ bonsai:['Four ports deliver inputs to the recurrent layer','One command updates the state and gates the output','Return the output and retain the new state'],
  pairs:['Eight pairs receive the model weights','Each pair reads 16 prompt tokens together','Each pair combines and returns its results'],
  orientation:['Each pair receives one stream of weights','Eight pairs split the prompt work','One tile per pair returns the results'],
  balance:['Four pairs share two of the eight streams','Ten pairs process equal pieces of the prompt','Shared pairs finish last as results return'],
@@ -373,16 +383,16 @@ const vertical8=Array.from({length:8},(_,k)=>vPair(1+(k>>1),2+2*(k%2)));
 const horizontal8=Array.from({length:8},(_,k)=>hPair(1+2*(k>>2),2+k%4));
 const vertical10=[vPair(1,2),vPair(0,2),vPair(1,4),vPair(0,4),...vertical8.slice(2)];
 const mixed10=[0,2].flatMap(i=>[2,3,4,5].map(r=>hPair(i,r))).concat(vertical8.slice(6));
-const pairLayouts={pairs:[vertical8],orientation:[vertical8,horizontal8],balance:[vertical10,mixed10],parallel:[mixed10]};
+const pairLayouts={bonsai:[vertical8],bonsai2:[vertical8],pairs:[vertical8],orientation:[vertical8,horizontal8],balance:[vertical10,mixed10],parallel:[mixed10]};
 function streamFor(layout,k){return layout.length===8?k:k<4?k>>1:k-2}
 function pairAt(layout,i,r){return layout.findIndex(pair=>pair.some(([x,y])=>x===i&&y===r))}
-function paintPairs(layout,p,entry,exit){
+function paintPairs(layout,p,entry,exit,independent){
  for(const [k,pair] of layout.entries()){
   const stream=streamFor(layout,k);
   const feed=1+(stream>>1),x=cx(feed)+(stream%2?36:-36);
   if(!entry&&!exit)continue;
   // The input fans out to both workers. Only the partner sends the combined result.
-  for(const [col,row] of (entry?pair:[pair[1]])){
+  for(const [col,row] of (entry||independent?pair:[pair[1]])){
    const toX=cx(col)+(stream%2?36:-36),toY=cy(row),route=[[x,809],[x,717]];
    if(toX!==x)route.push([toX,717]);
    route.push([toX,toY]);
@@ -494,7 +504,10 @@ function inspect({i,j},mode,n,stage,layout,variant,ports,key){
    const pair=layout[k],mate=pair.find(([a,b])=>a!==i||b!==r),s=streamFor(layout,k);
    detail='Pair '+(k+1)+' · '+(mate[0]===i?'Vertical':'Horizontal')+' with tile '+(mate[0]*4+mate[1]-2)+'.';
    route='Stream '+s+' via C'+(1+(s>>1))+(layout.length===10&&k<4?' · Shared with P'+((k^1)+1):' · Dedicated to this pair');
-   if(mode==='balance')rate='Pair finished at '+finish[variant][k].toFixed(2)+' ms · Layer 1, first block';
+   if(mode.startsWith('bonsai')){
+    detail='Stream group '+(k+1)+' · Each tile updates a separate part of the recurrent state.';
+    rate=mode==='bonsai2'?'2B · One command per layer':bonsaiCases[$('bonsaiCase').value][6]+' value heads per tile';
+   }else if(mode==='balance')rate='Pair finished at '+finish[variant][k].toFixed(2)+' ms · Layer 1, first block';
    else rate=pair[0][0]===i&&pair[0][1]===r?'Works on half of the prompt block':'Partner tile · Combines the output';
   }else if(straight){
    detail=straight[variant];
@@ -589,6 +602,7 @@ function draw(){
   $('action').textContent=reading?(variant?'Answer generation uses one token at a time. The animation shows the feed-forward work.':'Two prompt positions share the largest calculations. Attention still runs in order.'):
    routing?(variant?'Follow S1 and S2 down separate columns. C0 shares the port in C1.':'Follow S1 and S2 on the left. These groups merge across C0 and C1 during output.'):
    straight?['C0 and C1 use separate channels on port 1. Each packet travels straight up its column from row 2 to row 5.','Each tile forwards the input before calculating independently. The replay illustrates the steps. Only the reported results were timed.','Each column returns its own packet. C0 sends its results through the memory tile in C1.'][stage]:
+   mode.startsWith('bonsai')?['Each port feeds two streams. The paired tiles receive separate data.','The NPU keeps intermediate values close to the calculation. The glow illustrates the sequence.','Both tiles return their results. The next token uses the saved state.'][stage]:
    layout.length?(layout===mixed10?'Gold outlines link horizontal partners. Blue outlines link vertical partners. P1–P4 share two feeds.':layout===horizontal8?'Gold outlines connect neighbors in the same row. One stream per pair.':'Blue outlines connect neighbors in the same column. '+(layout.length===10?'P1–P4 share two feeds.':'One stream per pair.')):
    chain?['Port 1 feeds the left chain through column 1. Port 2 feeds the right chain.',mode==='peak'?'The tiles reuse local data. No new weights arrive.':'Each tile fills its own slot before forwarding the packet.','The left chain crosses back at the top and exits via port 1. The right chain exits via port 2.'][stage]:
    n===20?'Two streams each serve four tiles. Six more each serve two. This shows the largest projections.':
@@ -626,7 +640,7 @@ function draw(){
  }else if(straight){
  paintVertical(p,entry,exit,mode,variant)
  }else if(layout.length){
- paintPairs(layout,p,entry,exit)
+ paintPairs(layout,p,entry,exit,mode.startsWith("bonsai"))
  }else{
  for(const i of ports){
  const x=cx(i),pts=[[x,811],[x,717],[x,top]];
@@ -642,8 +656,25 @@ function draw(){
  else $('tip').hidden=true;
  const seconds=duration();$('seek').value=Math.round(t*1000);$('time').textContent=(t*seconds).toFixed(1)+' / '+seconds+'s'
 }
+// Prime-completion rates and total seconds across the three matched requests.
+const bonsaiCases={
+ 4:['1.504','1.980','27.40','20.83','24.0','4.47',2],
+ 9:['1.118','1.547','35.59','26.59','25.3','4.93',2],
+ 27:['0.494','0.624','82.30','64.99','21.0','6.81',3]
+};
+function bonsaiResult(){
+ const selector=$('bonsaiCase'), [before,after,a,b,pct,ms]=bonsaiCases[selector.value];
+ const current=runs.find(row=>row[0]===226);
+ current[3]=selector.selectedOptions[0].textContent+' · Prime completion';
+ current[4]=after;
+ current[6]=before+' tokens/s with 225';
+ current[7]='One command handles the recurrent update and gated output. That part of the first layer took '+ms+' ms. Three requests took '+b+' s instead of '+a+' s ('+pct+'% saved). All generated IDs matched. The rate above covers the prime completion only.';
+}
+$('bonsaiCase').onchange=()=>choose(idx,false);
 function choose(i,updateHash=true){
  hover=pinned=null;label='';idx=(i+runs.length)%runs.length;
+ $('bonsaiCase').hidden=runs[idx][0]!==226;
+ if(!$('bonsaiCase').hidden)bonsaiResult();
  const [num,,name,work,val,unit,base,info]=runs[idx];
  $('exp').textContent='EXPERIMENT '+num;$('name').textContent=name;$('work').textContent=work;
  $('stat').innerHTML=val+' <small>'+unit+'</small>';$('baseline').textContent=base;$('info').textContent=info;
@@ -707,6 +738,13 @@ const models=[
 ['Parakeet','Speech recognition','Transcribe','Stream bounded audio windows. Reuse overlap only where the encoder permits it. Verify the decoder separately.','012 · Prior encoder work is evidence for one stage. A complete registered speech route still needs validation.']
 ];
 const id=s=>document.getElementById(s), [model,task,cache,policy]=['fModel','fTask','fCache','fPolicy'].map(id);
+const firstTernary=models.length;
+for(const [size,rate] of [[2,'5.50–5.55'],[4,'1.94'],[9,'1.51'],[27,'0.61']]){
+ const family=size===27?'2.5':'2';
+ models.push(['Bonsai '+family+' · '+size+'B','Ternary PTQ1_0','Prompt|Generate|Correction',
+  size===2?'Keep the 225 layer and state resident. Reuse compatible attention buffers.':'Use 226 to fuse the recurrent update and stream weight blocks into 16 tiles.',
+  'Integration · '+rate+' tokens/s. Core, Phoenix AI and Bionic returned identical IDs for the first five primes.']);
+}
 models.forEach(m=>model.add(new Option(m[0])));
 let stage=0,timer=null,limit=5;
 const labels=['Identify','Check cache','Choose plan','Move data','Compute','Validate'];
@@ -721,7 +759,7 @@ function scenario(){
  const assist=!unsupported&&p===1&&['Prompt','Image prompt'].includes(job),hit=c===0,stale=c===2;
  const route=blocked?'Stop · no compatible NPU path':fallback?'CPU reference required':assist?'NPU + iGPU candidate':'NPU arithmetic · CPU host';
  const plan=hit?'Reuse verified plan':stale?'Recheck device bindings':unsupported?'Missing kernel':'Match supported operations';
- const text=index<7,accuracy=index===7?'Compare tensors, class labels, missed objects, false positives and box overlap.':index===8?'Check word error rate, timestamps and dropped audio at window boundaries.':'Check deterministic token IDs and independently score task answers and corrections.';
+ const text=index<7||index>=firstTernary,accuracy=index===7?'Compare tensors, class labels, missed objects, false positives and box overlap.':index===8?'Check word error rate, timestamps and dropped audio at window boundaries.':'Check deterministic token IDs and independently score task answers and corrections.';
  const work=job==='Correction'?'Invalidate the edited suffix. Restore only an exact matching prefix and rebuild the rest.':job==='Concurrent chats'?'Share immutable weights across requests. Separate all private caches and track per-user latency.':job==='Prompt'?'Process known input positions together and score only required outputs.':job==='Generate'?'Read the weights for one dependent token at a time. Count generation separately from prompt speed.':job==='Image prompt'?'Encode image features once and verify the projection into the language model.':index===7?'Measure from image preparation through detections.':'Measure the whole audio window through final transcript.';
  const check=hit?'The scenario assumes a verified match. Skip calibration, but still verify runtime bindings.':stale?'Discard the old timing choice. Retain converted weights only if their format and hashes still match.':unsupported?'The graph requires an operation outside the trusted NPU library.':'A new file has no timing history. Verify every operation and shape before preparing weights. Continue only if coverage is complete.';
  const steps=[
@@ -790,6 +828,10 @@ function pause(){
 }
 function jump(i){pause();stage=i;render()}
 function loadModel(){
+ if(model.selectedIndex>=firstTernary){
+  id('fLayout').selectedIndex=1;
+  policy.selectedIndex=0;
+ }
  task.replaceChildren(...models[model.selectedIndex][2].split('|').map(v=>new Option(v)));
  const future=[5,6,8].includes(model.selectedIndex);
  cache.options[0].disabled=cache.options[2].disabled=future;

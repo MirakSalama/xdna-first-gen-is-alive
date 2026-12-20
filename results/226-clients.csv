@@ -1,0 +1,13 @@
+model,client,kernel,profile_hit,load_s,first_token_s,response_s,decode_tokens_s,peak_worker_mib,visible_tokens,exact_match
+2B,Core,225,False,2.543,4.331,6.854,5.548,1011.7,14,True
+2B,Phoenix AI,225,True,2.188,4.318,6.858,5.513,975.9,14,True
+2B,Bionic,225,True,2.127,4.325,6.868,5.504,976.5,14,True
+4B,Core,226,False,3.665,12.678,19.901,1.938,1828.4,14,True
+4B,Phoenix AI,226,True,2.882,12.656,19.880,1.938,1807.0,14,True
+4B,Bionic,226,False,3.392,12.635,19.856,1.939,1827.2,14,True
+9B,Core,226,False,5.282,16.201,25.451,1.514,2668.1,14,True
+9B,Phoenix AI,226,True,4.438,16.179,25.426,1.514,2647.4,14,True
+9B,Bionic,226,True,4.369,16.148,25.414,1.511,2647.4,14,True
+27B,Core,226,False,16.289,40.710,63.533,0.613,8360.9,14,True
+27B,Phoenix AI,226,True,13.586,40.827,63.743,0.611,8360.1,14,True
+27B,Bionic,226,True,13.416,40.848,63.804,0.610,8360.4,14,True
