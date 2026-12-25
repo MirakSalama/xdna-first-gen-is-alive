@@ -1,0 +1,32 @@
+[
+ {
+  "bf16": 51617900,
+  "layout": 23854600,
+  "fused_numpy": 82555700,
+  "fused_native": 23273800
+ },
+ {
+  "bf16": 52194200,
+  "layout": 24142000,
+  "fused_numpy": 83839800,
+  "fused_native": 23194900
+ },
+ {
+  "bf16": 51708000,
+  "layout": 23487400,
+  "fused_numpy": 81530300,
+  "fused_native": 23068400
+ },
+ {
+  "bf16": 51115600,
+  "layout": 22517400,
+  "fused_numpy": 80717300,
+  "fused_native": 23288000
+ },
+ {
+  "bf16": 50773700,
+  "layout": 22858600,
+  "fused_numpy": 84655000,
+  "fused_native": 23463000
+ }
+]

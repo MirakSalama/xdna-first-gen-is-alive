@@ -1,0 +1,34 @@
+{
+ "model": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+ "voices": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+ "clips": [
+  {
+   "voice": "af_heart",
+   "speed": 1.05,
+   "ref": "Please put the blue lantern beside the garden gate. When you see the ferry cross the river, ring the brass bell twice. Leave the keys on the kitchen table.",
+   "duration": 8.8086875,
+   "sha": "366357d02dc35df9b8c3c5c31b84e668d1b25d03399dfa580a0d7b69d49f44be"
+  },
+  {
+   "voice": "bm_george",
+   "speed": 0.96,
+   "ref": "The museum opens at half past nine on Tuesday. Bring the red folder, three pencils and a blank map of the island. If the main door is locked, walk round to the small entrance by the clock tower and ask for the curator.",
+   "duration": 14.89,
+   "sha": "af1910119de030ed9525ea019c25c6e1211dca5ee4361b3df014596f96c31d90"
+  },
+  {
+   "voice": "am_michael",
+   "speed": 1.1,
+   "ref": "I moved our rehearsal to the old cinema across from the station. The seats are dusty but the sound is wonderful. We can keep the lights low for the opening scene. Please tell the drummer to arrive before noon. The last train leaves at eight so there should be time for dinner. Remember to make a copy of the recording before you leave. On Saturday we will listen together and decide which songs to keep for the first show.",
+   "duration": 24.16,
+   "sha": "2acf006636e0c1eda401bab2fc3a4f0323818bb75ce31663dfe2a73246b78cef"
+  },
+  {
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "ref": "On the first morning of the survey, a strange noise woke the entire camp. We followed the sound through the trees until we reached the edge of a frozen lake. There was a wooden boat trapped in the ice. An empty tin was rolling backwards and forwards across the deck. We took a photograph and returned to the tents for breakfast. That evening the wind changed direction and the air began to warm. By the time we walked back to the lake the following morning, the boat had drifted to the opposite shore. We marked the spot on our map and continued north along the narrow path.",
+   "duration": 30.723375,
+   "sha": "68e6cb6aae09dda646320529b05c8c5f38327d260be7c08eed933e8d893611c3"
+  }
+ ]
+}

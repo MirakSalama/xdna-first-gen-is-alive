@@ -1,0 +1,169 @@
+{
+ "owner": {
+  "pid": 20336,
+  "columns": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "mode": "Performance"
+ },
+ "samples": [
+  {
+   "i": 0,
+   "overlap": 1,
+   "total": 137440800,
+   "units": 4096
+  },
+  {
+   "i": 0,
+   "overlap": 0,
+   "total": 158864900,
+   "units": 4096
+  },
+  {
+   "i": 1,
+   "overlap": 0,
+   "total": 160104600,
+   "units": 4096
+  },
+  {
+   "i": 1,
+   "overlap": 1,
+   "total": 139255600,
+   "units": 4096
+  },
+  {
+   "i": 2,
+   "overlap": 1,
+   "total": 140882400,
+   "units": 4096
+  },
+  {
+   "i": 2,
+   "overlap": 0,
+   "total": 133738700,
+   "units": 4096
+  },
+  {
+   "i": 3,
+   "overlap": 0,
+   "total": 132531500,
+   "units": 4096
+  },
+  {
+   "i": 3,
+   "overlap": 1,
+   "total": 131885200,
+   "units": 4096
+  },
+  {
+   "i": 4,
+   "overlap": 1,
+   "total": 126303500,
+   "units": 4096
+  },
+  {
+   "i": 4,
+   "overlap": 0,
+   "total": 133206400,
+   "units": 4096
+  },
+  {
+   "i": 5,
+   "overlap": 0,
+   "total": 133480400,
+   "units": 4096
+  },
+  {
+   "i": 5,
+   "overlap": 1,
+   "total": 128182700,
+   "units": 4096
+  },
+  {
+   "i": 6,
+   "overlap": 1,
+   "total": 127239200,
+   "units": 4096
+  },
+  {
+   "i": 6,
+   "overlap": 0,
+   "total": 133862500,
+   "units": 4096
+  },
+  {
+   "i": 7,
+   "overlap": 0,
+   "total": 132096000,
+   "units": 4096
+  },
+  {
+   "i": 7,
+   "overlap": 1,
+   "total": 128200300,
+   "units": 4096
+  },
+  {
+   "i": 8,
+   "overlap": 1,
+   "total": 129200500,
+   "units": 4096
+  },
+  {
+   "i": 8,
+   "overlap": 0,
+   "total": 134172300,
+   "units": 4096
+  },
+  {
+   "i": 9,
+   "overlap": 0,
+   "total": 138044000,
+   "units": 4096
+  },
+  {
+   "i": 9,
+   "overlap": 1,
+   "total": 130629000,
+   "units": 4096
+  },
+  {
+   "i": 10,
+   "overlap": 1,
+   "total": 125295300,
+   "units": 4096
+  },
+  {
+   "i": 10,
+   "overlap": 0,
+   "total": 131884900,
+   "units": 4096
+  },
+  {
+   "i": 11,
+   "overlap": 0,
+   "total": 132995200,
+   "units": 4096
+  },
+  {
+   "i": 11,
+   "overlap": 1,
+   "total": 126479000,
+   "units": 4096
+  }
+ ],
+ "unit": "ns",
+ "end": {
+  "pid": 20336,
+  "columns": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "mode": "Performance"
+ }
+}

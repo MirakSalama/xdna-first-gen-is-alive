@@ -10,13 +10,13 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 237](#237), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 241](#241), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
 ## Windows XRT and fused attention
 
-[Start with one real matrix](results/234/RESULTS.md) · [Compare Windows and Linux attention](results/233/RESULTS.md) · [See results 227–237](https://miraksalama.github.io/silicon-lab/results.html) · [Core candidate status](results/rc12.md)
+[Start with one real matrix](results/234/RESULTS.md) · [Compare Windows and Linux attention](results/233/RESULTS.md) · [See results 227–241](https://miraksalama.github.io/silicon-lab/results.html) · [Core candidate status](results/rc12.md)
 
 ## Ternary Bonsai
 
@@ -105,7 +105,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [When should LFM3 skip a guess?](#176) · 176
 - [Can one read serve four positions?](#177) · 177
 - [Can eight positions double generation speed?](#178) · 178
-- [Which gains survive data movement?](#227) · 227–237
+- [Which gains survive data movement?](#227) · 227–241
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -114,7 +114,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This curated index includes selected reproducible fixtures. It covers every numbered slot through 237 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This curated index includes selected reproducible fixtures. It covers every numbered slot through 241 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -1008,7 +1008,7 @@ Each model returned the same 14 visible token IDs in Phoenix Core, the compiled 
 
 [Download all 12 measurements](results/226-clients.csv) · [Read the validation record](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/qa/bonsai226/RESULTS.md) · [Inspect the resident engine](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/bonsai_resident.py)
 
-## Experiments 227–237
+## Experiments 227–241
 
 [Interactive results](https://miraksalama.github.io/silicon-lab/results.html) · [Core QA through RC12](results/rc12.md) · [Attribution, licenses and offline checks](results/SOURCES.md)
 
@@ -1034,6 +1034,15 @@ Each model returned the same 14 visible token IDs in Phoenix Core, the compiled 
 - [236 · Unseen GGUF · blocked](results/236/RESULTS.md) — No eligible new file among 19 cached checkpoints. No blind inference result.
 <a id="237"></a>
 - [237 · Offline dictation under RTX load](results/237/RESULTS.md) — With GPU inference running, the NPU encoder path cut median stop-to-text time from 1.187 to 0.482 s. Both paths made three errors across the same 102 words.
+
+<a id="238"></a>
+- [238 · Prepacked weight streaming](results/238/RESULTS.md) — 3.650 ms → 2.827 ms, 22.5% lower. The 24-bank INT4 stream beat expanded INT8 at N=7680 and reuse one. All integer outputs matched. With mapped buffers INT4 took 6.2% longer.
+<a id="239"></a>
+- [239 · Fused attention wall time](results/239/RESULTS.md) — 174.341 ms → 35.925 ms, 79.4% lower. The Rust host path packed 1,024 units directly into mapped buffers for 16 NPU workers. All outputs matched the original byte for byte. No 20-worker route was verified.
+<a id="240"></a>
+- [240 · LFM3 gate and up projections](results/240/RESULTS.md) — 6.092 ms → 4.946 ms, 18.8% lower. Layer 22 used identical four-bit values in both formats. All 96 INT32 arrays matched. Full-layer and token parity remain open.
+<a id="241"></a>
+- [241 · Offline dictation with RTX busy](results/241/RESULTS.md) — 1.467 s → 0.721 s, 50.9% lower. On four synthetic voices the NPU encoder beat the CPU in all 12 busy pairs. Two word errors fell to one over 258 words. The NPU worker used about 518 MiB more memory. GPU first-token latency varied more.
 
 ## Methods
 

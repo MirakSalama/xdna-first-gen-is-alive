@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windows XDNA 1 results 227–237 | Silicon Lab</title>
-<meta name="description" content="Reproduce Windows XRT INT8 matrix multiplication, compare Windows and Linux fused attention, and see how Ryzen 8645HS dictation performs with RTX inference.">
+<title>Windows XDNA 1 results 227–241 | Silicon Lab</title>
+<meta name="description" content="Compare XDNA 1 end-to-end times for INT4 streaming, fused attention, LFM3 projections and dictation with RTX inference. Includes a Windows XRT starter kit.">
 <link rel="canonical" href="https://miraksalama.github.io/silicon-lab/results.html">
-<meta property="og:title" content="Windows XDNA 1 · Results 227–237">
+<meta property="og:title" content="Windows XDNA 1 · Results 227–241">
 <meta property="og:url" content="https://miraksalama.github.io/silicon-lab/results.html">
-<meta property="og:description" content="Fused attention, the Windows XRT starter kit and measured offline speech latency on AMD Phoenix.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Windows XDNA 1 results 227–237","author":{"@type":"Person","name":"Karim Salama"},"datePublished":"2026-12-25","url":"https://miraksalama.github.io/silicon-lab/results.html"}</script>
+<meta property="og:description" content="Matched INT4 streaming, fused attention, LFM3 projections and offline speech tests on AMD Phoenix.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Windows XDNA 1 results 227–241","author":{"@type":"Person","name":"Karim Salama"},"datePublished":"2026-12-25","url":"https://miraksalama.github.io/silicon-lab/results.html"}</script>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch{}
 </script>
@@ -20,11 +20,20 @@ h1,h2{letter-spacing:-.04em;line-height:1.1;margin:.6rem 0}h1{font-size:clamp(2r
 .bar{display:grid;grid-template-columns:5ch 1fr 9ch;gap:1rem;align-items:center;margin:1rem 0;font-variant-numeric:tabular-nums}.bar span{display:block;background:var(--mint);height:.85rem;border-radius:3px}.bar b{text-align:right}figcaption{font-size:.92rem;color:var(--muted)}
 article{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:.8rem;padding:1.15rem 0;border-top:1px solid var(--line)}article:target{border-color:var(--gold)}h3{margin:0;font-size:1.1rem}article p{margin:.3rem 0}footer{border-top:1px solid var(--line);padding-top:1.4rem}.lead{padding:1.25rem;border:1px solid var(--line);border-radius:.9rem;max-width:20rem}.lead p{margin:.4rem 0}strong{font-size:1.2rem}
 @media(max-width:560px){body{padding-inline:.2rem}.bar{gap:.4rem}article{grid-template-columns:3ch 1fr}nav{gap:.5rem}header{padding:2rem 0 1rem}.lead{max-width:none}}
+.compare{overflow:auto}.compare table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.compare td,.compare th{text-align:right;border-bottom:1px solid var(--line);padding:.7rem;white-space:nowrap}.compare tr>:first-child{text-align:left;white-space:normal}.compare td:last-child{color:var(--mint);font-weight:bold}
 </style></head>
 <body><nav><a href="./">← Silicon Lab</a><button id="theme" type="button">Light mode</button></nav>
 <main><header><div><small>RYZEN 5 8645HS &nbsp; / &nbsp; XDNA 1</small><h1>Where the time goes</h1>
-<p>Experiments 227–237 · 25 December 2026</p></div>
+<p>Experiments 227–241 · 25 December 2026</p></div>
 <div class="lead"><small>START HERE &nbsp; / &nbsp; 234</small><p><strong>31 exact matrix products</strong></p><p>Build one signed INT8 test on Windows and compare the full output. Requires an existing IRON and XRT setup.</p><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/234/RESULTS.md">Run the XRT starter kit →</a></div></header>
+<section aria-labelledby="comparisons"><small>238–241 &nbsp; / &nbsp; MATCHED MEDIANS</small><h2 id="comparisons">How much sooner did the work finish?</h2>
+<p>Each row compares the same task on the same laptop. Only the last row measures a complete application request. No full-model generation gain was established.</p>
+<div class="compare" tabindex="0" role="region" aria-label="Latency measurements"><table><thead><tr><th scope="col">Workload</th><th scope="col">Control</th><th scope="col">Candidate</th><th scope="col">Time saved</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#238">238 · Prepacked weight streaming</a></th><td>3.650 ms</td><td>2.827 ms</td><td>22.5%</td></tr>
+<tr><th scope="row"><a href="#239">239 · Fused attention wall time</a></th><td>174.341 ms</td><td>35.925 ms</td><td>79.4%</td></tr>
+<tr><th scope="row"><a href="#240">240 · LFM3 gate and up projections</a></th><td>6.092 ms</td><td>4.946 ms</td><td>18.8%</td></tr>
+<tr><th scope="row"><a href="#241">241 · Offline dictation with RTX busy</a></th><td>1.467 s</td><td>0.721 s</td><td>50.9%</td></tr></tbody></table></div>
+<p>238 and 240 compare expanded and packed weights. 239 includes packing, transfers, execution and decoding. 241 switches only the speech encoder from CPU to NPU. Open the records below for the losses and limits.</p></section>
 <section aria-labelledby="attention"><div class="tools"><h2 id="attention">233 · Fused attention</h2>
 <label>Measure <select id="metric"><option value="0">Windows kernel · ms</option><option value="1">Windows wall · ms</option><option value="2">Linux kernel · ms</option></select></label></div>
 <p>Flat4 and w4 process 256 units each. Flat4 spreads four workers across columns. The w layouts share keys and values within each column. Work increases with each additional column.</p>
@@ -42,6 +51,10 @@ article{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:.8rem;padding:
 <article id="235"><span class="id">235</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/235/RESULTS.md">Packing and transfer cost</a></h3><p>192 exact outputs. On the larger matrix at reuse one, INT4 cut median kernel time 38.6% but packing doubled total time. The 20-tile route failed validation.</p></div></article>
 <article id="236"><span class="id">236</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/236/RESULTS.md">Unseen GGUF · blocked</a></h3><p>No eligible new file among 19 cached checkpoints. No blind inference result.</p></div></article>
 <article id="237"><span class="id">237</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/237/RESULTS.md">Offline dictation under RTX load</a></h3><p>With GPU inference running, the NPU encoder path cut median stop-to-text time from 1.187 to 0.482 s. Both paths made three errors across the same 102 words.</p></div></article>
+<article id="238"><span class="id">238</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/238/RESULTS.md">Prepacked weight streaming</a></h3><p>The 24-bank INT4 stream beat expanded INT8 at N=7680 and reuse one. All integer outputs matched. With mapped buffers INT4 took 6.2% longer.</p></div></article>
+<article id="239"><span class="id">239</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/239/RESULTS.md">Fused attention wall time</a></h3><p>The Rust host path packed 1,024 units directly into mapped buffers for 16 NPU workers. All outputs matched the original byte for byte. No 20-worker route was verified.</p></div></article>
+<article id="240"><span class="id">240</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/240/RESULTS.md">LFM3 gate and up projections</a></h3><p>Layer 22 used identical four-bit values in both formats. All 96 INT32 arrays matched. Full-layer and token parity remain open.</p></div></article>
+<article id="241"><span class="id">241</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/241/RESULTS.md">Offline dictation with RTX busy</a></h3><p>On four synthetic voices the NPU encoder beat the CPU in all 12 busy pairs. Two word errors fell to one over 258 words. The NPU worker used about 518 MiB more memory. GPU first-token latency varied more.</p></div></article>
 <article id="rc12"><span class="id">QA</span><div><h3><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/rc12.md">Phoenix Core · local RC12</a></h3><p>Nine completed worker checks. One Bionic desktop result. Full application verification remains open. No release or profile change.</p></div></article></section></main>
 <footer><a href="https://github.com/MirakSalama/xdna-first-gen-is-alive/blob/main/results/SOURCES.md">Sources, licenses and reproduction</a> · <a href="https://miraksalama.github.io/xdna-first-gen-is-alive/">Research archive</a> · <a href="https://miraksalama.github.io/phoenix-core/">Phoenix Core</a></footer>
 <script>

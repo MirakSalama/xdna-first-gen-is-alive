@@ -1,0 +1,1139 @@
+{
+ "layer": 22,
+ "keys": [
+  "L22T16250",
+  "L22T23671",
+  "L22T41017"
+ ],
+ "matrices": {
+  "post_operator_norm": "6f2f83b24d7f789c063619dc84828ad2283006911fb47bc3e5eaeb1b26ed54c5",
+  "ffn_norm": "cded61d3db067bd5028641a566109e0c77360b34acf9f05af0dc72bdc4f2a5e6",
+  "feed_forward.gate_proj": "08ea8ff9a342567ab3a7d282cae9cc6b27a3896fcb6611d4b76d1abbb0ee1d50",
+  "feed_forward.up_proj": "a9e654e7aeae5cd130bce0865f3ef81d715bbf02a4fc74c588b6f31a9517bf4e"
+ },
+ "source_bytes": 3457635856,
+ "fixture": "fc2b9c50bdf073b4a7b1f671c68b9f37c6de75d07e91591c11163be6c5e04a50",
+ "plan": "10128c8854dfc15500c3718bbda66c5200826f317510cd7567b9fcaa79cfd2d2",
+ "shifts": [
+  5,
+  5,
+  5
+ ],
+ "weights": {
+  "gate_proj": {
+   "quant": 202227600,
+   "scale_bytes": 15360,
+   "scale_hash": "210cd8710f1b6a9b643dd3a07f790e8cc849e3557c3489bb03eaeb71adc3dae5",
+   "weight_hash": "1d42f978388d9a700a2ae4cc748f0d2e24d4c8b553e13479db74647bad79ab82",
+   "4": {
+    "pack": 3323500,
+    "bytes": 8126464
+   },
+   "8": {
+    "pack": 5555600,
+    "bytes": 15990784
+   }
+  },
+  "up_proj": {
+   "quant": 199679500,
+   "scale_bytes": 15360,
+   "scale_hash": "5e61075766e5e1c610d163c3407843ff7492c752150a5e8c25eed97dce643e23",
+   "weight_hash": "fd9e3eb091ee45a7543d417921bcb040325cec1bf41f9a0da68ea9bdc7c64c66",
+   "4": {
+    "pack": 3347900,
+    "bytes": 8126464
+   },
+   "8": {
+    "pack": 4929100,
+    "bytes": 15990784
+   }
+  }
+ },
+ "unit": "ns",
+ "samples": [
+  {
+   "i": 0,
+   "width": 8,
+   "wall": 6077100,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 17200,
+     "upload": 718900,
+     "kernel": 2624800,
+     "read": 76300
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 37500,
+     "upload": 866700,
+     "kernel": 1542400,
+     "read": 52700
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 0,
+   "width": 4,
+   "wall": 5108700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 19100,
+     "upload": 361400,
+     "kernel": 2346700,
+     "read": 55700
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23400,
+     "upload": 508000,
+     "kernel": 1582100,
+     "read": 75600
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 1,
+   "width": 8,
+   "wall": 6473000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 47300,
+     "upload": 1066900,
+     "kernel": 2641700,
+     "read": 110200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 40700,
+     "upload": 793800,
+     "kernel": 1541000,
+     "read": 75600
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 1,
+   "width": 4,
+   "wall": 5345000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 29900,
+     "upload": 372000,
+     "kernel": 2431500,
+     "read": 111100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 50900,
+     "upload": 648000,
+     "kernel": 1483100,
+     "read": 53900
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 2,
+   "width": 4,
+   "wall": 4325700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 17000,
+     "upload": 357500,
+     "kernel": 1471300,
+     "read": 54800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23200,
+     "upload": 524000,
+     "kernel": 1606700,
+     "read": 112000
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 2,
+   "width": 8,
+   "wall": 6177500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 49200,
+     "upload": 871700,
+     "kernel": 2287700,
+     "read": 112400
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 54400,
+     "upload": 936900,
+     "kernel": 1584200,
+     "read": 73800
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 3,
+   "width": 4,
+   "wall": 5381800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 41400,
+     "upload": 668200,
+     "kernel": 2509400,
+     "read": 53800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23500,
+     "upload": 364500,
+     "kernel": 1498200,
+     "read": 81300
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 3,
+   "width": 8,
+   "wall": 6531000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 48300,
+     "upload": 1062800,
+     "kernel": 2705800,
+     "read": 83100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 40400,
+     "upload": 752600,
+     "kernel": 1572000,
+     "read": 96500
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 4,
+   "width": 8,
+   "wall": 5429500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 31300,
+     "upload": 717100,
+     "kernel": 1565000,
+     "read": 82000
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 40200,
+     "upload": 1241700,
+     "kernel": 1544000,
+     "read": 53800
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 4,
+   "width": 4,
+   "wall": 5183200,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 19600,
+     "upload": 355200,
+     "kernel": 2391600,
+     "read": 81800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 37000,
+     "upload": 487900,
+     "kernel": 1620600,
+     "read": 53200
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 5,
+   "width": 4,
+   "wall": 4128800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 17600,
+     "upload": 650500,
+     "kernel": 1711800,
+     "read": 57700
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23400,
+     "upload": 530200,
+     "kernel": 984700,
+     "read": 56200
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 5,
+   "width": 8,
+   "wall": 6447200,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 50000,
+     "upload": 714100,
+     "kernel": 2663800,
+     "read": 55200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 25200,
+     "upload": 1154600,
+     "kernel": 1618100,
+     "read": 53800
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 6,
+   "width": 8,
+   "wall": 4699500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 20000,
+     "upload": 715000,
+     "kernel": 1509600,
+     "read": 55500
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 25800,
+     "upload": 701200,
+     "kernel": 1506900,
+     "read": 57200
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 6,
+   "width": 4,
+   "wall": 5002700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18200,
+     "upload": 356200,
+     "kernel": 2343000,
+     "read": 56200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23800,
+     "upload": 358100,
+     "kernel": 1573300,
+     "read": 116100
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 7,
+   "width": 4,
+   "wall": 4687500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 41800,
+     "upload": 671700,
+     "kernel": 1744500,
+     "read": 81200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 36600,
+     "upload": 482300,
+     "kernel": 1439300,
+     "read": 56600
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 7,
+   "width": 8,
+   "wall": 7174900,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 21500,
+     "upload": 1189100,
+     "kernel": 2686900,
+     "read": 76700
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 37100,
+     "upload": 1227700,
+     "kernel": 1692100,
+     "read": 81800
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 8,
+   "width": 4,
+   "wall": 5225000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 30400,
+     "upload": 386300,
+     "kernel": 2416400,
+     "read": 95200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 42100,
+     "upload": 518100,
+     "kernel": 1520000,
+     "read": 54300
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 8,
+   "width": 8,
+   "wall": 7359000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 21900,
+     "upload": 1185000,
+     "kernel": 2827800,
+     "read": 113700
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 55000,
+     "upload": 1304900,
+     "kernel": 1625600,
+     "read": 53900
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 9,
+   "width": 8,
+   "wall": 4774600,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 20000,
+     "upload": 714900,
+     "kernel": 1539800,
+     "read": 52100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 26200,
+     "upload": 700400,
+     "kernel": 1499300,
+     "read": 81300
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 9,
+   "width": 4,
+   "wall": 5329800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 31600,
+     "upload": 430100,
+     "kernel": 2458100,
+     "read": 111600
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 49200,
+     "upload": 565700,
+     "kernel": 1444200,
+     "read": 58700
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 10,
+   "width": 8,
+   "wall": 5890000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 20500,
+     "upload": 729200,
+     "kernel": 2670300,
+     "read": 55900
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 26000,
+     "upload": 702000,
+     "kernel": 1516900,
+     "read": 58600
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 10,
+   "width": 4,
+   "wall": 4953800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18000,
+     "upload": 360500,
+     "kernel": 2371800,
+     "read": 57000
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 22500,
+     "upload": 359100,
+     "kernel": 1529800,
+     "read": 84400
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 11,
+   "width": 8,
+   "wall": 6106500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 19700,
+     "upload": 723700,
+     "kernel": 2701400,
+     "read": 75900
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 38400,
+     "upload": 729600,
+     "kernel": 1629800,
+     "read": 52000
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 11,
+   "width": 4,
+   "wall": 5424400,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18800,
+     "upload": 760300,
+     "kernel": 2490200,
+     "read": 53300
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 22700,
+     "upload": 362900,
+     "kernel": 1501200,
+     "read": 79200
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 12,
+   "width": 4,
+   "wall": 4010700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 40100,
+     "upload": 670100,
+     "kernel": 1588300,
+     "read": 57300
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23100,
+     "upload": 520600,
+     "kernel": 867800,
+     "read": 90900
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 12,
+   "width": 8,
+   "wall": 6596800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18100,
+     "upload": 714700,
+     "kernel": 2685200,
+     "read": 81900
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 40800,
+     "upload": 1241200,
+     "kernel": 1572200,
+     "read": 81000
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 13,
+   "width": 8,
+   "wall": 4349100,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 21400,
+     "upload": 714500,
+     "kernel": 1085700,
+     "read": 68800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 33100,
+     "upload": 743500,
+     "kernel": 1462000,
+     "read": 81100
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 13,
+   "width": 4,
+   "wall": 5357200,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 31500,
+     "upload": 374900,
+     "kernel": 2431900,
+     "read": 132700
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 50600,
+     "upload": 655500,
+     "kernel": 1463500,
+     "read": 52900
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 14,
+   "width": 4,
+   "wall": 4307200,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 17500,
+     "upload": 357100,
+     "kernel": 1454300,
+     "read": 56100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 22100,
+     "upload": 527600,
+     "kernel": 1600600,
+     "read": 111900
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 14,
+   "width": 8,
+   "wall": 6948700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 48400,
+     "upload": 874700,
+     "kernel": 2801000,
+     "read": 112200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 60000,
+     "upload": 1251400,
+     "kernel": 1559700,
+     "read": 52000
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 15,
+   "width": 8,
+   "wall": 3799000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 20200,
+     "upload": 715600,
+     "kernel": 1026200,
+     "read": 67200
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 37500,
+     "upload": 919200,
+     "kernel": 888500,
+     "read": 41600
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 15,
+   "width": 4,
+   "wall": 4115000,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 28100,
+     "upload": 455700,
+     "kernel": 2027600,
+     "read": 88400
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 38500,
+     "upload": 663400,
+     "kernel": 694700,
+     "read": 26600
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 16,
+   "width": 8,
+   "wall": 5838400,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 16900,
+     "upload": 720400,
+     "kernel": 2630800,
+     "read": 55900
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 25600,
+     "upload": 704000,
+     "kernel": 1516000,
+     "read": 57100
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 16,
+   "width": 4,
+   "wall": 4106900,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18800,
+     "upload": 359100,
+     "kernel": 2378900,
+     "read": 57500
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 32800,
+     "upload": 421400,
+     "kernel": 664900,
+     "read": 65600
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 17,
+   "width": 4,
+   "wall": 2246100,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 39900,
+     "upload": 470100,
+     "kernel": 644600,
+     "read": 31500
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 16000,
+     "upload": 378700,
+     "kernel": 575700,
+     "read": 36700
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 17,
+   "width": 8,
+   "wall": 5266600,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18800,
+     "upload": 783400,
+     "kernel": 2166700,
+     "read": 69600
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 37200,
+     "upload": 972900,
+     "kernel": 1029600,
+     "read": 70500
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 18,
+   "width": 4,
+   "wall": 3934800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 29300,
+     "upload": 529700,
+     "kernel": 1996100,
+     "read": 57800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 28600,
+     "upload": 466200,
+     "kernel": 722000,
+     "read": 27600
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 18,
+   "width": 8,
+   "wall": 4997600,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18400,
+     "upload": 785900,
+     "kernel": 2174500,
+     "read": 60500
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 32000,
+     "upload": 902200,
+     "kernel": 907200,
+     "read": 34100
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 19,
+   "width": 4,
+   "wall": 3748200,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 25000,
+     "upload": 450500,
+     "kernel": 1964400,
+     "read": 48100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 24500,
+     "upload": 455300,
+     "kernel": 660000,
+     "read": 49900
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 19,
+   "width": 8,
+   "wall": 6408100,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 26300,
+     "upload": 827300,
+     "kernel": 2303900,
+     "read": 80400
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 42400,
+     "upload": 1107000,
+     "kernel": 1805100,
+     "read": 82200
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 20,
+   "width": 4,
+   "wall": 4938500,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 42700,
+     "upload": 670700,
+     "kernel": 2146900,
+     "read": 50400
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 22700,
+     "upload": 356100,
+     "kernel": 1475700,
+     "read": 55100
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 20,
+   "width": 8,
+   "wall": 5905800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 22300,
+     "upload": 716900,
+     "kernel": 2674400,
+     "read": 54900
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 25900,
+     "upload": 703700,
+     "kernel": 1533800,
+     "read": 50700
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 21,
+   "width": 4,
+   "wall": 4682700,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 17500,
+     "upload": 358300,
+     "kernel": 2349000,
+     "read": 51800
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 23000,
+     "upload": 532400,
+     "kernel": 1159900,
+     "read": 80600
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 21,
+   "width": 8,
+   "wall": 6778400,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 30000,
+     "upload": 762400,
+     "kernel": 2915000,
+     "read": 110300
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 54200,
+     "upload": 1159700,
+     "kernel": 1532500,
+     "read": 55800
+    }
+   ],
+   "digest": "ccf20a57c894df8aec0c4fb96002d57229d16fa2cefcdf9c40863936d9374bdc"
+  },
+  {
+   "i": 22,
+   "width": 8,
+   "wall": 5152800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 20500,
+     "upload": 715300,
+     "kernel": 1594700,
+     "read": 111100
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 54600,
+     "upload": 795600,
+     "kernel": 1539000,
+     "read": 111000
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 22,
+   "width": 4,
+   "wall": 5678800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 43700,
+     "upload": 666400,
+     "kernel": 2399600,
+     "read": 83400
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 36000,
+     "upload": 492500,
+     "kernel": 1692800,
+     "read": 90800
+    }
+   ],
+   "digest": "8e522b73b2f28b2ffa26bb1d4a1dfb3fcc110f1b547bf808eaf065572436408f"
+  },
+  {
+   "i": 23,
+   "width": 8,
+   "wall": 7025800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 48500,
+     "upload": 1070700,
+     "kernel": 2831100,
+     "read": 111300
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 54900,
+     "upload": 1101400,
+     "kernel": 1580000,
+     "read": 51400
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  },
+  {
+   "i": 23,
+   "width": 4,
+   "wall": 5280800,
+   "parts": [
+    {
+     "matrix": "gate_proj",
+     "pack": 18900,
+     "upload": 356700,
+     "kernel": 2419200,
+     "read": 82000
+    },
+    {
+     "matrix": "up_proj",
+     "pack": 36700,
+     "upload": 493600,
+     "kernel": 1683600,
+     "read": 52900
+    }
+   ],
+   "digest": "458c35d183daf85e5c446b572fb675485fec59853ad9c081f720ec1e67bf7915"
+  }
+ ],
+ "before": {
+  "rss": 83775488,
+  "peak": 343105536
+ },
+ "owner": {
+  "pid": 34860,
+  "columns": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "mode": "Performance"
+ },
+ "end": {
+  "pid": 34860,
+  "columns": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "mode": "Performance"
+ },
+ "after": {
+  "rss": 246464512,
+  "peak": 343105536
+ }
+}

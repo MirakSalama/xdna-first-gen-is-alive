@@ -1,0 +1,88 @@
+{
+ "n": 640,
+ "seed": 878,
+ "unit": "ns",
+ "setup": {},
+ "samples": [],
+ "start": {
+  "rss": 38453248,
+  "peak": 38453248
+ },
+ "python": "3.13.5",
+ "profile": {
+  "4": [
+   {
+    "original_layout": 738800,
+    "nibbles": 1417500,
+    "assemble_proxy": 181100,
+    "numpy": 1297500,
+    "rust": 117300
+   },
+   {
+    "original_layout": 619900,
+    "nibbles": 1302600,
+    "assemble_proxy": 129500,
+    "numpy": 1288500,
+    "rust": 117500
+   },
+   {
+    "original_layout": 654000,
+    "nibbles": 1377500,
+    "assemble_proxy": 183000,
+    "numpy": 1282400,
+    "rust": 113500
+   },
+   {
+    "original_layout": 631700,
+    "nibbles": 1263700,
+    "assemble_proxy": 117300,
+    "numpy": 1285800,
+    "rust": 117700
+   },
+   {
+    "original_layout": 654300,
+    "nibbles": 1414100,
+    "assemble_proxy": 191200,
+    "numpy": 1327300,
+    "rust": 109800
+   }
+  ],
+  "8": [
+   {
+    "original_layout": 678700,
+    "nibbles": 200,
+    "assemble_proxy": 286900,
+    "numpy": 488700,
+    "rust": 96600
+   },
+   {
+    "original_layout": 651700,
+    "nibbles": 200,
+    "assemble_proxy": 292000,
+    "numpy": 487600,
+    "rust": 92900
+   },
+   {
+    "original_layout": 678300,
+    "nibbles": 200,
+    "assemble_proxy": 331500,
+    "numpy": 498000,
+    "rust": 99300
+   },
+   {
+    "original_layout": 667400,
+    "nibbles": 200,
+    "assemble_proxy": 338100,
+    "numpy": 496700,
+    "rust": 144800
+   },
+   {
+    "original_layout": 747300,
+    "nibbles": 400,
+    "assemble_proxy": 370700,
+    "numpy": 515900,
+    "rust": 137300
+   }
+  ]
+ }
+}

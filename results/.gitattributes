@@ -3,3 +3,14 @@
 23[3-7]/*.cc -text whitespace=cr-at-eol
 233/design.py -text whitespace=cr-at-eol,-blank-at-eof
 236/protocol.json -text whitespace=cr-at-eol
+# 238–241 exact local input and source hashes
+238/*.py -text whitespace=cr-at-eol
+238/*.rs -text whitespace=cr-at-eol
+239/*.py -text whitespace=cr-at-eol
+239/*.rs -text whitespace=cr-at-eol
+240/*.py -text whitespace=cr-at-eol
+240/*.rs -text whitespace=cr-at-eol
+241/*.py -text whitespace=cr-at-eol
+241/*.rs -text whitespace=cr-at-eol
+241/voices.json -text whitespace=cr-at-eol
+239/run.py -text whitespace=cr-at-eol,-blank-at-eof

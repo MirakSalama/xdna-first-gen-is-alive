@@ -1,0 +1,88 @@
+{
+ "n": 7680,
+ "seed": 7918,
+ "unit": "ns",
+ "setup": {},
+ "samples": [],
+ "start": {
+  "rss": 67239936,
+  "peak": 67239936
+ },
+ "python": "3.13.5",
+ "profile": {
+  "4": [
+   {
+    "original_layout": 10097200,
+    "nibbles": 18419800,
+    "assemble_proxy": 1067800,
+    "numpy": 18951100,
+    "rust": 1895500
+   },
+   {
+    "original_layout": 9621500,
+    "nibbles": 22306800,
+    "assemble_proxy": 1878500,
+    "numpy": 21660000,
+    "rust": 1972300
+   },
+   {
+    "original_layout": 9618400,
+    "nibbles": 18898400,
+    "assemble_proxy": 1100700,
+    "numpy": 19013500,
+    "rust": 2053900
+   },
+   {
+    "original_layout": 9293800,
+    "nibbles": 18704400,
+    "assemble_proxy": 1194300,
+    "numpy": 19087600,
+    "rust": 1895500
+   },
+   {
+    "original_layout": 9325000,
+    "nibbles": 19033700,
+    "assemble_proxy": 1088400,
+    "numpy": 18979500,
+    "rust": 1973600
+   }
+  ],
+  "8": [
+   {
+    "original_layout": 10343600,
+    "nibbles": 1600,
+    "assemble_proxy": 2708700,
+    "numpy": 7335400,
+    "rust": 2007300
+   },
+   {
+    "original_layout": 11324300,
+    "nibbles": 1900,
+    "assemble_proxy": 2268200,
+    "numpy": 6965700,
+    "rust": 1994200
+   },
+   {
+    "original_layout": 11730100,
+    "nibbles": 1300,
+    "assemble_proxy": 2106700,
+    "numpy": 7405500,
+    "rust": 2000100
+   },
+   {
+    "original_layout": 11886100,
+    "nibbles": 1500,
+    "assemble_proxy": 2123800,
+    "numpy": 7253700,
+    "rust": 1987800
+   },
+   {
+    "original_layout": 11706400,
+    "nibbles": 1300,
+    "assemble_proxy": 2159900,
+    "numpy": 7311200,
+    "rust": 2035600
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "hw": {
+  "Version": "2.21.0",
+  "Hash": "15e6319be8de1e76a6150111a3861729e988fdb5",
+  "NPU Driver Version": "32.0.20102.4480",
+  "NPU Firmware Version": "1.5.5.391"
+ },
+ "pins": "75a038f218c8084a31b354ef3fda9dd0dec52c27321c39aea96455e4cae2e52f",
+ "files": {
+  "llama-server.exe": "ea684e660301cdcf1eca251e49c03782c126c7f832f934624a693a187520498c",
+  "run.py": "4ebd3f49480b37eb06c32d0eb0aa4cbcb86d2087043ec37d99607e62e7ddfdec",
+  "voices.json": "18da19b029ec1bec442fae1c5ebe04b0367967e1ee4e7672ef981432dacd9244",
+  "test.py": "029eb650967bb485c5cfc9609371bcd1e1ab70fd90a4fb867d7a3979435da5ae",
+  "dictate_input.py": "c0adb7bafa1cd469db7023c2d151e04d918b6b55d3d00fb643a6c73162350bec",
+  "parakeet_pipeline.py": "becedd89faebb6a6e7daf3d1fbe3a96e1e63f29690beeec98607886ed212ea42",
+  "npu_runtime.py": "ce5f8c77c0584c2f5dff44d512c936f9f0a49dd7767424237534601cac447a14",
+  "chunker.py": "b56769de8dc3304a33720b613a675adc80e2e1466488067cd1f1b37bd2e3013b",
+  "qwen2.5-0.5b-instruct-q4_k_m.gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "ggml-cuda.dll": "d39100fa40c4f296db04fafbc0619e46b8e12286184eec1a88ccc61989f50a08",
+  "cudart64_13.dll": "16ab35d8150b6105b7e49da264d360db4ece090157ad48d226c1dc7254136008",
+  "cublas64_13.dll": "db5a1d5a0ed0ef126e005fc7449d3584353aaeb8739a18d716fe74be1254a3da"
+ },
+ "samples": [
+  {
+   "kind": null,
+   "clip": null,
+   "busy": true,
+   "it": 0,
+   "start": 9,
+   "gpu": {
+    "ttft_ms": 22.76660001371056,
+    "tps": 282.5299334046444,
+    "tokens": 2048,
+    "seconds": 7.268181100022048,
+    "answer": "e13f1f9f064205532d5afe53fa5b46fb38dd9167f64dfd6d8c21f2e98af491fb",
+    "prompt": 18
+   },
+   "end": 80
+  },
+  {
+   "kind": "cpu",
+   "clip": 1,
+   "busy": true,
+   "it": 0,
+   "start": 80,
+   "lag_ms": 0.04260000423528254,
+   "gpu": {
+    "ttft_ms": 38.69529999792576,
+    "tps": 279.0565788236,
+    "tokens": 2048,
+    "seconds": 7.374172800016822,
+    "answer": "e13f1f9f064205532d5afe53fa5b46fb38dd9167f64dfd6d8c21f2e98af491fb",
+    "prompt": 18
+   },
+   "seconds": 1.0945858999912161,
+   "cpu_s": 4.84375,
+   "pieces": 2,
+   "errors": 0,
+   "words": 43,
+   "digest": "80b008f3999e78069d103a357b2ad1b2503c4b6287818d22ebd904db3cd2939f",
+   "rss": 872132608,
+   "peak": 872132608,
+   "external_s": 1.0952159000153188,
+   "end": 152
+  },
+  {
+   "kind": "npu",
+   "clip": 1,
+   "busy": true,
+   "it": 0,
+   "start": 152,
+   "lag_ms": 0.03440000000409782,
+   "gpu": {
+    "ttft_ms": 26.6671999997925,
+    "tps": 285.86546782854384,
+    "tokens": 2048,
+    "seconds": 7.187337100011064,
+    "answer": "e13f1f9f064205532d5afe53fa5b46fb38dd9167f64dfd6d8c21f2e98af491fb",
+    "prompt": 18
+   },
+   "seconds": 0.5015582999913022,
+   "cpu_s": 1.1875,
+   "pieces": 2,
+   "errors": 0,
+   "words": 43,
+   "digest": "80b008f3999e78069d103a357b2ad1b2503c4b6287818d22ebd904db3cd2939f",
+   "rss": 1443205120,
+   "peak": 2420523008,
+   "external_s": 0.502107000007527,
+   "end": 223
+  },
+  {
+   "kind": "npu",
+   "clip": 1,
+   "busy": false,
+   "it": 0,
+   "start": 232,
+   "seconds": 0.47812980000162497,
+   "cpu_s": 1.125,
+   "pieces": 2,
+   "errors": 0,
+   "words": 43,
+   "digest": "80b008f3999e78069d103a357b2ad1b2503c4b6287818d22ebd904db3cd2939f",
+   "rss": 1485844480,
+   "peak": 2420523008,
+   "external_s": 0.47880389998317696,
+   "end": 236
+  },
+  {
+   "kind": "cpu",
+   "clip": 1,
+   "busy": false,
+   "it": 0,
+   "start": 236,
+   "seconds": 1.0530678999784868,
+   "cpu_s": 4.671875,
+   "pieces": 2,
+   "errors": 0,
+   "words": 43,
+   "digest": "80b008f3999e78069d103a357b2ad1b2503c4b6287818d22ebd904db3cd2939f",
+   "rss": 936525824,
+   "peak": 936525824,
+   "external_s": 1.0537457999889739,
+   "end": 246
+  }
+ ],
+ "workers": {
+  "cpu": {
+   "kind": "cpu",
+   "pid": 36668,
+   "rss": 799899648,
+   "peak": 799899648,
+   "exit": 0
+  },
+  "npu": {
+   "kind": "npu",
+   "pid": 37612,
+   "rss": 1387065344,
+   "peak": 2420523008,
+   "exit": 0
+  }
+ },
+ "cols": [
+  "1, 2, 3, 4"
+ ],
+ "idle": true
+}
