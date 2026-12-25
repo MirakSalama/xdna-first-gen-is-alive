@@ -1,0 +1,5 @@
+# Preserve the exact measured source bytes, including Windows line endings.
+23[3-7]/*.py -text whitespace=cr-at-eol
+23[3-7]/*.cc -text whitespace=cr-at-eol
+233/design.py -text whitespace=cr-at-eol,-blank-at-eof
+236/protocol.json -text whitespace=cr-at-eol

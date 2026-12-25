@@ -1,0 +1,98 @@
+{
+ "r1c1u4": {
+  "shim": [
+   [
+    "2",
+    "0",
+    "65536"
+   ],
+   [
+    "1",
+    "0",
+    "65536"
+   ],
+   [
+    "0",
+    "0",
+    "65536"
+   ]
+  ],
+  "bd_count": 8,
+  "routes": [
+   "%tile_0_2, DMA : 0, %shim_noc_tile_0_0, DMA : 0",
+   "%shim_noc_tile_0_0, DMA : 0, %tile_0_2, DMA : 0",
+   "%shim_noc_tile_0_0, DMA : 1, %tile_0_2, DMA : 1"
+  ],
+  "scheduled_bytes": 393216
+ },
+ "r2c1u4": {
+  "shim": [
+   [
+    "2",
+    "0",
+    "65536"
+   ],
+   [
+    "1",
+    "0",
+    "65536"
+   ],
+   [
+    "0",
+    "0",
+    "65536"
+   ]
+  ],
+  "bd_count": 31,
+  "routes": [
+   "%mem_tile_0_1, DMA : 0, %tile_0_2, DMA : 0",
+   "%mem_tile_0_1, DMA : 0, %tile_0_3, DMA : 0",
+   "%shim_noc_tile_0_0, DMA : 0, %mem_tile_0_1, DMA : 0",
+   "%mem_tile_0_1, DMA : 1, %shim_noc_tile_0_0, DMA : 0",
+   "%tile_0_2, DMA : 0, %mem_tile_0_1, DMA : 1",
+   "%tile_0_3, DMA : 0, %mem_tile_0_1, DMA : 2",
+   "%mem_tile_0_1, DMA : 2, %tile_0_2, DMA : 1",
+   "%shim_noc_tile_0_0, DMA : 1, %mem_tile_0_1, DMA : 3",
+   "%mem_tile_0_1, DMA : 3, %tile_0_3, DMA : 1"
+  ],
+  "scheduled_bytes": 393216
+ },
+ "r4c1u4": {
+  "shim": [
+   [
+    "2",
+    "0",
+    "65536"
+   ],
+   [
+    "1",
+    "0",
+    "65536"
+   ],
+   [
+    "0",
+    "0",
+    "65536"
+   ]
+  ],
+  "bd_count": 57,
+  "routes": [
+   "%mem_tile_0_1, DMA : 0, %tile_0_2, DMA : 0",
+   "%mem_tile_0_1, DMA : 0, %tile_0_3, DMA : 0",
+   "%mem_tile_0_1, DMA : 0, %tile_0_4, DMA : 0",
+   "%mem_tile_0_1, DMA : 0, %tile_0_5, DMA : 0",
+   "%shim_noc_tile_0_0, DMA : 0, %mem_tile_0_1, DMA : 0",
+   "%mem_tile_0_1, DMA : 1, %shim_noc_tile_0_0, DMA : 0",
+   "%tile_0_2, DMA : 0, %mem_tile_0_1, DMA : 1",
+   "%tile_0_3, DMA : 0, %mem_tile_0_1, DMA : 2",
+   "%tile_0_4, DMA : 0, %mem_tile_0_1, DMA : 3",
+   "%tile_0_5, DMA : 0, %mem_tile_0_1, DMA : 4",
+   "%mem_tile_0_1, DMA : 2, %tile_0_2, DMA : 1",
+   "%shim_noc_tile_0_0, DMA : 1, %mem_tile_0_1, DMA : 5",
+   "%mem_tile_0_1, DMA : 3, %tile_0_3, DMA : 1",
+   "%mem_tile_0_1, DMA : 4, %tile_0_4, DMA : 1",
+   "%mem_tile_0_1, DMA : 5, %tile_0_5, DMA : 1"
+  ],
+  "scheduled_bytes": 393216
+ }
+}

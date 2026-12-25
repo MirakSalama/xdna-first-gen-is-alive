@@ -1,0 +1,121 @@
+{
+ "build": "3422ad274946145f1151af8d8381ca1194b71b25d10b551c1ec7d76db54e7424",
+ "completed": [
+  {
+   "file": "LFM2.5-230M-Q4_K_M.gguf",
+   "model": "q4",
+   "first": 0.0974683,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 946,
+   "reply": "Paris"
+  },
+  {
+   "file": "LFM2.5-230M-Q5_K_M.gguf",
+   "model": "extra",
+   "first": 0.0977441,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 963,
+   "reply": "Paris"
+  },
+  {
+   "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+   "model": "smol",
+   "first": 4.1912243,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 1471,
+   "reply": "JPY"
+  },
+  {
+   "file": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+   "model": "coder",
+   "first": 4.7133635,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 2224,
+   "reply": "Paris"
+  },
+  {
+   "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+   "model": "instruct",
+   "first": 4.0602582,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 2224,
+   "reply": "Paris"
+  },
+  {
+   "file": "qwen2-0_5b-instruct-q8_0.gguf",
+   "model": "qwen2",
+   "first": 3.4771057,
+   "passed": true,
+   "admission": "fresh",
+   "peakMiB": 2262,
+   "reply": "Tokyo"
+  },
+  {
+   "file": "model.safetensors",
+   "model": "lfm",
+   "first": 0.0986846,
+   "passed": true,
+   "admission": "fixed",
+   "peakMiB": 794,
+   "reply": "Paris"
+  },
+  {
+   "file": "LFM3-1.7B-QAD-Q4_0.gguf",
+   "model": "lfm3",
+   "first": 0.5774837,
+   "passed": true,
+   "admission": "fixed",
+   "peakMiB": 2328,
+   "reply": "Paris"
+  },
+  {
+   "file": "Ternary-Bonsai-2-2B-PTQ1_0.gguf",
+   "model": "bonsai2",
+   "first": 3.8750712,
+   "passed": true,
+   "admission": "fixed",
+   "peakMiB": 1142,
+   "reply": "Paris"
+  }
+ ],
+ "context": [
+  {
+   "model": "LFM2.5-230M-Q4_K_M.gguf",
+   "baseline": "French",
+   "now": " Paris.",
+   "old_s": 11.506831,
+   "new_s": 5.7238211,
+   "old_mib": 950,
+   "new_mib": 946,
+   "submits": 256,
+   "transfer": " Berlin.",
+   "verified": true
+  },
+  {
+   "model": "LFM2.5-230M-Q5_K_M.gguf",
+   "baseline": "French",
+   "now": " Paris.",
+   "old_s": 11.477003100000001,
+   "new_s": 5.7146422999999995,
+   "old_mib": 963,
+   "new_mib": 963,
+   "submits": 256,
+   "transfer": " Berlin.",
+   "verified": true
+  }
+ ],
+ "desktop": {
+  "input": 3365,
+  "output": 2,
+  "seconds": 31.8814651,
+  "turns": 2,
+  "eos": true,
+  "prefix": true,
+  "retry": false
+ }
+}

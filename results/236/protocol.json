@@ -1,0 +1,34 @@
+{
+  "build": "RC12",
+  "scope": "Previously unseen, supported Llama or Qwen2 dense GGUF up to 700M. Refuse unknown provenance or prior exposure. Choose lowest eligible SHA-256. No model downloads.",
+  "baseline": "Same-file llama.cpp CPU greedy, seed 236, temperature zero, no GPU offload. Save rendered prompt bytes, identical token IDs and EOS. Compare first divergent token and logits where exposed with the isolated Rust NPU worker, raw then delivered.",
+  "trials": [
+    [
+      "The ferry Mira goes from Pine to Lake. Which boat reaches Lake? One word.",
+      "Mira"
+    ],
+    [
+      "Entry Coral marks crate 42. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. The manifest also lists grey empty trays. Entry Pine marks crate 17. What number is on the Coral crate?",
+      "42"
+    ],
+    [
+      "Which entry marks crate 17?",
+      "Pine"
+    ],
+    [
+      "Correction: Pine marks crate 12. What is its new number?",
+      "12"
+    ],
+    [
+      "New session. Spell cat backwards.",
+      "tac"
+    ]
+  ],
+  "controls": [
+    "unknown operator before inference",
+    "1100 repeated words rejected before inference",
+    "cancel during prefill then unrelated chat",
+    "cold start and restart profile reuse, same IDs, EOS and clean idle, no cross-session carryover"
+  ],
+  "metrics": "TTFT, accepted tokens/s, wall seconds, peak MiB, exact tokens and independent answers. No answer injection or model-specific changes."
+}

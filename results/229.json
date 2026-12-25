@@ -1,0 +1,90 @@
+{
+ "tried": 36,
+ "matched": 0,
+ "comparisons": [
+  {
+   "reference": {
+    "load": 22.875905400000192,
+    "seconds": 81.40542980000009,
+    "tps": 16.453903836532103,
+    "tokens": 489,
+    "complete": 6,
+    "first": 8.613999999999999,
+    "weights": 1678.1328125,
+    "current": 1865.3359375,
+    "peak": 2339.0078125,
+    "commit": 2205.7890625
+   },
+   "candidate": {
+    "load": 24.331550900000366,
+    "seconds": 79.57948539999961,
+    "tps": 16.3641863530835,
+    "tokens": 450,
+    "complete": 6,
+    "first": 8.679499999999999,
+    "weights": 1543.1328125,
+    "current": 1729.31640625,
+    "peak": 2203.27734375,
+    "commit": 2068.21484375
+   },
+   "checks": {
+    "163 literal keywords and natural stops": false,
+    "Exact generated tokens": false,
+    "Over 2% less total time": true,
+    "Memory within limit": true
+   },
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "accepted": false
+  },
+  {
+   "reference": {
+    "load": 22.875905400000192,
+    "seconds": 81.40542980000009,
+    "tps": 16.453903836532103,
+    "tokens": 489,
+    "complete": 6,
+    "first": 8.613999999999999,
+    "weights": 1678.1328125,
+    "current": 1865.3359375,
+    "peak": 2339.0078125,
+    "commit": 2205.7890625
+   },
+   "candidate": {
+    "load": 36.21198840000034,
+    "seconds": 90.18716589999804,
+    "tps": 14.797774751049529,
+    "tokens": 460,
+    "complete": 6,
+    "first": 9.8495,
+    "weights": 1610.6328125,
+    "current": 1797.5390625,
+    "peak": 2270.4921875,
+    "commit": 2139.51953125
+   },
+   "checks": {
+    "163 literal keywords and natural stops": true,
+    "Matching inputs": false,
+    "No generation slowdown": false,
+    "Exact generated tokens": false,
+    "Over 2% less total time": false,
+    "Memory within limit": true
+   },
+   "exact": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "accepted": false
+  }
+ ]
+}

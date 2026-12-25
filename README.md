@@ -10,11 +10,15 @@ The surprise came when we put all 20 tiles to work. In a separate [head-to-head 
 
 How much arithmetic can the same chip do when the data is already on the tiles? [Experiment 169](#169) reached **35.86 TOPS with 8-bit inputs and 4-bit weights**, compared with **17.92 TOPS at 8-bit × 8-bit**. Both ran on all 20 tiles. Those are peak matrix rates. The conversation tests above measure how quickly the model actually writes.
 
-This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 226](#226), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
+This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoenix-AI) and [Phoenix XDNA 1 Runtime](https://github.com/MirakSalama/phoenix-xdna1-runtime). It traces the work from [Ryzen AI NPU Lab](#origins) through [Experiment 237](#237), including the runs we rejected. One faster version [picked a 20-seat room for 24 people](#166).
 
 **[Open Silicon Lab →](https://miraksalama.github.io/silicon-lab/)** · [Inside the NPU](#inside-the-npu) · [Browse the experiments](#find-your-question) · [Check the records](#record-book) · [Share a result](#add-a-result-or-correction)
 
-## New in the lab · Ternary Bonsai
+## Windows XRT and fused attention
+
+[Start with one real matrix](results/234/RESULTS.md) · [Compare Windows and Linux attention](results/233/RESULTS.md) · [See results 227–237](https://miraksalama.github.io/silicon-lab/results.html) · [Core candidate status](results/rc12.md)
+
+## Ternary Bonsai
 
 How much time does an extra handoff cost? On Bonsai 4B, combining recurrent updates cut that part of the first layer from 10.16 to 4.47 ms. Across three requests, 4B finished 24% sooner, 9B saved 25.3% and 27B saved 21%. All 68 generated IDs matched the control. [Replay the data path](https://miraksalama.github.io/silicon-lab/#226) · [Start at 179](#179) · [Bonsai series](#219) · [Results across clients](results/226-clients.csv)
 
@@ -101,6 +105,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [When should LFM3 skip a guess?](#176) · 176
 - [Can one read serve four positions?](#177) · 177
 - [Can eight positions double generation speed?](#178) · 178
+- [Which gains survive data movement?](#227) · 227–237
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -109,7 +114,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This is a curated results index, not a source distribution. It covers every numbered slot through 226 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This curated index includes selected reproducible fixtures. It covers every numbered slot through 237 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -1002,6 +1007,33 @@ These records include successful runs, negative results and checks that stopped 
 Each model returned the same 14 visible token IDs in Phoenix Core, the compiled Phoenix AI engine and the installed Bionic backend. Each listed the first five primes correctly. The largest generation-rate spread within a model was 0.80%. This checks one prompt per model. Additional direct Core checks replayed saved completions and corrections.
 
 [Download all 12 measurements](results/226-clients.csv) · [Read the validation record](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/qa/bonsai226/RESULTS.md) · [Inspect the resident engine](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/bonsai_resident.py)
+
+## Experiments 227–237
+
+[Interactive results](https://miraksalama.github.io/silicon-lab/results.html) · [Core QA through RC12](results/rc12.md) · [Attribution, licenses and offline checks](results/SOURCES.md)
+
+<a id="227"></a>
+- [227 · Bonsai 2B · first recurrent layer](results/227.md) — Packed ternary took 6.210 ms on 16 tiles and 8.999 ms on 20. No alternative cleared the accuracy and speed gates.
+<a id="228"></a>
+- [228 · Four processors · synthetic precision tests](results/228.md) — 228.1 sustained 35.212 TOPS on 20 tiles and 28.292 on 16 using resident INT8 × INT4. These rates exclude model streaming.
+<a id="229"></a>
+- [229 · LFM3 · mixed precision](results/229.md) — Worker memory fell 135.73 MiB. Generation fell from 16.454 to 16.364 tokens/s and token parity failed. The 229.1 search found no full match.
+<a id="230"></a>
+- [230 · Four activation helpers](results/230.md) — Exact outputs across the three tested models. None saved 2% in both orders.
+<a id="231"></a>
+- [231 · Balanced gate and up projections](results/231.md) — All 576 arrays matched. The 20-tile stage took 0.940 ms versus 0.919 ms for 16.
+<a id="232"></a>
+- [232 · Vector pairing and streaming](results/232.md) — All 1,152 arrays matched. The change missed the paired 2% target on both layouts.
+<a id="233"></a>
+- [233 · Windows and Linux · BF16 attention](results/233/RESULTS.md) — Windows passed every tested layout through 16 workers. The fifth column needs a different data route.
+<a id="234"></a>
+- [234 · Windows XRT starter kit](results/234/RESULTS.md) — 31/31 exact signed INT8 products on one column. Warm median 196.8 µs including transfers on this machine.
+<a id="235"></a>
+- [235 · Packing and transfer cost](results/235/RESULTS.md) — 192 exact outputs. On the larger matrix at reuse one, INT4 cut median kernel time 38.6% but packing doubled total time. The 20-tile route failed validation.
+<a id="236"></a>
+- [236 · Unseen GGUF · blocked](results/236/RESULTS.md) — No eligible new file among 19 cached checkpoints. No blind inference result.
+<a id="237"></a>
+- [237 · Offline dictation under RTX load](results/237/RESULTS.md) — With GPU inference running, the NPU encoder path cut median stop-to-text time from 1.187 to 0.482 s. Both paths made three errors across the same 102 words.
 
 ## Methods
 

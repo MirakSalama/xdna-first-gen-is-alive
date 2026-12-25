@@ -1,0 +1,169 @@
+{
+ "driver": {
+  "Version": "2.21.0",
+  "Hash": "15e6319be8de1e76a6150111a3861729e988fdb5",
+  "NPU Driver Version": "32.0.20102.4480",
+  "NPU Firmware Version": "1.5.5.391"
+ },
+ "sha": {
+  "llama-completion.exe": "eed45f70c68ec6689c30b8617786fead28eb25a400afe6b8b849ba6bc07412f5",
+  "qwen2.5-0.5b-instruct-q4_k_m.gguf": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "clip0-continuous.wav": "b18eb9f30a9317b60de9b63c385eaa3277e44d062e24ea2b546ad2c4fead49ca",
+  "clip1-continuous.wav": "35a1b148cf820c99e5b106262d748afbd134ae23b5362efe9fa19634aa8911e9",
+  "clip0-continuous.txt": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+  "clip1-continuous.txt": "2d11487b9c72dc0854ef68116a26e2f5bb34ef98863dda5a7ccaab195d8c3b02",
+  "test.py": "029eb650967bb485c5cfc9609371bcd1e1ab70fd90a4fb867d7a3979435da5ae",
+  "dictate_input.py": "c0adb7bafa1cd469db7023c2d151e04d918b6b55d3d00fb643a6c73162350bec",
+  "parakeet_pipeline.py": "becedd89faebb6a6e7daf3d1fbe3a96e1e63f29690beeec98607886ed212ea42",
+  "npu_runtime.py": "ce5f8c77c0584c2f5dff44d512c936f9f0a49dd7767424237534601cac447a14",
+  "chunker.py": "b56769de8dc3304a33720b613a675adc80e2e1466488067cd1f1b37bd2e3013b"
+ },
+ "backend": "npu",
+ "runs": [
+  {
+   "clip": 0,
+   "seconds": 0.46463780000340194,
+   "cpu_s": 1.125,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.4653868000023067,
+   "rtx": false
+  },
+  {
+   "clip": 1,
+   "seconds": 0.4561488999752328,
+   "cpu_s": 1.125,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.45674460000009276,
+   "rtx": false
+  },
+  {
+   "clip": 1,
+   "seconds": 0.459470700006932,
+   "cpu_s": 1.296875,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.4600386999954935,
+   "rtx": false
+  },
+  {
+   "clip": 0,
+   "seconds": 0.46669989998918027,
+   "cpu_s": 1.203125,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.46732019999762997,
+   "rtx": false
+  },
+  {
+   "clip": 0,
+   "seconds": 0.49755410000216216,
+   "cpu_s": 1.40625,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.4981809000018984,
+   "rtx": false
+  },
+  {
+   "clip": 1,
+   "seconds": 0.48676529998192564,
+   "cpu_s": 1.34375,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.48744739999528974,
+   "rtx": false
+  },
+  {
+   "clip": 0,
+   "seconds": 0.4950029000174254,
+   "cpu_s": 1.3125,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.4957969000097364,
+   "rtx": true
+  },
+  {
+   "clip": 1,
+   "seconds": 0.4841434999834746,
+   "cpu_s": 1.421875,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.48497729998780414,
+   "rtx": true
+  },
+  {
+   "clip": 1,
+   "seconds": 0.4780375999980606,
+   "cpu_s": 1.390625,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.4787312000116799,
+   "rtx": true
+  },
+  {
+   "clip": 0,
+   "seconds": 0.49061030001030304,
+   "cpu_s": 1.265625,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.4914885000034701,
+   "rtx": true
+  },
+  {
+   "clip": 0,
+   "seconds": 0.47439470002427697,
+   "cpu_s": 1.265625,
+   "errors": 0,
+   "words": 53,
+   "pieces": 2,
+   "text_hash": "632774cace1e0164c9172f4b9b2c13d2e9e401ce867ee780c88add13c11e71c2",
+   "external_s": 0.4750238000124227,
+   "rtx": true
+  },
+  {
+   "clip": 1,
+   "seconds": 0.4730816000082996,
+   "cpu_s": 1.375,
+   "errors": 3,
+   "words": 49,
+   "pieces": 2,
+   "text_hash": "09e366caee4f4349fd440efe6dc901059811e2c20243b2bffe2a4efa0d0ef56d",
+   "external_s": 0.4738147000025492,
+   "rtx": true
+  }
+ ],
+ "cuda_sha": {
+  "ggml-cuda.dll": "d39100fa40c4f296db04fafbc0619e46b8e12286184eec1a88ccc61989f50a08",
+  "cudart64_13.dll": "16ab35d8150b6105b7e49da264d360db4ece090157ad48d226c1dc7254136008",
+  "cublas64_13.dll": "db5a1d5a0ed0ef126e005fc7449d3584353aaeb8739a18d716fe74be1254a3da"
+ },
+ "owner": {
+  "columns": [
+   "1, 2, 3, 4"
+  ],
+  "pid": 38296
+ },
+ "gpu_exit": 0,
+ "idle": true
+}

@@ -1,0 +1,41 @@
+{
+ "230": {
+  "input_sha256": "2f6b3f41474efbd10d14bbc62ba26e7a5f86b248cb78b14becc177518e749ab4",
+  "transfer_bytes": 10518528,
+  "exact": true,
+  "medians_us": [
+   747.5,
+   748.75,
+   711.15,
+   758.7
+  ],
+  "latency_change_pct": -3.073960961359712,
+  "advance": false
+ },
+ "1700": {
+  "input_sha256": "d457319d754deca54a267e19e3eb34de87b2047a161a322fa7a0cc3d6ee2664b",
+  "transfer_bytes": 62980096,
+  "exact": true,
+  "medians_us": [
+   2338.55,
+   2300.7,
+   2313.3,
+   2304.45
+  ],
+  "latency_change_pct": -0.6245961662718069,
+  "advance": false
+ },
+ "4000": {
+  "input_sha256": "cf229b976d2c32c5d8cf9c54a1af08701c374a9b05c9af8ccc7b0b7e386776b0",
+  "transfer_bytes": 13363200,
+  "exact": true,
+  "medians_us": [
+   2056.35,
+   2052.25,
+   2050.95,
+   2052.15
+  ],
+  "latency_change_pct": -0.1290008518924246,
+  "advance": false
+ }
+}

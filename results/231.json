@@ -1,0 +1,42 @@
+{
+ "passes": [
+  {
+   "tiles": 16,
+   "median_us": 919.6,
+   "p95_us": 971.35,
+   "execution_us": 906.3,
+   "exact": true,
+   "input_bytes": 31850496
+  },
+  {
+   "tiles": 20,
+   "median_us": 941.75,
+   "p95_us": 995.005,
+   "execution_us": 926.1,
+   "exact": true,
+   "input_bytes": 31948800
+  },
+  {
+   "tiles": 20,
+   "median_us": 938.0,
+   "p95_us": 988.22,
+   "execution_us": 923.5,
+   "exact": true,
+   "input_bytes": 31948800
+  },
+  {
+   "tiles": 16,
+   "median_us": 917.4,
+   "p95_us": 984.46,
+   "execution_us": 903.25,
+   "exact": true,
+   "input_bytes": 31850496
+  }
+ ],
+ "savings_us": [
+  -22.149999999999977,
+  -20.600000000000023
+ ],
+ "latency_change_pct": 2.3271638541099593,
+ "advance": false
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "sha": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "bytes": 491400032,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "c6ce972be7001edd363812cc78d67947f774532666f3aeb7a0ca2d6682f5c6e2",
+    "bytes": 491399104,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "9cd025b165f8eb9eeb2f1296eb2aaeb8b9f0408339137b961da3534d289c90c7",
+    "bytes": 491401120,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
+    "bytes": 144811360,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "834f4115ad5a836c9f17716b1577290fda96de3deb881ba45a4d5476fd202e96",
+    "bytes": 531065536,
+    "decision": "prior holdout"
+  },
+  {
+    "sha": "65bceea824d701506de53f02d7276578a64706ad9c17f00d6e8917bf491de6db",
+    "bytes": 171625312,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
+    "bytes": 270590880,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "bytes": 491400064,
+    "decision": "scheduler control"
+  },
+  {
+    "sha": "56711263ec9a9ffeaa74a3a0e58dece8127cf9268404746c721113ca76994d60",
+    "bytes": 949549920,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa",
+    "bytes": 429183456,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+    "bytes": 396705472,
+    "decision": "catalog rejected"
+  },
+  {
+    "sha": "f69e1fa33e3e9f2db7e5714e6c10a0113eeb7b871e851ef1ea08ec3c77ef92b1",
+    "bytes": 91016960,
+    "decision": "catalog rejected"
+  },
+  {
+    "sha": "0bfe35afc9f05b7fac3fa04925e051ac7939a42a8a17ea11afc99701bea826cc",
+    "bytes": 1270808032,
+    "decision": "catalog rejected"
+  },
+  {
+    "sha": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "bytes": 1049615680,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+    "bytes": 229312224,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "7bbd90384d3deffe4c646ec9643b212802d32d4ce417c90a1ec9282100650062",
+    "bytes": 153406304,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "67cb24b0c116d4e9b8367838defced90d5ede6cd114bc1b94a194bf63af9ba32",
+    "bytes": 77957984,
+    "decision": "outside graph"
+  },
+  {
+    "sha": "c4c09d300638f6d2759e1ffe94d97cf08be94b8c9dad6920509be1aab11fd8cb",
+    "bytes": 931145888,
+    "decision": "catalog rejected"
+  },
+  {
+    "sha": "cd94463f4cac9c700ec6750df8df005bb6846de410e159d1f5e985e1171693d3",
+    "bytes": 407207584,
+    "decision": "catalog rejected"
+  }
+]

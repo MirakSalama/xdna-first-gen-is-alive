@@ -1,0 +1,62 @@
+[
+  {
+    "File": "encoder-model.int8.onnx",
+    "Bytes": 652184014,
+    "Hash": "3e0581fda6ab843888b51e56d7ee78b6d5bc3237ec113af1f732d1d5286aa155"
+  },
+  {
+    "File": "encoder.xclbin",
+    "Bytes": 289070,
+    "Hash": "4a6c6e24101b5ecbdc21c8b40629772b60b5e24f754d82ab0897bdf17d842781"
+  },
+  {
+    "File": "insts_0.bin",
+    "Bytes": 667584,
+    "Hash": "6944b8aac78222c72f220b8dbc8fde2dfef150fd8bf476362806ff848a108cc0"
+  },
+  {
+    "File": "insts_1.bin",
+    "Bytes": 665008,
+    "Hash": "159e9b5cfe1baaa8a20dad021c39ca7fe6b495327a0df38bed1dfadacacdcbe1"
+  },
+  {
+    "File": "ctrl.bin",
+    "Bytes": 8667136,
+    "Hash": "b436e7918ce5d08ed45a5d81a3b0e538bcde909a5e3bb23e7ced0d242718cbac"
+  },
+  {
+    "File": "pos.bin",
+    "Bytes": 12582912,
+    "Hash": "b318812aa4f862e8af5e17ee12c574f5b37fa5250f53e8ceac59bf2535cd3aeb"
+  },
+  {
+    "File": "weights.bin",
+    "Bytes": 1159692288,
+    "Hash": "8e8ca1cd05cee7991de3e90de62a378427df440e19b6de923740f565325dcea9"
+  },
+  {
+    "File": "encoder_prefix.onnx",
+    "Bytes": 17353300,
+    "Hash": "1fabcab0b0c6a71b2521a9a970bb1d291a44d046eae34bcdbbdeb89330907e4e"
+  },
+  {
+    "File": "nemo128.onnx",
+    "Bytes": 139764,
+    "Hash": "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
+  },
+  {
+    "File": "decoder_joint-model.onnx",
+    "Bytes": 35792059,
+    "Hash": "cbb52a07bd70ab5b67f8439d4b3cd8704b18467b4430bcacb5adabe154b8d191"
+  },
+  {
+    "File": "vocab.txt",
+    "Bytes": 9384,
+    "Hash": "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d"
+  },
+  {
+    "File": "manifest.json",
+    "Bytes": 1621,
+    "Hash": "0b816029ec9e865de75bbd4c8046f0b93ab07a06233294f21d69f60da8c2716d"
+  }
+]
