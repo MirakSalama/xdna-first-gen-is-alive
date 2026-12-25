@@ -1,0 +1,101 @@
+[
+ [
+  "warm",
+  "Say hello.",
+  null,
+  5
+ ],
+ [
+  "short",
+  "Write the first four days of the week separated by commas. No extra words.",
+  "Monday, Tuesday, Wednesday, Thursday",
+  16
+ ],
+ [
+  "follow",
+  [
+   [
+    "user",
+    "Write the first four days of the week separated by commas. No extra words."
+   ],
+   [
+    "assistant",
+    "Monday, Tuesday, Wednesday, Thursday"
+   ],
+   [
+    "user",
+    "Which comes next? Reply with the day only."
+   ]
+  ],
+  "Friday",
+  10
+ ],
+ [
+  "math",
+  "A pack has 7 clips. We used 2 clips. Output only the number of clips left.",
+  "5",
+  12
+ ],
+ [
+  "route",
+  [
+   [
+    "user",
+    "Locker R is red. Locker G is green."
+   ],
+   [
+    "assistant",
+    "Understood."
+   ],
+   [
+    "user",
+    "Which locker is green? Reply only with its letter."
+   ]
+  ],
+  "G",
+  10
+ ],
+ [
+  "long",
+  "Read these shipping notes and return only the destination city for parcel P92. Dispatch P01 Cairo. Dispatch P07 Rome. Dispatch P10 Tokyo. Dispatch P42 Oslo. Dispatch P92 Lisbon. Dispatch P54 Paris. Dispatch P65 Madrid. Dispatch P71 London. Dispatch P99 Milan. Dispatch P12 Boston. Dispatch P58 Vienna. Dispatch P38 Lima. Dispatch P52 Seoul. Dispatch P28 Berlin. Dispatch P15 Dublin. Dispatch P57 Toronto. Which city receives P92?",
+  "Lisbon",
+  10
+ ],
+ [
+  "isolate",
+  [
+   [
+    "user",
+    "Locker R is green. Locker G is red."
+   ],
+   [
+    "assistant",
+    "Understood."
+   ],
+   [
+    "user",
+    "Which locker is green? Reply only with its letter."
+   ]
+  ],
+  "R",
+  10
+ ],
+ [
+  "format",
+  "What is the capital of Italy? Answer in one word.",
+  "Rome",
+  12
+ ],
+ [
+  "cancel",
+  "Count from one to fifty.",
+  null,
+  32
+ ],
+ [
+  "after",
+  "Name the color of fresh grass in one word.",
+  "green",
+  10
+ ]
+]

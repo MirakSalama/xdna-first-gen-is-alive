@@ -14,3 +14,5 @@
 241/*.rs -text whitespace=cr-at-eol
 241/voices.json -text whitespace=cr-at-eol
 239/run.py -text whitespace=cr-at-eol,-blank-at-eof
+243/cases.json -text whitespace=cr-at-eol
+verify-delivery.py -text whitespace=cr-at-eol

@@ -16,7 +16,7 @@ This is the research log behind [Phoenix AI](https://github.com/MirakSalama/Phoe
 
 ## Windows XRT and fused attention
 
-[Start with one real matrix](results/234/RESULTS.md) · [Compare Windows and Linux attention](results/233/RESULTS.md) · [See results 227–241](https://miraksalama.github.io/silicon-lab/results.html) · [Core candidate status](results/rc12.md)
+[Start with one real matrix](results/234/RESULTS.md) · [Compare Windows and Linux attention](results/233/RESULTS.md) · [See results 227–243](https://miraksalama.github.io/silicon-lab/results.html) · [Core candidate status](results/rc12.md)
 
 ## Ternary Bonsai
 
@@ -105,7 +105,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 - [When should LFM3 skip a guess?](#176) · 176
 - [Can one read serve four positions?](#177) · 177
 - [Can eight positions double generation speed?](#178) · 178
-- [Which gains survive data movement?](#227) · 227–241
+- [Which gains survive data movement?](#227) · 227–243
 - [Methods, sources and contributing](#methods)
 
 ### Reading the evidence
@@ -114,7 +114,7 @@ Each layer feeds the next. The green shortcut was a design goal. After the last 
 
 The test machine used Windows, a Ryzen 5 8645HS with a first-generation XDNA NPU, Radeon 760M integrated graphics and an RTX 4050 Laptop GPU. The experiments include CPU and GPU controls, app work and hybrid trials. Only explicitly identified NPU runs establish NPU performance. An NPU-only model run still uses the host to set up weights, submit work and handle text.
 
-This curated index includes selected reproducible fixtures. It covers every numbered slot through 241 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
+This curated index includes selected reproducible fixtures. It covers every numbered slot through 243 plus related branches. Two slots lack a standalone record. Entries describing a test without a result do not imply a pass. Search for a three-digit number or a model name. Unless noted, comparisons are within the named test. Different prompts, drivers, power modes and output lengths can change rankings.
 
 ## Origins
 
@@ -1008,7 +1008,7 @@ Each model returned the same 14 visible token IDs in Phoenix Core, the compiled 
 
 [Download all 12 measurements](results/226-clients.csv) · [Read the validation record](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/qa/bonsai226/RESULTS.md) · [Inspect the resident engine](https://github.com/MirakSalama/phoenix-core/blob/main/Phoenix%20Core/bonsai_resident.py)
 
-## Experiments 227–241
+## Experiments 227–243
 
 [Interactive results](https://miraksalama.github.io/silicon-lab/results.html) · [Core QA through RC12](results/rc12.md) · [Attribution, licenses and offline checks](results/SOURCES.md)
 
@@ -1043,6 +1043,11 @@ Each model returned the same 14 visible token IDs in Phoenix Core, the compiled 
 - [240 · LFM3 gate and up projections](results/240/RESULTS.md) — 6.092 ms → 4.946 ms, 18.8% lower. Layer 22 used identical four-bit values in both formats. All 96 INT32 arrays matched. Full-layer and token parity remain open.
 <a id="241"></a>
 - [241 · Offline dictation with RTX busy](results/241/RESULTS.md) — 1.467 s → 0.721 s, 50.9% lower. On four synthetic voices the NPU encoder beat the CPU in all 12 busy pairs. Two word errors fell to one over 258 words. The NPU worker used about 518 MiB more memory. GPU first-token latency varied more.
+
+<a id="242"></a>
+- [242 · Paired Qwen projections](results/242/RESULTS.md) — Qwen2.5 0.5B short worker requests fell from 4.446 to 4.155 seconds. SmolLM2 showed no consistent gain.
+<a id="243"></a>
+- [243 · Time to first text in Phoenix AI](results/243/RESULTS.md) — A staged Rust worker reached the Phoenix AI client callback in 4.815 seconds versus 6.206 on RC12. Qwen stayed at 5/8 on practical tasks. Window rendering and installed apps remain unverified.
 
 ## Methods
 

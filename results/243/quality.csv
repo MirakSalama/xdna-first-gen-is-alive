@@ -1,0 +1,57 @@
+model,arm,case,expected,raw,delivered,raw_pass,delivered_pass,tokens,eos,elapsed,tps
+q,rc,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday",1,1,35239 11 7589 11 7920 11 7794 151645,True,3.5348150999925565,7.684329500536145
+q,rc,follow,Friday,Friday,Friday,1,1,34620 151645,True,2.7155301999882795,7.446870303817416
+q,rc,math,5,5,5,1,1,20 151645,True,3.3362731999950483,7.659483858020725
+q,rc,route,G,G,G,1,1,38 151645,True,4.841253399994457,7.433811203496875
+q,rc,long,Lisbon,The city that receives P92 is Lisbon.,The city that receives P92 is Lisbon.,0,0,785 3283 429 21189 393 24 17 374 80701 13,False,16.74725600000238,6.698558254421219
+q,rc,isolate,R,G,G,0,0,38 151645,True,4.847578699991573,7.652438487786358
+q,rc,format,Rome,Florence,Florence,0,0,92287 15892 151645,True,4.177545300015481,7.7647407780115
+q,rc,after,green,Green,Green,1,1,19576 151645,True,2.0526392000028864,7.694645680803018
+q,pair,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday",1,1,35239 11 7589 11 7920 11 7794 151645,True,3.36116359999869,8.118265029344052
+q,pair,follow,Friday,Friday,Friday,1,1,34620 151645,True,2.613667500001611,7.762679366410088
+q,pair,math,5,5,5,1,1,20 151645,True,3.2857935000211,8.161379860815833
+q,pair,route,G,G,G,1,1,38 151645,True,4.604227000003448,8.093646730126283
+q,pair,long,Lisbon,The city that receives P92 is Lisbon.,The city that receives P92 is Lisbon.,0,0,785 3283 429 21189 393 24 17 374 80701 13,False,15.984219800011488,6.989214244577767
+q,pair,isolate,R,G,G,0,0,38 151645,True,4.741705300024478,7.657947072864623
+q,pair,format,Rome,Florence,Florence,0,0,92287 15892 151645,True,4.067825100006303,8.12349994496328
+q,pair,after,green,Green,Green,1,1,19576 151645,True,2.0245241000084206,8.220324423323685
+q,live,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday",1,1,35239 11 7589 11 7920 11 7794 151645,True,3.3977472000115085,7.902329911662111
+q,live,follow,Friday,Friday,Friday,1,1,34620 151645,True,2.6069839000119828,7.801206534602631
+q,live,math,5,5,5,1,1,20 151645,True,3.176109100022586,7.877619603929024
+q,live,route,G,G,G,1,1,38 151645,True,4.659769899997627,7.967302191804848
+q,live,long,Lisbon,The city that receives P92 is Lisbon.,The city that receives P92 is Lisbon.,0,0,785 3283 429 21189 393 24 17 374 80701 13,False,15.925413799996022,7.109562385106502
+q,live,isolate,R,G,G,0,0,38 151645,True,4.638981299998704,8.012859036181284
+q,live,format,Rome,Florence,Florence,0,0,92287 15892 151645,True,3.937051800021436,8.241081295794649
+q,live,after,green,Green,Green,1,1,19576 151645,True,3.9290626000147313,8.240531217604412
+l,rc,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday? Wait,","Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday? Wait,",0,0,58978 20 21591 20 21652 20 21544 20 15511 20 17566 20 13730 39 34689 20,False,1.698803900013445,17.698620109384553
+l,rc,follow,Friday,Friday</think>Friday,Friday,0,1,59495 124902 59495,True,1.572488700010581,17.59274897258346
+l,rc,math,5,5,5,1,1,29,True,1.0474460999830626,17.623816120152128
+l,rc,route,G,G,G,1,1,47,True,1.3865258000150789,17.608392864374878
+l,rc,long,Lisbon,Lisbon,Lisbon,1,1,52 282 3516,True,3.0655804999987595,17.23737706877254
+l,rc,isolate,R,R,R,1,1,58,True,1.3804766999965068,17.603278434575657
+l,rc,format,Rome,Rome</think>Rome,Rome,0,1,58 570 124902 58 570,True,1.0640631999995094,17.716712600196868
+l,rc,after,green,Green,Green,1,1,26317,True,0.752235699997982,17.731879792040516
+l,live,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday? Wait,","Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday? Wait,",0,0,58978 20 21591 20 21652 20 21544 20 15511 20 17566 20 13730 39 34689 20,False,1.6852638999989722,17.805008097717682
+l,live,follow,Friday,Friday</think>Friday,Friday,0,1,59495 124902 59495,True,1.562326600018423,17.66673124838423
+l,live,math,5,5,5,1,1,29,True,1.0349900999863166,17.79596921297326
+l,live,route,G,G,G,1,1,47,True,1.3838895999942906,17.570863291655247
+l,live,long,Lisbon,Lisbon,Lisbon,1,1,52 282 3516,True,3.051875899982406,17.419276171010843
+l,live,isolate,R,R,R,1,1,58,True,1.3730166000023019,17.703689803028748
+l,live,format,Rome,Rome</think>Rome,Rome,0,1,58 570 124902 58 570,True,1.059961699997075,17.730238673834886
+l,live,after,green,Green,Green,1,1,26317,True,0.7372927000105847,17.95083983004145
+q,cpu,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday",1,1,35239 11 7589 11 7920 11 7794 151645,True,0.13605780000216328,108.81731127969158
+q,cpu,follow,Friday,Friday,Friday,1,1,34620 151645,True,0.06027469999389723,92.03865623561896
+q,cpu,math,5,5,5,1,1,20 151645,True,0.07415539998328313,88.74689385871494
+q,cpu,route,G,G,G,1,1,38 151645,True,0.10371009999653324,88.46426043878273
+q,cpu,long,Lisbon,The city that receives P92 is Lisbon.,The city that receives P92 is Lisbon.,0,0,785 3283 429 21189 393 24 17 374 80701 13,False,0.3254616000049282,107.2692816533772
+q,cpu,isolate,R,G,G,0,0,38 151645,True,0.09454920000280254,88.68393047179852
+q,cpu,format,Rome,Florence,Florence,0,0,92287 15892 151645,True,0.10222749999957159,92.60545446126777
+q,cpu,after,green,Green,Green,1,1,19576 151645,True,0.054566700011491776,90.0657479960371
+q,rtx,short,"Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday","Monday, Tuesday, Wednesday, Thursday",1,1,35239 11 7589 11 7920 11 7794 151645,True,0.0578580999863334,233.91812865497076
+q,rtx,follow,Friday,Friday,Friday,1,1,34620 151645,True,0.03389289998449385,156.1767921286897
+q,rtx,math,5,5,5,1,1,20 151645,True,0.02302580000832677,148.06040864672786
+q,rtx,route,G,G,G,1,1,38 151645,True,0.020185800007311627,143.12294260770003
+q,rtx,long,Lisbon,The city that receives P92 is Lisbon.,The city that receives P92 is Lisbon.,0,0,785 3283 429 21189 393 24 17 374 80701 13,False,0.06953450001310557,243.63833243096914
+q,rtx,isolate,R,G,G,0,0,38 151645,True,0.0354267000220716,144.50867052023122
+q,rtx,format,Rome,Florence,Florence,0,0,92287 15892 151645,True,0.03629899999941699,176.88157778367383
+q,rtx,after,green,Green,Green,1,1,19576 151645,True,0.03530620000674389,159.821000479463

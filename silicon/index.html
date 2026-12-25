@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silicon Lab | AMD XDNA 1 NPU experiments | Karim Salama</title>
-<meta name="description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 241.">
+<meta name="description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 243.">
 <link rel="canonical" href="https://miraksalama.github.io/silicon-lab/">
 <meta property="og:title" content="Silicon Lab | Inside the AMD XDNA 1 NPU">
-<meta property="og:description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 241.">
+<meta property="og:description" content="Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 243.">
 <meta property="og:url" content="https://miraksalama.github.io/silicon-lab/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{
@@ -21,7 +21,7 @@
     "name": "Karim Salama",
     "url": "https://miraksalama.github.io/"
   },
-  "description": "Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 241."
+  "description": "Replay Ternary Bonsai and LFM3 on the AMD Ryzen 5 8645HS NPU. Explore 20 XDNA 1 tiles, memory traffic and results through Experiment 243."
 }</script>
 <noscript><style>.deck,.events,#theme,footer{display:none!important}main{max-width:780px}main p{margin:1em 0}</style></noscript>
 <style>
@@ -170,7 +170,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </style><style>#bonsaiCase{background:var(--panel);color:var(--ink);border:1px solid currentColor;border-radius:7px;font:inherit;font-size:14px;padding:6px 9px;max-width:100%;margin:6px 0}#bonsaiCase[hidden]{display:none}#bonsaiCase option{background:Canvas;color:CanvasText}</style>
 <style>header,header .row{flex-wrap:wrap}header{height:auto;min-height:58px}</style>
 </head><body>
-<header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><a href="results.html">Results 227–241</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
+<header><div class="row"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="var(--amber)" stroke-width="2.3"><path d="M3 9 15 2 28 9V23L16 30 3 23Z M3 9 16 16 28 9 M16 16V30 M9 6 22 13V20L9 13V20L16 24"/></svg><strong>Silicon Lab</strong><small>XDNA 1 &nbsp; / &nbsp; Ryzen 5 8645HS</small></div><div class="row"><a href="https://miraksalama.github.io/">Karim Salama</a><a href="results.html">Results 227–243</a><button id="theme" aria-label="Switch to light theme">☀ Light</button></div></header>
 <nav id="labTabs" role="tablist" aria-label="Silicon Lab views"><button id="showReplay" role="tab" aria-selected="true" aria-controls="replay">Experiment replay</button><button id="showFlow" role="tab" aria-selected="false" tabindex="-1" aria-controls="flow">Phoenix Core &amp; Flow</button><button id="showBreath" role="tab" aria-selected="false" tabindex="-1" aria-controls="breath">Breath 2.0 &amp; Autonomy</button></nav>
 <main id="breath" role="tabpanel" aria-labelledby="showBreath" hidden>
 <div class="bTop"><div><div class="bTag">Silicon Lab &nbsp; / &nbsp; Design preview</div><h1>Phoenix Breath 2.0</h1><p>Follow one request from D1’s decision to the final check.</p></div><span class="bPill">Illustration only · No live inference</span></div>
